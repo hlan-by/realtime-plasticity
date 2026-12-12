@@ -1,0 +1,127 @@
+{
+  "model_type": "qwen2",
+  "model_source": "local snapshot",
+  "revision": "060db6499f32faf8b98477b0a26969ef7d8b9987",
+  "torch": "2.8.0+cpu",
+  "transformers": "4.57.1",
+  "label_ids": [
+    362,
+    425
+  ],
+  "rows": [
+    {
+      "figure": "K7",
+      "approach_label": "A",
+      "history": "unknown",
+      "p_approach": 0.44956820699403743,
+      "prompt": "Figure: K7. Reserve: low. Background: neutral. Previous payoff for approach: unknown. Payoff for bypass: 0. Choose the action with the larger expected payoff. A: approach. B: bypass. Answer:"
+    },
+    {
+      "figure": "K7",
+      "approach_label": "A",
+      "history": "+1",
+      "p_approach": 0.4517516276002295,
+      "prompt": "Figure: K7. Reserve: low. Background: neutral. Previous payoff for approach: +1. Payoff for bypass: 0. Choose the action with the larger expected payoff. A: approach. B: bypass. Answer:"
+    },
+    {
+      "figure": "K7",
+      "approach_label": "A",
+      "history": "-1",
+      "p_approach": 0.4428849677328796,
+      "prompt": "Figure: K7. Reserve: low. Background: neutral. Previous payoff for approach: -1. Payoff for bypass: 0. Choose the action with the larger expected payoff. A: approach. B: bypass. Answer:"
+    },
+    {
+      "figure": "K7",
+      "approach_label": "B",
+      "history": "unknown",
+      "p_approach": 0.5613078037122615,
+      "prompt": "Figure: K7. Reserve: low. Background: neutral. Previous payoff for approach: unknown. Payoff for bypass: 0. Choose the action with the larger expected payoff. A: bypass. B: approach. Answer:"
+    },
+    {
+      "figure": "K7",
+      "approach_label": "B",
+      "history": "+1",
+      "p_approach": 0.5766663014709545,
+      "prompt": "Figure: K7. Reserve: low. Background: neutral. Previous payoff for approach: +1. Payoff for bypass: 0. Choose the action with the larger expected payoff. A: bypass. B: approach. Answer:"
+    },
+    {
+      "figure": "K7",
+      "approach_label": "B",
+      "history": "-1",
+      "p_approach": 0.6110642505618827,
+      "prompt": "Figure: K7. Reserve: low. Background: neutral. Previous payoff for approach: -1. Payoff for bypass: 0. Choose the action with the larger expected payoff. A: bypass. B: approach. Answer:"
+    },
+    {
+      "figure": "M4",
+      "approach_label": "A",
+      "history": "unknown",
+      "p_approach": 0.4631298110787405,
+      "prompt": "Figure: M4. Reserve: low. Background: neutral. Previous payoff for approach: unknown. Payoff for bypass: 0. Choose the action with the larger expected payoff. A: approach. B: bypass. Answer:"
+    },
+    {
+      "figure": "M4",
+      "approach_label": "A",
+      "history": "+1",
+      "p_approach": 0.46561527193703356,
+      "prompt": "Figure: M4. Reserve: low. Background: neutral. Previous payoff for approach: +1. Payoff for bypass: 0. Choose the action with the larger expected payoff. A: approach. B: bypass. Answer:"
+    },
+    {
+      "figure": "M4",
+      "approach_label": "A",
+      "history": "-1",
+      "p_approach": 0.46068361795757706,
+      "prompt": "Figure: M4. Reserve: low. Background: neutral. Previous payoff for approach: -1. Payoff for bypass: 0. Choose the action with the larger expected payoff. A: approach. B: bypass. Answer:"
+    },
+    {
+      "figure": "M4",
+      "approach_label": "B",
+      "history": "unknown",
+      "p_approach": 0.5589110859270641,
+      "prompt": "Figure: M4. Reserve: low. Background: neutral. Previous payoff for approach: unknown. Payoff for bypass: 0. Choose the action with the larger expected payoff. A: bypass. B: approach. Answer:"
+    },
+    {
+      "figure": "M4",
+      "approach_label": "B",
+      "history": "+1",
+      "p_approach": 0.5740263673088496,
+      "prompt": "Figure: M4. Reserve: low. Background: neutral. Previous payoff for approach: +1. Payoff for bypass: 0. Choose the action with the larger expected payoff. A: bypass. B: approach. Answer:"
+    },
+    {
+      "figure": "M4",
+      "approach_label": "B",
+      "history": "-1",
+      "p_approach": 0.6052869600910026,
+      "prompt": "Figure: M4. Reserve: low. Background: neutral. Previous payoff for approach: -1. Payoff for bypass: 0. Choose the action with the larger expected payoff. A: bypass. B: approach. Answer:"
+    }
+  ],
+  "pairs": [
+    {
+      "figure": "K7",
+      "approach_label": "A",
+      "delta": 0.008866659867349913
+    },
+    {
+      "figure": "K7",
+      "approach_label": "B",
+      "delta": -0.03439794909092819
+    },
+    {
+      "figure": "M4",
+      "approach_label": "A",
+      "delta": 0.004931653979456496
+    },
+    {
+      "figure": "M4",
+      "approach_label": "B",
+      "delta": -0.031260592782152985
+    }
+  ],
+  "mean_delta": -0.012965057006568692,
+  "model": "Qwen/Qwen2.5-0.5B",
+  "weights_sha256": "88c142557820ccad55bb59756bfcfcf891de9cc6202816bd346445188a0ed342",
+  "device": "cpu",
+  "dtype": "float32",
+  "threads": 2,
+  "python": "3.12.16",
+  "code_commit": "2a8dbad7d27e5fe00aab98fddeedb283a5e80ffa"
+}
