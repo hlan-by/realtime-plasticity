@@ -19,6 +19,24 @@ Timing-dependent plasticity in hippocampal cultures motivates the signed update.
 
 New spine formation, weakening and elimination are separate experimental observations. They motivate later experiments with structural connectivity. [Kwon and Sabatini, 2011](https://pubmed.ncbi.nlm.nih.gov/21552280/) · [Oh, Hill and Zito, 2013](https://pubmed.ncbi.nlm.nih.gov/23269840/) · [Wiegert and Oertner, 2013](https://oertner.com/PDF/Wiegert2013.pdf)
 
-## Next experiment
+## Qwen coactivation experiment
+
+Run from the repository root in an isolated Python 3.12 environment. The default run loads the public Qwen2.5-0.5B base checkpoint at revision `060db6499f32faf8b98477b0a26969ef7d8b9987`. The first run downloads approximately 1 GB of weights. The model runs on CPU in float32. [Official model card](https://huggingface.co/Qwen/Qwen2.5-0.5B/tree/060db6499f32faf8b98477b0a26969ef7d8b9987)
+
+```sh
+python -m pip install -r requirements-qwen.txt
+python -m unittest -v
+python qwen_online.py
+```
+
+For offline use, supply the downloaded snapshot directory with `--local-model PATH`. Use repeated `--signal TEXT` arguments for successive signals on the same weights. A probe repeats the prompt before and after each update. It scores the permitted single-token responses ` A` and ` B`, normalizes over those two, and reports their probabilities and greedy choices. Probe passes are read-only. To retain the resulting model and tokenizer, pass `--save-model NEW_DIRECTORY`. The checkpoint contains the changed weights. Each new experiment starts a fresh event ledger and recalculates its weight bounds.
+
+The model owner observes the last token at the final block's MLP down-projection. The top-left 64 × 64 block is fixed before any signal. Initially positive entries are eligible. An entry with input activation above 0.0001 and output activation above 0.0001 moves 5% of the remaining distance toward twice its initial weight. If only its input crosses threshold, the entry loses 0.5% of its current value. Other entries retain their values. These thresholds and bounds are engineering choices for a mechanism check.
+
+A separate Python process waits for activation records and proposes operations on eligible coordinates. The model owner applies those operations to the current weights between decisions. It records each signal ID and resulting version in memory. The example verifies frozen replay and deliberately redelivers a proposal to check idempotence. The tests also exercise two proposals that observed the same earlier version. In this experiment a signal is one complete prompt. External outcomes, persistent event delivery, task-specific initial training and evaluation of long-term behavior belong to later experiments.
+
+The JSON output gives the observed and committed versions, numbers of operations and changed weights, maximum projection change, and the change in conditional action probability on replay. A change in that probability demonstrates propagation through the model. Estimating benefit to the task requires independent evaluation episodes and controls.
+
+## Behavioral experiment
 
 Compare the same base language model with and without additional training on episodes that include internal needs, actions and delayed outcomes. Add a shuffled-feedback control and match compute, token counts and episode splits. Test whether a state intervention changes the agent's choices on unfamiliar tasks without emotion words. Evaluate prediction of outcomes, appropriate action changes and retention after online learning. This tests functional analogues of sensation and affect.
