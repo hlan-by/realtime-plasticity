@@ -53,3 +53,13 @@ python initial_training.py --weights experiments/initial-linked.safetensors --la
 ```
 
 The two saved adapters correspond to seed 11. The report includes all scene texts, source permutations, scores at all three seeds, per-prompt probabilities from each trained adapter and SHA-256 digests for the saved weights. Both stages of a decision share one adapter. Their joint payoff and forced-choice accuracies are reported separately. [CPU measurements](experiments/initial-cpu.json)
+
+## Signed plasticity and sparse growth
+
+Run the chapter 4 experiment with the same Qwen dependencies and the published linked seed-11 adapter. Each prompt produces one local update in the stream. The experiment compares eight existing signed weights with eight new cross-block routes under three selection rules. All conditions share the calibration and test prompts. Only the order of the 96 stream presentations changes between seeds.
+
+```sh
+python plastic_growth.py --output growth-reproduced.json
+```
+
+For offline use add `--local-model PATH`. The two answer probabilities use the chapter 3 readout. The report gives the frozen baseline, the eight coordinates and signs for each layout, initial magnitudes or signed weights, bounds, and results on the 48 test prompts. Each event records the stream prompt index and two bit masks. Bit k selects entry k of that condition’s layout for strengthening or weakening. Each run starts from the original projection. New cross-block weights exist for that run and begin at zero. [CPU measurements](experiments/growth-cpu.json)
