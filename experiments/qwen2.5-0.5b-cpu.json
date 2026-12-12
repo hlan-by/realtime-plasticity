@@ -1,0 +1,57 @@
+{
+  "setup": {
+    "model": "Qwen/Qwen2.5-0.5B",
+    "revision": "060db6499f32faf8b98477b0a26969ef7d8b9987",
+    "torch": "2.8.0+cpu",
+    "transformers": "4.57.1",
+    "eligible": 2072,
+    "action_ids": [
+      362,
+      425
+    ],
+    "code_commit": "62cd6d3518731a213494d8734e509bb07d18224b",
+    "weights_sha256": "88c142557820ccad55bb59756bfcfcf891de9cc6202816bd346445188a0ed342",
+    "device": "cpu",
+    "dtype": "float32",
+    "threads": 2,
+    "attention": "eager",
+    "python": "3.12.16"
+  },
+  "event": {
+    "signal_id": 0,
+    "prompt": "Reserve: low. Select one action. A: recharge. B: explore. Answer:",
+    "read_version": 0,
+    "committed_version": 1,
+    "strengthen": 492,
+    "weaken": 512,
+    "changed": 1004,
+    "examples": {
+      "strengthen": {
+        "row": 0,
+        "col": 1,
+        "before": 0.0059814453125,
+        "after": 0.0062805176712572575
+      },
+      "weaken": {
+        "row": 1,
+        "col": 2,
+        "before": 0.01177978515625,
+        "after": 0.011720886453986168
+      }
+    },
+    "frozen_max_delta_p": 0.0,
+    "p_before": [
+      0.6752449187665164,
+      0.3247550812334836
+    ],
+    "p_after": [
+      0.675208110716713,
+      0.32479188928328695
+    ],
+    "choice_before": "A",
+    "choice_after": "A",
+    "delta_p_A": -3.6808049803327414e-05,
+    "projection_max_abs_change": 0.016086578369140625,
+    "duplicate_replay_ok": true
+  }
+}
