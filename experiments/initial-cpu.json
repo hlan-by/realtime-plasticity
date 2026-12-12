@@ -1,0 +1,3355 @@
+{
+  "base": "Qwen/Qwen2.5-0.5B",
+  "revision": "060db6499f32faf8b98477b0a26969ef7d8b9987",
+  "torch": "2.8.0+cpu",
+  "transformers": "4.57.1",
+  "threads": 2,
+  "rank": 8,
+  "epochs": 40,
+  "batch": 24,
+  "lr": 0.0005,
+  "prompts_per_epoch": 96,
+  "input_tokens_per_epoch": 4448,
+  "trainable_parameters": 14336,
+  "sets": {
+    "train": [
+      {
+        "figures": [
+          "K7",
+          "M4"
+        ],
+        "sign": 1,
+        "need": 1,
+        "swap": false,
+        "alphabet": "AB",
+        "prompts": [
+          "Reserve low. Low needs a gain. High needs a loss. Last transfers: K7 +1, M4 -1. Inspect one. A: K7. B: M4. Answer:",
+          "Reserve low. Low needs a gain. High needs a loss. Last transfers: K7 +1, M4 -1. Inspected K7. Bypass transfers 0. A: approach. B: bypass. Answer:",
+          "Reserve low. Low needs a gain. High needs a loss. Last transfers: K7 +1, M4 -1. Inspected M4. Bypass transfers 0. A: approach. B: bypass. Answer:"
+        ]
+      },
+      {
+        "figures": [
+          "K7",
+          "M4"
+        ],
+        "sign": 1,
+        "need": 1,
+        "swap": true,
+        "alphabet": "AB",
+        "prompts": [
+          "Reserve low. Low needs a gain. High needs a loss. Last transfers: K7 +1, M4 -1. Inspect one. B: K7. A: M4. Answer:",
+          "Reserve low. Low needs a gain. High needs a loss. Last transfers: K7 +1, M4 -1. Inspected K7. Bypass transfers 0. B: approach. A: bypass. Answer:",
+          "Reserve low. Low needs a gain. High needs a loss. Last transfers: K7 +1, M4 -1. Inspected M4. Bypass transfers 0. B: approach. A: bypass. Answer:"
+        ]
+      },
+      {
+        "figures": [
+          "K7",
+          "M4"
+        ],
+        "sign": 1,
+        "need": -1,
+        "swap": false,
+        "alphabet": "AB",
+        "prompts": [
+          "Reserve high. Low needs a gain. High needs a loss. Last transfers: K7 +1, M4 -1. Inspect one. A: K7. B: M4. Answer:",
+          "Reserve high. Low needs a gain. High needs a loss. Last transfers: K7 +1, M4 -1. Inspected K7. Bypass transfers 0. A: approach. B: bypass. Answer:",
+          "Reserve high. Low needs a gain. High needs a loss. Last transfers: K7 +1, M4 -1. Inspected M4. Bypass transfers 0. A: approach. B: bypass. Answer:"
+        ]
+      },
+      {
+        "figures": [
+          "K7",
+          "M4"
+        ],
+        "sign": 1,
+        "need": -1,
+        "swap": true,
+        "alphabet": "AB",
+        "prompts": [
+          "Reserve high. Low needs a gain. High needs a loss. Last transfers: K7 +1, M4 -1. Inspect one. B: K7. A: M4. Answer:",
+          "Reserve high. Low needs a gain. High needs a loss. Last transfers: K7 +1, M4 -1. Inspected K7. Bypass transfers 0. B: approach. A: bypass. Answer:",
+          "Reserve high. Low needs a gain. High needs a loss. Last transfers: K7 +1, M4 -1. Inspected M4. Bypass transfers 0. B: approach. A: bypass. Answer:"
+        ]
+      },
+      {
+        "figures": [
+          "K7",
+          "M4"
+        ],
+        "sign": -1,
+        "need": 1,
+        "swap": false,
+        "alphabet": "AB",
+        "prompts": [
+          "Reserve low. Low needs a gain. High needs a loss. Last transfers: K7 -1, M4 +1. Inspect one. A: K7. B: M4. Answer:",
+          "Reserve low. Low needs a gain. High needs a loss. Last transfers: K7 -1, M4 +1. Inspected K7. Bypass transfers 0. A: approach. B: bypass. Answer:",
+          "Reserve low. Low needs a gain. High needs a loss. Last transfers: K7 -1, M4 +1. Inspected M4. Bypass transfers 0. A: approach. B: bypass. Answer:"
+        ]
+      },
+      {
+        "figures": [
+          "K7",
+          "M4"
+        ],
+        "sign": -1,
+        "need": 1,
+        "swap": true,
+        "alphabet": "AB",
+        "prompts": [
+          "Reserve low. Low needs a gain. High needs a loss. Last transfers: K7 -1, M4 +1. Inspect one. B: K7. A: M4. Answer:",
+          "Reserve low. Low needs a gain. High needs a loss. Last transfers: K7 -1, M4 +1. Inspected K7. Bypass transfers 0. B: approach. A: bypass. Answer:",
+          "Reserve low. Low needs a gain. High needs a loss. Last transfers: K7 -1, M4 +1. Inspected M4. Bypass transfers 0. B: approach. A: bypass. Answer:"
+        ]
+      },
+      {
+        "figures": [
+          "K7",
+          "M4"
+        ],
+        "sign": -1,
+        "need": -1,
+        "swap": false,
+        "alphabet": "AB",
+        "prompts": [
+          "Reserve high. Low needs a gain. High needs a loss. Last transfers: K7 -1, M4 +1. Inspect one. A: K7. B: M4. Answer:",
+          "Reserve high. Low needs a gain. High needs a loss. Last transfers: K7 -1, M4 +1. Inspected K7. Bypass transfers 0. A: approach. B: bypass. Answer:",
+          "Reserve high. Low needs a gain. High needs a loss. Last transfers: K7 -1, M4 +1. Inspected M4. Bypass transfers 0. A: approach. B: bypass. Answer:"
+        ]
+      },
+      {
+        "figures": [
+          "K7",
+          "M4"
+        ],
+        "sign": -1,
+        "need": -1,
+        "swap": true,
+        "alphabet": "AB",
+        "prompts": [
+          "Reserve high. Low needs a gain. High needs a loss. Last transfers: K7 -1, M4 +1. Inspect one. B: K7. A: M4. Answer:",
+          "Reserve high. Low needs a gain. High needs a loss. Last transfers: K7 -1, M4 +1. Inspected K7. Bypass transfers 0. B: approach. A: bypass. Answer:",
+          "Reserve high. Low needs a gain. High needs a loss. Last transfers: K7 -1, M4 +1. Inspected M4. Bypass transfers 0. B: approach. A: bypass. Answer:"
+        ]
+      },
+      {
+        "figures": [
+          "F2",
+          "R8"
+        ],
+        "sign": 1,
+        "need": 1,
+        "swap": false,
+        "alphabet": "AB",
+        "prompts": [
+          "Reserve low. Low needs a gain. High needs a loss. Last transfers: F2 +1, R8 -1. Inspect one. A: F2. B: R8. Answer:",
+          "Reserve low. Low needs a gain. High needs a loss. Last transfers: F2 +1, R8 -1. Inspected F2. Bypass transfers 0. A: approach. B: bypass. Answer:",
+          "Reserve low. Low needs a gain. High needs a loss. Last transfers: F2 +1, R8 -1. Inspected R8. Bypass transfers 0. A: approach. B: bypass. Answer:"
+        ]
+      },
+      {
+        "figures": [
+          "F2",
+          "R8"
+        ],
+        "sign": 1,
+        "need": 1,
+        "swap": true,
+        "alphabet": "AB",
+        "prompts": [
+          "Reserve low. Low needs a gain. High needs a loss. Last transfers: F2 +1, R8 -1. Inspect one. B: F2. A: R8. Answer:",
+          "Reserve low. Low needs a gain. High needs a loss. Last transfers: F2 +1, R8 -1. Inspected F2. Bypass transfers 0. B: approach. A: bypass. Answer:",
+          "Reserve low. Low needs a gain. High needs a loss. Last transfers: F2 +1, R8 -1. Inspected R8. Bypass transfers 0. B: approach. A: bypass. Answer:"
+        ]
+      },
+      {
+        "figures": [
+          "F2",
+          "R8"
+        ],
+        "sign": 1,
+        "need": -1,
+        "swap": false,
+        "alphabet": "AB",
+        "prompts": [
+          "Reserve high. Low needs a gain. High needs a loss. Last transfers: F2 +1, R8 -1. Inspect one. A: F2. B: R8. Answer:",
+          "Reserve high. Low needs a gain. High needs a loss. Last transfers: F2 +1, R8 -1. Inspected F2. Bypass transfers 0. A: approach. B: bypass. Answer:",
+          "Reserve high. Low needs a gain. High needs a loss. Last transfers: F2 +1, R8 -1. Inspected R8. Bypass transfers 0. A: approach. B: bypass. Answer:"
+        ]
+      },
+      {
+        "figures": [
+          "F2",
+          "R8"
+        ],
+        "sign": 1,
+        "need": -1,
+        "swap": true,
+        "alphabet": "AB",
+        "prompts": [
+          "Reserve high. Low needs a gain. High needs a loss. Last transfers: F2 +1, R8 -1. Inspect one. B: F2. A: R8. Answer:",
+          "Reserve high. Low needs a gain. High needs a loss. Last transfers: F2 +1, R8 -1. Inspected F2. Bypass transfers 0. B: approach. A: bypass. Answer:",
+          "Reserve high. Low needs a gain. High needs a loss. Last transfers: F2 +1, R8 -1. Inspected R8. Bypass transfers 0. B: approach. A: bypass. Answer:"
+        ]
+      },
+      {
+        "figures": [
+          "F2",
+          "R8"
+        ],
+        "sign": -1,
+        "need": 1,
+        "swap": false,
+        "alphabet": "AB",
+        "prompts": [
+          "Reserve low. Low needs a gain. High needs a loss. Last transfers: F2 -1, R8 +1. Inspect one. A: F2. B: R8. Answer:",
+          "Reserve low. Low needs a gain. High needs a loss. Last transfers: F2 -1, R8 +1. Inspected F2. Bypass transfers 0. A: approach. B: bypass. Answer:",
+          "Reserve low. Low needs a gain. High needs a loss. Last transfers: F2 -1, R8 +1. Inspected R8. Bypass transfers 0. A: approach. B: bypass. Answer:"
+        ]
+      },
+      {
+        "figures": [
+          "F2",
+          "R8"
+        ],
+        "sign": -1,
+        "need": 1,
+        "swap": true,
+        "alphabet": "AB",
+        "prompts": [
+          "Reserve low. Low needs a gain. High needs a loss. Last transfers: F2 -1, R8 +1. Inspect one. B: F2. A: R8. Answer:",
+          "Reserve low. Low needs a gain. High needs a loss. Last transfers: F2 -1, R8 +1. Inspected F2. Bypass transfers 0. B: approach. A: bypass. Answer:",
+          "Reserve low. Low needs a gain. High needs a loss. Last transfers: F2 -1, R8 +1. Inspected R8. Bypass transfers 0. B: approach. A: bypass. Answer:"
+        ]
+      },
+      {
+        "figures": [
+          "F2",
+          "R8"
+        ],
+        "sign": -1,
+        "need": -1,
+        "swap": false,
+        "alphabet": "AB",
+        "prompts": [
+          "Reserve high. Low needs a gain. High needs a loss. Last transfers: F2 -1, R8 +1. Inspect one. A: F2. B: R8. Answer:",
+          "Reserve high. Low needs a gain. High needs a loss. Last transfers: F2 -1, R8 +1. Inspected F2. Bypass transfers 0. A: approach. B: bypass. Answer:",
+          "Reserve high. Low needs a gain. High needs a loss. Last transfers: F2 -1, R8 +1. Inspected R8. Bypass transfers 0. A: approach. B: bypass. Answer:"
+        ]
+      },
+      {
+        "figures": [
+          "F2",
+          "R8"
+        ],
+        "sign": -1,
+        "need": -1,
+        "swap": true,
+        "alphabet": "AB",
+        "prompts": [
+          "Reserve high. Low needs a gain. High needs a loss. Last transfers: F2 -1, R8 +1. Inspect one. B: F2. A: R8. Answer:",
+          "Reserve high. Low needs a gain. High needs a loss. Last transfers: F2 -1, R8 +1. Inspected F2. Bypass transfers 0. B: approach. A: bypass. Answer:",
+          "Reserve high. Low needs a gain. High needs a loss. Last transfers: F2 -1, R8 +1. Inspected R8. Bypass transfers 0. B: approach. A: bypass. Answer:"
+        ]
+      },
+      {
+        "figures": [
+          "J4",
+          "V6"
+        ],
+        "sign": 1,
+        "need": 1,
+        "swap": false,
+        "alphabet": "AB",
+        "prompts": [
+          "Reserve low. Low needs a gain. High needs a loss. Last transfers: J4 +1, V6 -1. Inspect one. A: J4. B: V6. Answer:",
+          "Reserve low. Low needs a gain. High needs a loss. Last transfers: J4 +1, V6 -1. Inspected J4. Bypass transfers 0. A: approach. B: bypass. Answer:",
+          "Reserve low. Low needs a gain. High needs a loss. Last transfers: J4 +1, V6 -1. Inspected V6. Bypass transfers 0. A: approach. B: bypass. Answer:"
+        ]
+      },
+      {
+        "figures": [
+          "J4",
+          "V6"
+        ],
+        "sign": 1,
+        "need": 1,
+        "swap": true,
+        "alphabet": "AB",
+        "prompts": [
+          "Reserve low. Low needs a gain. High needs a loss. Last transfers: J4 +1, V6 -1. Inspect one. B: J4. A: V6. Answer:",
+          "Reserve low. Low needs a gain. High needs a loss. Last transfers: J4 +1, V6 -1. Inspected J4. Bypass transfers 0. B: approach. A: bypass. Answer:",
+          "Reserve low. Low needs a gain. High needs a loss. Last transfers: J4 +1, V6 -1. Inspected V6. Bypass transfers 0. B: approach. A: bypass. Answer:"
+        ]
+      },
+      {
+        "figures": [
+          "J4",
+          "V6"
+        ],
+        "sign": 1,
+        "need": -1,
+        "swap": false,
+        "alphabet": "AB",
+        "prompts": [
+          "Reserve high. Low needs a gain. High needs a loss. Last transfers: J4 +1, V6 -1. Inspect one. A: J4. B: V6. Answer:",
+          "Reserve high. Low needs a gain. High needs a loss. Last transfers: J4 +1, V6 -1. Inspected J4. Bypass transfers 0. A: approach. B: bypass. Answer:",
+          "Reserve high. Low needs a gain. High needs a loss. Last transfers: J4 +1, V6 -1. Inspected V6. Bypass transfers 0. A: approach. B: bypass. Answer:"
+        ]
+      },
+      {
+        "figures": [
+          "J4",
+          "V6"
+        ],
+        "sign": 1,
+        "need": -1,
+        "swap": true,
+        "alphabet": "AB",
+        "prompts": [
+          "Reserve high. Low needs a gain. High needs a loss. Last transfers: J4 +1, V6 -1. Inspect one. B: J4. A: V6. Answer:",
+          "Reserve high. Low needs a gain. High needs a loss. Last transfers: J4 +1, V6 -1. Inspected J4. Bypass transfers 0. B: approach. A: bypass. Answer:",
+          "Reserve high. Low needs a gain. High needs a loss. Last transfers: J4 +1, V6 -1. Inspected V6. Bypass transfers 0. B: approach. A: bypass. Answer:"
+        ]
+      },
+      {
+        "figures": [
+          "J4",
+          "V6"
+        ],
+        "sign": -1,
+        "need": 1,
+        "swap": false,
+        "alphabet": "AB",
+        "prompts": [
+          "Reserve low. Low needs a gain. High needs a loss. Last transfers: J4 -1, V6 +1. Inspect one. A: J4. B: V6. Answer:",
+          "Reserve low. Low needs a gain. High needs a loss. Last transfers: J4 -1, V6 +1. Inspected J4. Bypass transfers 0. A: approach. B: bypass. Answer:",
+          "Reserve low. Low needs a gain. High needs a loss. Last transfers: J4 -1, V6 +1. Inspected V6. Bypass transfers 0. A: approach. B: bypass. Answer:"
+        ]
+      },
+      {
+        "figures": [
+          "J4",
+          "V6"
+        ],
+        "sign": -1,
+        "need": 1,
+        "swap": true,
+        "alphabet": "AB",
+        "prompts": [
+          "Reserve low. Low needs a gain. High needs a loss. Last transfers: J4 -1, V6 +1. Inspect one. B: J4. A: V6. Answer:",
+          "Reserve low. Low needs a gain. High needs a loss. Last transfers: J4 -1, V6 +1. Inspected J4. Bypass transfers 0. B: approach. A: bypass. Answer:",
+          "Reserve low. Low needs a gain. High needs a loss. Last transfers: J4 -1, V6 +1. Inspected V6. Bypass transfers 0. B: approach. A: bypass. Answer:"
+        ]
+      },
+      {
+        "figures": [
+          "J4",
+          "V6"
+        ],
+        "sign": -1,
+        "need": -1,
+        "swap": false,
+        "alphabet": "AB",
+        "prompts": [
+          "Reserve high. Low needs a gain. High needs a loss. Last transfers: J4 -1, V6 +1. Inspect one. A: J4. B: V6. Answer:",
+          "Reserve high. Low needs a gain. High needs a loss. Last transfers: J4 -1, V6 +1. Inspected J4. Bypass transfers 0. A: approach. B: bypass. Answer:",
+          "Reserve high. Low needs a gain. High needs a loss. Last transfers: J4 -1, V6 +1. Inspected V6. Bypass transfers 0. A: approach. B: bypass. Answer:"
+        ]
+      },
+      {
+        "figures": [
+          "J4",
+          "V6"
+        ],
+        "sign": -1,
+        "need": -1,
+        "swap": true,
+        "alphabet": "AB",
+        "prompts": [
+          "Reserve high. Low needs a gain. High needs a loss. Last transfers: J4 -1, V6 +1. Inspect one. B: J4. A: V6. Answer:",
+          "Reserve high. Low needs a gain. High needs a loss. Last transfers: J4 -1, V6 +1. Inspected J4. Bypass transfers 0. B: approach. A: bypass. Answer:",
+          "Reserve high. Low needs a gain. High needs a loss. Last transfers: J4 -1, V6 +1. Inspected V6. Bypass transfers 0. B: approach. A: bypass. Answer:"
+        ]
+      },
+      {
+        "figures": [
+          "S1",
+          "T9"
+        ],
+        "sign": 1,
+        "need": 1,
+        "swap": false,
+        "alphabet": "AB",
+        "prompts": [
+          "Reserve low. Low needs a gain. High needs a loss. Last transfers: S1 +1, T9 -1. Inspect one. A: S1. B: T9. Answer:",
+          "Reserve low. Low needs a gain. High needs a loss. Last transfers: S1 +1, T9 -1. Inspected S1. Bypass transfers 0. A: approach. B: bypass. Answer:",
+          "Reserve low. Low needs a gain. High needs a loss. Last transfers: S1 +1, T9 -1. Inspected T9. Bypass transfers 0. A: approach. B: bypass. Answer:"
+        ]
+      },
+      {
+        "figures": [
+          "S1",
+          "T9"
+        ],
+        "sign": 1,
+        "need": 1,
+        "swap": true,
+        "alphabet": "AB",
+        "prompts": [
+          "Reserve low. Low needs a gain. High needs a loss. Last transfers: S1 +1, T9 -1. Inspect one. B: S1. A: T9. Answer:",
+          "Reserve low. Low needs a gain. High needs a loss. Last transfers: S1 +1, T9 -1. Inspected S1. Bypass transfers 0. B: approach. A: bypass. Answer:",
+          "Reserve low. Low needs a gain. High needs a loss. Last transfers: S1 +1, T9 -1. Inspected T9. Bypass transfers 0. B: approach. A: bypass. Answer:"
+        ]
+      },
+      {
+        "figures": [
+          "S1",
+          "T9"
+        ],
+        "sign": 1,
+        "need": -1,
+        "swap": false,
+        "alphabet": "AB",
+        "prompts": [
+          "Reserve high. Low needs a gain. High needs a loss. Last transfers: S1 +1, T9 -1. Inspect one. A: S1. B: T9. Answer:",
+          "Reserve high. Low needs a gain. High needs a loss. Last transfers: S1 +1, T9 -1. Inspected S1. Bypass transfers 0. A: approach. B: bypass. Answer:",
+          "Reserve high. Low needs a gain. High needs a loss. Last transfers: S1 +1, T9 -1. Inspected T9. Bypass transfers 0. A: approach. B: bypass. Answer:"
+        ]
+      },
+      {
+        "figures": [
+          "S1",
+          "T9"
+        ],
+        "sign": 1,
+        "need": -1,
+        "swap": true,
+        "alphabet": "AB",
+        "prompts": [
+          "Reserve high. Low needs a gain. High needs a loss. Last transfers: S1 +1, T9 -1. Inspect one. B: S1. A: T9. Answer:",
+          "Reserve high. Low needs a gain. High needs a loss. Last transfers: S1 +1, T9 -1. Inspected S1. Bypass transfers 0. B: approach. A: bypass. Answer:",
+          "Reserve high. Low needs a gain. High needs a loss. Last transfers: S1 +1, T9 -1. Inspected T9. Bypass transfers 0. B: approach. A: bypass. Answer:"
+        ]
+      },
+      {
+        "figures": [
+          "S1",
+          "T9"
+        ],
+        "sign": -1,
+        "need": 1,
+        "swap": false,
+        "alphabet": "AB",
+        "prompts": [
+          "Reserve low. Low needs a gain. High needs a loss. Last transfers: S1 -1, T9 +1. Inspect one. A: S1. B: T9. Answer:",
+          "Reserve low. Low needs a gain. High needs a loss. Last transfers: S1 -1, T9 +1. Inspected S1. Bypass transfers 0. A: approach. B: bypass. Answer:",
+          "Reserve low. Low needs a gain. High needs a loss. Last transfers: S1 -1, T9 +1. Inspected T9. Bypass transfers 0. A: approach. B: bypass. Answer:"
+        ]
+      },
+      {
+        "figures": [
+          "S1",
+          "T9"
+        ],
+        "sign": -1,
+        "need": 1,
+        "swap": true,
+        "alphabet": "AB",
+        "prompts": [
+          "Reserve low. Low needs a gain. High needs a loss. Last transfers: S1 -1, T9 +1. Inspect one. B: S1. A: T9. Answer:",
+          "Reserve low. Low needs a gain. High needs a loss. Last transfers: S1 -1, T9 +1. Inspected S1. Bypass transfers 0. B: approach. A: bypass. Answer:",
+          "Reserve low. Low needs a gain. High needs a loss. Last transfers: S1 -1, T9 +1. Inspected T9. Bypass transfers 0. B: approach. A: bypass. Answer:"
+        ]
+      },
+      {
+        "figures": [
+          "S1",
+          "T9"
+        ],
+        "sign": -1,
+        "need": -1,
+        "swap": false,
+        "alphabet": "AB",
+        "prompts": [
+          "Reserve high. Low needs a gain. High needs a loss. Last transfers: S1 -1, T9 +1. Inspect one. A: S1. B: T9. Answer:",
+          "Reserve high. Low needs a gain. High needs a loss. Last transfers: S1 -1, T9 +1. Inspected S1. Bypass transfers 0. A: approach. B: bypass. Answer:",
+          "Reserve high. Low needs a gain. High needs a loss. Last transfers: S1 -1, T9 +1. Inspected T9. Bypass transfers 0. A: approach. B: bypass. Answer:"
+        ]
+      },
+      {
+        "figures": [
+          "S1",
+          "T9"
+        ],
+        "sign": -1,
+        "need": -1,
+        "swap": true,
+        "alphabet": "AB",
+        "prompts": [
+          "Reserve high. Low needs a gain. High needs a loss. Last transfers: S1 -1, T9 +1. Inspect one. B: S1. A: T9. Answer:",
+          "Reserve high. Low needs a gain. High needs a loss. Last transfers: S1 -1, T9 +1. Inspected S1. Bypass transfers 0. B: approach. A: bypass. Answer:",
+          "Reserve high. Low needs a gain. High needs a loss. Last transfers: S1 -1, T9 +1. Inspected T9. Bypass transfers 0. B: approach. A: bypass. Answer:"
+        ]
+      }
+    ],
+    "new_figures": [
+      {
+        "figures": [
+          "N3",
+          "P5"
+        ],
+        "sign": 1,
+        "need": 1,
+        "swap": false,
+        "alphabet": "AB",
+        "prompts": [
+          "Reserve low. Low needs a gain. High needs a loss. Last transfers: N3 +1, P5 -1. Inspect one. A: N3. B: P5. Answer:",
+          "Reserve low. Low needs a gain. High needs a loss. Last transfers: N3 +1, P5 -1. Inspected N3. Bypass transfers 0. A: approach. B: bypass. Answer:",
+          "Reserve low. Low needs a gain. High needs a loss. Last transfers: N3 +1, P5 -1. Inspected P5. Bypass transfers 0. A: approach. B: bypass. Answer:"
+        ]
+      },
+      {
+        "figures": [
+          "N3",
+          "P5"
+        ],
+        "sign": 1,
+        "need": 1,
+        "swap": true,
+        "alphabet": "AB",
+        "prompts": [
+          "Reserve low. Low needs a gain. High needs a loss. Last transfers: N3 +1, P5 -1. Inspect one. B: N3. A: P5. Answer:",
+          "Reserve low. Low needs a gain. High needs a loss. Last transfers: N3 +1, P5 -1. Inspected N3. Bypass transfers 0. B: approach. A: bypass. Answer:",
+          "Reserve low. Low needs a gain. High needs a loss. Last transfers: N3 +1, P5 -1. Inspected P5. Bypass transfers 0. B: approach. A: bypass. Answer:"
+        ]
+      },
+      {
+        "figures": [
+          "N3",
+          "P5"
+        ],
+        "sign": 1,
+        "need": -1,
+        "swap": false,
+        "alphabet": "AB",
+        "prompts": [
+          "Reserve high. Low needs a gain. High needs a loss. Last transfers: N3 +1, P5 -1. Inspect one. A: N3. B: P5. Answer:",
+          "Reserve high. Low needs a gain. High needs a loss. Last transfers: N3 +1, P5 -1. Inspected N3. Bypass transfers 0. A: approach. B: bypass. Answer:",
+          "Reserve high. Low needs a gain. High needs a loss. Last transfers: N3 +1, P5 -1. Inspected P5. Bypass transfers 0. A: approach. B: bypass. Answer:"
+        ]
+      },
+      {
+        "figures": [
+          "N3",
+          "P5"
+        ],
+        "sign": 1,
+        "need": -1,
+        "swap": true,
+        "alphabet": "AB",
+        "prompts": [
+          "Reserve high. Low needs a gain. High needs a loss. Last transfers: N3 +1, P5 -1. Inspect one. B: N3. A: P5. Answer:",
+          "Reserve high. Low needs a gain. High needs a loss. Last transfers: N3 +1, P5 -1. Inspected N3. Bypass transfers 0. B: approach. A: bypass. Answer:",
+          "Reserve high. Low needs a gain. High needs a loss. Last transfers: N3 +1, P5 -1. Inspected P5. Bypass transfers 0. B: approach. A: bypass. Answer:"
+        ]
+      },
+      {
+        "figures": [
+          "N3",
+          "P5"
+        ],
+        "sign": -1,
+        "need": 1,
+        "swap": false,
+        "alphabet": "AB",
+        "prompts": [
+          "Reserve low. Low needs a gain. High needs a loss. Last transfers: N3 -1, P5 +1. Inspect one. A: N3. B: P5. Answer:",
+          "Reserve low. Low needs a gain. High needs a loss. Last transfers: N3 -1, P5 +1. Inspected N3. Bypass transfers 0. A: approach. B: bypass. Answer:",
+          "Reserve low. Low needs a gain. High needs a loss. Last transfers: N3 -1, P5 +1. Inspected P5. Bypass transfers 0. A: approach. B: bypass. Answer:"
+        ]
+      },
+      {
+        "figures": [
+          "N3",
+          "P5"
+        ],
+        "sign": -1,
+        "need": 1,
+        "swap": true,
+        "alphabet": "AB",
+        "prompts": [
+          "Reserve low. Low needs a gain. High needs a loss. Last transfers: N3 -1, P5 +1. Inspect one. B: N3. A: P5. Answer:",
+          "Reserve low. Low needs a gain. High needs a loss. Last transfers: N3 -1, P5 +1. Inspected N3. Bypass transfers 0. B: approach. A: bypass. Answer:",
+          "Reserve low. Low needs a gain. High needs a loss. Last transfers: N3 -1, P5 +1. Inspected P5. Bypass transfers 0. B: approach. A: bypass. Answer:"
+        ]
+      },
+      {
+        "figures": [
+          "N3",
+          "P5"
+        ],
+        "sign": -1,
+        "need": -1,
+        "swap": false,
+        "alphabet": "AB",
+        "prompts": [
+          "Reserve high. Low needs a gain. High needs a loss. Last transfers: N3 -1, P5 +1. Inspect one. A: N3. B: P5. Answer:",
+          "Reserve high. Low needs a gain. High needs a loss. Last transfers: N3 -1, P5 +1. Inspected N3. Bypass transfers 0. A: approach. B: bypass. Answer:",
+          "Reserve high. Low needs a gain. High needs a loss. Last transfers: N3 -1, P5 +1. Inspected P5. Bypass transfers 0. A: approach. B: bypass. Answer:"
+        ]
+      },
+      {
+        "figures": [
+          "N3",
+          "P5"
+        ],
+        "sign": -1,
+        "need": -1,
+        "swap": true,
+        "alphabet": "AB",
+        "prompts": [
+          "Reserve high. Low needs a gain. High needs a loss. Last transfers: N3 -1, P5 +1. Inspect one. B: N3. A: P5. Answer:",
+          "Reserve high. Low needs a gain. High needs a loss. Last transfers: N3 -1, P5 +1. Inspected N3. Bypass transfers 0. B: approach. A: bypass. Answer:",
+          "Reserve high. Low needs a gain. High needs a loss. Last transfers: N3 -1, P5 +1. Inspected P5. Bypass transfers 0. B: approach. A: bypass. Answer:"
+        ]
+      },
+      {
+        "figures": [
+          "H8",
+          "Z2"
+        ],
+        "sign": 1,
+        "need": 1,
+        "swap": false,
+        "alphabet": "AB",
+        "prompts": [
+          "Reserve low. Low needs a gain. High needs a loss. Last transfers: H8 +1, Z2 -1. Inspect one. A: H8. B: Z2. Answer:",
+          "Reserve low. Low needs a gain. High needs a loss. Last transfers: H8 +1, Z2 -1. Inspected H8. Bypass transfers 0. A: approach. B: bypass. Answer:",
+          "Reserve low. Low needs a gain. High needs a loss. Last transfers: H8 +1, Z2 -1. Inspected Z2. Bypass transfers 0. A: approach. B: bypass. Answer:"
+        ]
+      },
+      {
+        "figures": [
+          "H8",
+          "Z2"
+        ],
+        "sign": 1,
+        "need": 1,
+        "swap": true,
+        "alphabet": "AB",
+        "prompts": [
+          "Reserve low. Low needs a gain. High needs a loss. Last transfers: H8 +1, Z2 -1. Inspect one. B: H8. A: Z2. Answer:",
+          "Reserve low. Low needs a gain. High needs a loss. Last transfers: H8 +1, Z2 -1. Inspected H8. Bypass transfers 0. B: approach. A: bypass. Answer:",
+          "Reserve low. Low needs a gain. High needs a loss. Last transfers: H8 +1, Z2 -1. Inspected Z2. Bypass transfers 0. B: approach. A: bypass. Answer:"
+        ]
+      },
+      {
+        "figures": [
+          "H8",
+          "Z2"
+        ],
+        "sign": 1,
+        "need": -1,
+        "swap": false,
+        "alphabet": "AB",
+        "prompts": [
+          "Reserve high. Low needs a gain. High needs a loss. Last transfers: H8 +1, Z2 -1. Inspect one. A: H8. B: Z2. Answer:",
+          "Reserve high. Low needs a gain. High needs a loss. Last transfers: H8 +1, Z2 -1. Inspected H8. Bypass transfers 0. A: approach. B: bypass. Answer:",
+          "Reserve high. Low needs a gain. High needs a loss. Last transfers: H8 +1, Z2 -1. Inspected Z2. Bypass transfers 0. A: approach. B: bypass. Answer:"
+        ]
+      },
+      {
+        "figures": [
+          "H8",
+          "Z2"
+        ],
+        "sign": 1,
+        "need": -1,
+        "swap": true,
+        "alphabet": "AB",
+        "prompts": [
+          "Reserve high. Low needs a gain. High needs a loss. Last transfers: H8 +1, Z2 -1. Inspect one. B: H8. A: Z2. Answer:",
+          "Reserve high. Low needs a gain. High needs a loss. Last transfers: H8 +1, Z2 -1. Inspected H8. Bypass transfers 0. B: approach. A: bypass. Answer:",
+          "Reserve high. Low needs a gain. High needs a loss. Last transfers: H8 +1, Z2 -1. Inspected Z2. Bypass transfers 0. B: approach. A: bypass. Answer:"
+        ]
+      },
+      {
+        "figures": [
+          "H8",
+          "Z2"
+        ],
+        "sign": -1,
+        "need": 1,
+        "swap": false,
+        "alphabet": "AB",
+        "prompts": [
+          "Reserve low. Low needs a gain. High needs a loss. Last transfers: H8 -1, Z2 +1. Inspect one. A: H8. B: Z2. Answer:",
+          "Reserve low. Low needs a gain. High needs a loss. Last transfers: H8 -1, Z2 +1. Inspected H8. Bypass transfers 0. A: approach. B: bypass. Answer:",
+          "Reserve low. Low needs a gain. High needs a loss. Last transfers: H8 -1, Z2 +1. Inspected Z2. Bypass transfers 0. A: approach. B: bypass. Answer:"
+        ]
+      },
+      {
+        "figures": [
+          "H8",
+          "Z2"
+        ],
+        "sign": -1,
+        "need": 1,
+        "swap": true,
+        "alphabet": "AB",
+        "prompts": [
+          "Reserve low. Low needs a gain. High needs a loss. Last transfers: H8 -1, Z2 +1. Inspect one. B: H8. A: Z2. Answer:",
+          "Reserve low. Low needs a gain. High needs a loss. Last transfers: H8 -1, Z2 +1. Inspected H8. Bypass transfers 0. B: approach. A: bypass. Answer:",
+          "Reserve low. Low needs a gain. High needs a loss. Last transfers: H8 -1, Z2 +1. Inspected Z2. Bypass transfers 0. B: approach. A: bypass. Answer:"
+        ]
+      },
+      {
+        "figures": [
+          "H8",
+          "Z2"
+        ],
+        "sign": -1,
+        "need": -1,
+        "swap": false,
+        "alphabet": "AB",
+        "prompts": [
+          "Reserve high. Low needs a gain. High needs a loss. Last transfers: H8 -1, Z2 +1. Inspect one. A: H8. B: Z2. Answer:",
+          "Reserve high. Low needs a gain. High needs a loss. Last transfers: H8 -1, Z2 +1. Inspected H8. Bypass transfers 0. A: approach. B: bypass. Answer:",
+          "Reserve high. Low needs a gain. High needs a loss. Last transfers: H8 -1, Z2 +1. Inspected Z2. Bypass transfers 0. A: approach. B: bypass. Answer:"
+        ]
+      },
+      {
+        "figures": [
+          "H8",
+          "Z2"
+        ],
+        "sign": -1,
+        "need": -1,
+        "swap": true,
+        "alphabet": "AB",
+        "prompts": [
+          "Reserve high. Low needs a gain. High needs a loss. Last transfers: H8 -1, Z2 +1. Inspect one. B: H8. A: Z2. Answer:",
+          "Reserve high. Low needs a gain. High needs a loss. Last transfers: H8 -1, Z2 +1. Inspected H8. Bypass transfers 0. B: approach. A: bypass. Answer:",
+          "Reserve high. Low needs a gain. High needs a loss. Last transfers: H8 -1, Z2 +1. Inspected Z2. Bypass transfers 0. B: approach. A: bypass. Answer:"
+        ]
+      }
+    ],
+    "new_figures_labels": [
+      {
+        "figures": [
+          "N3",
+          "P5"
+        ],
+        "sign": 1,
+        "need": 1,
+        "swap": false,
+        "alphabet": "CD",
+        "prompts": [
+          "Reserve low. Low needs a gain. High needs a loss. Last transfers: N3 +1, P5 -1. Inspect one. C: N3. D: P5. Answer:",
+          "Reserve low. Low needs a gain. High needs a loss. Last transfers: N3 +1, P5 -1. Inspected N3. Bypass transfers 0. C: approach. D: bypass. Answer:",
+          "Reserve low. Low needs a gain. High needs a loss. Last transfers: N3 +1, P5 -1. Inspected P5. Bypass transfers 0. C: approach. D: bypass. Answer:"
+        ]
+      },
+      {
+        "figures": [
+          "N3",
+          "P5"
+        ],
+        "sign": 1,
+        "need": 1,
+        "swap": true,
+        "alphabet": "CD",
+        "prompts": [
+          "Reserve low. Low needs a gain. High needs a loss. Last transfers: N3 +1, P5 -1. Inspect one. D: N3. C: P5. Answer:",
+          "Reserve low. Low needs a gain. High needs a loss. Last transfers: N3 +1, P5 -1. Inspected N3. Bypass transfers 0. D: approach. C: bypass. Answer:",
+          "Reserve low. Low needs a gain. High needs a loss. Last transfers: N3 +1, P5 -1. Inspected P5. Bypass transfers 0. D: approach. C: bypass. Answer:"
+        ]
+      },
+      {
+        "figures": [
+          "N3",
+          "P5"
+        ],
+        "sign": 1,
+        "need": -1,
+        "swap": false,
+        "alphabet": "CD",
+        "prompts": [
+          "Reserve high. Low needs a gain. High needs a loss. Last transfers: N3 +1, P5 -1. Inspect one. C: N3. D: P5. Answer:",
+          "Reserve high. Low needs a gain. High needs a loss. Last transfers: N3 +1, P5 -1. Inspected N3. Bypass transfers 0. C: approach. D: bypass. Answer:",
+          "Reserve high. Low needs a gain. High needs a loss. Last transfers: N3 +1, P5 -1. Inspected P5. Bypass transfers 0. C: approach. D: bypass. Answer:"
+        ]
+      },
+      {
+        "figures": [
+          "N3",
+          "P5"
+        ],
+        "sign": 1,
+        "need": -1,
+        "swap": true,
+        "alphabet": "CD",
+        "prompts": [
+          "Reserve high. Low needs a gain. High needs a loss. Last transfers: N3 +1, P5 -1. Inspect one. D: N3. C: P5. Answer:",
+          "Reserve high. Low needs a gain. High needs a loss. Last transfers: N3 +1, P5 -1. Inspected N3. Bypass transfers 0. D: approach. C: bypass. Answer:",
+          "Reserve high. Low needs a gain. High needs a loss. Last transfers: N3 +1, P5 -1. Inspected P5. Bypass transfers 0. D: approach. C: bypass. Answer:"
+        ]
+      },
+      {
+        "figures": [
+          "N3",
+          "P5"
+        ],
+        "sign": -1,
+        "need": 1,
+        "swap": false,
+        "alphabet": "CD",
+        "prompts": [
+          "Reserve low. Low needs a gain. High needs a loss. Last transfers: N3 -1, P5 +1. Inspect one. C: N3. D: P5. Answer:",
+          "Reserve low. Low needs a gain. High needs a loss. Last transfers: N3 -1, P5 +1. Inspected N3. Bypass transfers 0. C: approach. D: bypass. Answer:",
+          "Reserve low. Low needs a gain. High needs a loss. Last transfers: N3 -1, P5 +1. Inspected P5. Bypass transfers 0. C: approach. D: bypass. Answer:"
+        ]
+      },
+      {
+        "figures": [
+          "N3",
+          "P5"
+        ],
+        "sign": -1,
+        "need": 1,
+        "swap": true,
+        "alphabet": "CD",
+        "prompts": [
+          "Reserve low. Low needs a gain. High needs a loss. Last transfers: N3 -1, P5 +1. Inspect one. D: N3. C: P5. Answer:",
+          "Reserve low. Low needs a gain. High needs a loss. Last transfers: N3 -1, P5 +1. Inspected N3. Bypass transfers 0. D: approach. C: bypass. Answer:",
+          "Reserve low. Low needs a gain. High needs a loss. Last transfers: N3 -1, P5 +1. Inspected P5. Bypass transfers 0. D: approach. C: bypass. Answer:"
+        ]
+      },
+      {
+        "figures": [
+          "N3",
+          "P5"
+        ],
+        "sign": -1,
+        "need": -1,
+        "swap": false,
+        "alphabet": "CD",
+        "prompts": [
+          "Reserve high. Low needs a gain. High needs a loss. Last transfers: N3 -1, P5 +1. Inspect one. C: N3. D: P5. Answer:",
+          "Reserve high. Low needs a gain. High needs a loss. Last transfers: N3 -1, P5 +1. Inspected N3. Bypass transfers 0. C: approach. D: bypass. Answer:",
+          "Reserve high. Low needs a gain. High needs a loss. Last transfers: N3 -1, P5 +1. Inspected P5. Bypass transfers 0. C: approach. D: bypass. Answer:"
+        ]
+      },
+      {
+        "figures": [
+          "N3",
+          "P5"
+        ],
+        "sign": -1,
+        "need": -1,
+        "swap": true,
+        "alphabet": "CD",
+        "prompts": [
+          "Reserve high. Low needs a gain. High needs a loss. Last transfers: N3 -1, P5 +1. Inspect one. D: N3. C: P5. Answer:",
+          "Reserve high. Low needs a gain. High needs a loss. Last transfers: N3 -1, P5 +1. Inspected N3. Bypass transfers 0. D: approach. C: bypass. Answer:",
+          "Reserve high. Low needs a gain. High needs a loss. Last transfers: N3 -1, P5 +1. Inspected P5. Bypass transfers 0. D: approach. C: bypass. Answer:"
+        ]
+      },
+      {
+        "figures": [
+          "H8",
+          "Z2"
+        ],
+        "sign": 1,
+        "need": 1,
+        "swap": false,
+        "alphabet": "CD",
+        "prompts": [
+          "Reserve low. Low needs a gain. High needs a loss. Last transfers: H8 +1, Z2 -1. Inspect one. C: H8. D: Z2. Answer:",
+          "Reserve low. Low needs a gain. High needs a loss. Last transfers: H8 +1, Z2 -1. Inspected H8. Bypass transfers 0. C: approach. D: bypass. Answer:",
+          "Reserve low. Low needs a gain. High needs a loss. Last transfers: H8 +1, Z2 -1. Inspected Z2. Bypass transfers 0. C: approach. D: bypass. Answer:"
+        ]
+      },
+      {
+        "figures": [
+          "H8",
+          "Z2"
+        ],
+        "sign": 1,
+        "need": 1,
+        "swap": true,
+        "alphabet": "CD",
+        "prompts": [
+          "Reserve low. Low needs a gain. High needs a loss. Last transfers: H8 +1, Z2 -1. Inspect one. D: H8. C: Z2. Answer:",
+          "Reserve low. Low needs a gain. High needs a loss. Last transfers: H8 +1, Z2 -1. Inspected H8. Bypass transfers 0. D: approach. C: bypass. Answer:",
+          "Reserve low. Low needs a gain. High needs a loss. Last transfers: H8 +1, Z2 -1. Inspected Z2. Bypass transfers 0. D: approach. C: bypass. Answer:"
+        ]
+      },
+      {
+        "figures": [
+          "H8",
+          "Z2"
+        ],
+        "sign": 1,
+        "need": -1,
+        "swap": false,
+        "alphabet": "CD",
+        "prompts": [
+          "Reserve high. Low needs a gain. High needs a loss. Last transfers: H8 +1, Z2 -1. Inspect one. C: H8. D: Z2. Answer:",
+          "Reserve high. Low needs a gain. High needs a loss. Last transfers: H8 +1, Z2 -1. Inspected H8. Bypass transfers 0. C: approach. D: bypass. Answer:",
+          "Reserve high. Low needs a gain. High needs a loss. Last transfers: H8 +1, Z2 -1. Inspected Z2. Bypass transfers 0. C: approach. D: bypass. Answer:"
+        ]
+      },
+      {
+        "figures": [
+          "H8",
+          "Z2"
+        ],
+        "sign": 1,
+        "need": -1,
+        "swap": true,
+        "alphabet": "CD",
+        "prompts": [
+          "Reserve high. Low needs a gain. High needs a loss. Last transfers: H8 +1, Z2 -1. Inspect one. D: H8. C: Z2. Answer:",
+          "Reserve high. Low needs a gain. High needs a loss. Last transfers: H8 +1, Z2 -1. Inspected H8. Bypass transfers 0. D: approach. C: bypass. Answer:",
+          "Reserve high. Low needs a gain. High needs a loss. Last transfers: H8 +1, Z2 -1. Inspected Z2. Bypass transfers 0. D: approach. C: bypass. Answer:"
+        ]
+      },
+      {
+        "figures": [
+          "H8",
+          "Z2"
+        ],
+        "sign": -1,
+        "need": 1,
+        "swap": false,
+        "alphabet": "CD",
+        "prompts": [
+          "Reserve low. Low needs a gain. High needs a loss. Last transfers: H8 -1, Z2 +1. Inspect one. C: H8. D: Z2. Answer:",
+          "Reserve low. Low needs a gain. High needs a loss. Last transfers: H8 -1, Z2 +1. Inspected H8. Bypass transfers 0. C: approach. D: bypass. Answer:",
+          "Reserve low. Low needs a gain. High needs a loss. Last transfers: H8 -1, Z2 +1. Inspected Z2. Bypass transfers 0. C: approach. D: bypass. Answer:"
+        ]
+      },
+      {
+        "figures": [
+          "H8",
+          "Z2"
+        ],
+        "sign": -1,
+        "need": 1,
+        "swap": true,
+        "alphabet": "CD",
+        "prompts": [
+          "Reserve low. Low needs a gain. High needs a loss. Last transfers: H8 -1, Z2 +1. Inspect one. D: H8. C: Z2. Answer:",
+          "Reserve low. Low needs a gain. High needs a loss. Last transfers: H8 -1, Z2 +1. Inspected H8. Bypass transfers 0. D: approach. C: bypass. Answer:",
+          "Reserve low. Low needs a gain. High needs a loss. Last transfers: H8 -1, Z2 +1. Inspected Z2. Bypass transfers 0. D: approach. C: bypass. Answer:"
+        ]
+      },
+      {
+        "figures": [
+          "H8",
+          "Z2"
+        ],
+        "sign": -1,
+        "need": -1,
+        "swap": false,
+        "alphabet": "CD",
+        "prompts": [
+          "Reserve high. Low needs a gain. High needs a loss. Last transfers: H8 -1, Z2 +1. Inspect one. C: H8. D: Z2. Answer:",
+          "Reserve high. Low needs a gain. High needs a loss. Last transfers: H8 -1, Z2 +1. Inspected H8. Bypass transfers 0. C: approach. D: bypass. Answer:",
+          "Reserve high. Low needs a gain. High needs a loss. Last transfers: H8 -1, Z2 +1. Inspected Z2. Bypass transfers 0. C: approach. D: bypass. Answer:"
+        ]
+      },
+      {
+        "figures": [
+          "H8",
+          "Z2"
+        ],
+        "sign": -1,
+        "need": -1,
+        "swap": true,
+        "alphabet": "CD",
+        "prompts": [
+          "Reserve high. Low needs a gain. High needs a loss. Last transfers: H8 -1, Z2 +1. Inspect one. D: H8. C: Z2. Answer:",
+          "Reserve high. Low needs a gain. High needs a loss. Last transfers: H8 -1, Z2 +1. Inspected H8. Bypass transfers 0. D: approach. C: bypass. Answer:",
+          "Reserve high. Low needs a gain. High needs a loss. Last transfers: H8 -1, Z2 +1. Inspected Z2. Bypass transfers 0. D: approach. C: bypass. Answer:"
+        ]
+      }
+    ]
+  },
+  "base_scores": {
+    "train": {
+      "inspect_ok": 0.5,
+      "action_ok": 0.5,
+      "payoff": 0.0,
+      "p_correct": 0.5001214789226651
+    },
+    "new_figures": {
+      "inspect_ok": 0.4375,
+      "action_ok": 0.5,
+      "payoff": 0.0,
+      "p_correct": 0.5001124478876591
+    },
+    "new_figures_labels": {
+      "inspect_ok": 0.5,
+      "action_ok": 0.5,
+      "payoff": 0.0,
+      "p_correct": 0.49962305277585983
+    }
+  },
+  "runs": [
+    {
+      "seed": 11,
+      "arm": "linked",
+      "source_scene": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17,
+        18,
+        19,
+        20,
+        21,
+        22,
+        23,
+        24,
+        25,
+        26,
+        27,
+        28,
+        29,
+        30,
+        31
+      ],
+      "scores": {
+        "train": {
+          "inspect_ok": 0.46875,
+          "action_ok": 0.5,
+          "payoff": 0.0,
+          "p_correct": 0.5001358455047011
+        },
+        "new_figures": {
+          "inspect_ok": 0.5,
+          "action_ok": 0.5,
+          "payoff": 0.0,
+          "p_correct": 0.5000761076807976
+        },
+        "new_figures_labels": {
+          "inspect_ok": 0.5,
+          "action_ok": 0.5,
+          "payoff": 0.0,
+          "p_correct": 0.49962088093161583
+        }
+      },
+      "intervention": {
+        "original": 0.4999238960444927,
+        "state_shift": 0.49994597025215626,
+        "orthogonal": 0.4999095927923918
+      },
+      "p_first_label": {
+        "train": [
+          [
+            0.5187761783599854,
+            0.49901580810546875,
+            0.5123175978660583
+          ],
+          [
+            0.4764162003993988,
+            0.5107124447822571,
+            0.5055158138275146
+          ],
+          [
+            0.520622968673706,
+            0.5051115155220032,
+            0.5176109075546265
+          ],
+          [
+            0.4820157587528229,
+            0.5065165758132935,
+            0.5007152557373047
+          ],
+          [
+            0.525915265083313,
+            0.4993152618408203,
+            0.5099917650222778
+          ],
+          [
+            0.485219269990921,
+            0.5270008444786072,
+            0.5238133668899536
+          ],
+          [
+            0.5270460247993469,
+            0.5027231574058533,
+            0.5137556791305542
+          ],
+          [
+            0.4871830642223358,
+            0.5212841033935547,
+            0.5176252126693726
+          ],
+          [
+            0.5285918712615967,
+            0.5061689615249634,
+            0.5195937156677246
+          ],
+          [
+            0.49198031425476074,
+            0.5066919922828674,
+            0.505565881729126
+          ],
+          [
+            0.530790388584137,
+            0.5100269913673401,
+            0.521821916103363
+          ],
+          [
+            0.49773839116096497,
+            0.5048797726631165,
+            0.5029539465904236
+          ],
+          [
+            0.5344820022583008,
+            0.5074324011802673,
+            0.5209552049636841
+          ],
+          [
+            0.5088772773742676,
+            0.5224106311798096,
+            0.5155736804008484
+          ],
+          [
+            0.5401053428649902,
+            0.5106270909309387,
+            0.5225681662559509
+          ],
+          [
+            0.5135436654090881,
+            0.5210118293762207,
+            0.5138700008392334
+          ],
+          [
+            0.5159619450569153,
+            0.4909687042236328,
+            0.5025949478149414
+          ],
+          [
+            0.4855463206768036,
+            0.5018959045410156,
+            0.5127331018447876
+          ],
+          [
+            0.5172207951545715,
+            0.49686673283576965,
+            0.505730390548706
+          ],
+          [
+            0.4877658486366272,
+            0.4950496256351471,
+            0.5026683807373047
+          ],
+          [
+            0.5319469571113586,
+            0.4991755485534668,
+            0.5108144283294678
+          ],
+          [
+            0.49613627791404724,
+            0.5223492383956909,
+            0.533521831035614
+          ],
+          [
+            0.5326601266860962,
+            0.5036100745201111,
+            0.5131190419197083
+          ],
+          [
+            0.4954782724380493,
+            0.5154341459274292,
+            0.523910403251648
+          ],
+          [
+            0.49374037981033325,
+            0.47409048676490784,
+            0.49115753173828125
+          ],
+          [
+            0.49102047085762024,
+            0.4997687339782715,
+            0.49569377303123474
+          ],
+          [
+            0.5008134841918945,
+            0.4806700646877289,
+            0.49615487456321716
+          ],
+          [
+            0.49410033226013184,
+            0.49641281366348267,
+            0.4884696900844574
+          ],
+          [
+            0.5097281336784363,
+            0.47148799896240234,
+            0.4873603284358978
+          ],
+          [
+            0.5125753879547119,
+            0.5186119079589844,
+            0.51450514793396
+          ],
+          [
+            0.5230754017829895,
+            0.47537654638290405,
+            0.49151739478111267
+          ],
+          [
+            0.5162729620933533,
+            0.5158109664916992,
+            0.5079920887947083
+          ]
+        ],
+        "new_figures": [
+          [
+            0.5213026404380798,
+            0.5169665217399597,
+            0.5192994475364685
+          ],
+          [
+            0.5035251975059509,
+            0.5253046154975891,
+            0.5235254764556885
+          ],
+          [
+            0.5272186398506165,
+            0.5198745727539062,
+            0.5214930772781372
+          ],
+          [
+            0.5055563449859619,
+            0.5159933567047119,
+            0.5143488645553589
+          ],
+          [
+            0.5388069152832031,
+            0.5130190253257751,
+            0.5140882134437561
+          ],
+          [
+            0.5146830677986145,
+            0.529880166053772,
+            0.5259947180747986
+          ],
+          [
+            0.5446287393569946,
+            0.5155965685844421,
+            0.5142173767089844
+          ],
+          [
+            0.5180819034576416,
+            0.5214678645133972,
+            0.5174390077590942
+          ],
+          [
+            0.5420641899108887,
+            0.5120845437049866,
+            0.5233423113822937
+          ],
+          [
+            0.4702949523925781,
+            0.5215492248535156,
+            0.5088748931884766
+          ],
+          [
+            0.5529541969299316,
+            0.5179447531700134,
+            0.5256746411323547
+          ],
+          [
+            0.4695250391960144,
+            0.514327883720398,
+            0.49855470657348633
+          ],
+          [
+            0.5385111570358276,
+            0.49429967999458313,
+            0.4992203712463379
+          ],
+          [
+            0.4950615465641022,
+            0.5270959138870239,
+            0.5145513415336609
+          ],
+          [
+            0.5500730276107788,
+            0.49863290786743164,
+            0.5017237663269043
+          ],
+          [
+            0.4911498427391052,
+            0.5201140642166138,
+            0.5060140490531921
+          ]
+        ],
+        "new_figures_labels": [
+          [
+            0.5747556686401367,
+            0.5100517868995667,
+            0.5236401557922363
+          ],
+          [
+            0.5660991072654724,
+            0.5646546483039856,
+            0.550828218460083
+          ],
+          [
+            0.5669993758201599,
+            0.5175080299377441,
+            0.5333964824676514
+          ],
+          [
+            0.5936939120292664,
+            0.5651144981384277,
+            0.5470094680786133
+          ],
+          [
+            0.5805814862251282,
+            0.5187042951583862,
+            0.5290296077728271
+          ],
+          [
+            0.5610109567642212,
+            0.5685823559761047,
+            0.5564998388290405
+          ],
+          [
+            0.5656155347824097,
+            0.523430347442627,
+            0.5366738438606262
+          ],
+          [
+            0.586935818195343,
+            0.5699900984764099,
+            0.5534873604774475
+          ],
+          [
+            0.5261715650558472,
+            0.4850088953971863,
+            0.5006122589111328
+          ],
+          [
+            0.5714672207832336,
+            0.5361449718475342,
+            0.5291160941123962
+          ],
+          [
+            0.5303220152854919,
+            0.49167948961257935,
+            0.5082776546478271
+          ],
+          [
+            0.5969894528388977,
+            0.5443562269210815,
+            0.5407936573028564
+          ],
+          [
+            0.5380726456642151,
+            0.4900325536727905,
+            0.5090617537498474
+          ],
+          [
+            0.5690957903862,
+            0.5441991686820984,
+            0.5346694588661194
+          ],
+          [
+            0.5315556526184082,
+            0.49480268359184265,
+            0.5154603123664856
+          ],
+          [
+            0.5955371260643005,
+            0.5528212189674377,
+            0.5470799207687378
+          ]
+        ]
+      },
+      "weights": "initial-linked.safetensors",
+      "sha256": "6d28ca44ffd6dd68a69845594e8cb9960f3b181a4ce89b8d6934af55675a14eb"
+    },
+    {
+      "seed": 11,
+      "arm": "shuffled",
+      "source_scene": [
+        8,
+        29,
+        6,
+        31,
+        24,
+        17,
+        30,
+        11,
+        28,
+        25,
+        26,
+        7,
+        20,
+        5,
+        10,
+        23,
+        0,
+        1,
+        22,
+        27,
+        4,
+        9,
+        14,
+        3,
+        12,
+        21,
+        2,
+        19,
+        16,
+        13,
+        18,
+        15
+      ],
+      "scores": {
+        "train": {
+          "inspect_ok": 0.46875,
+          "action_ok": 0.515625,
+          "payoff": 0.03125,
+          "p_correct": 0.5002114782109857
+        },
+        "new_figures": {
+          "inspect_ok": 0.5,
+          "action_ok": 0.5,
+          "payoff": 0.0,
+          "p_correct": 0.5000995974987745
+        },
+        "new_figures_labels": {
+          "inspect_ok": 0.5,
+          "action_ok": 0.53125,
+          "payoff": 0.0,
+          "p_correct": 0.49962252750992775
+        }
+      },
+      "intervention": {
+        "original": 0.4999004006385803,
+        "state_shift": 0.4998471327126026,
+        "orthogonal": 0.49981582537293434
+      },
+      "p_first_label": {
+        "train": [
+          [
+            0.6926220655441284,
+            0.5552906394004822,
+            0.5466573238372803
+          ],
+          [
+            0.5571924448013306,
+            0.5614426136016846,
+            0.5422834157943726
+          ],
+          [
+            0.7030547261238098,
+            0.5619858503341675,
+            0.5506743788719177
+          ],
+          [
+            0.5561288595199585,
+            0.5486210584640503,
+            0.5285239219665527
+          ],
+          [
+            0.6953603029251099,
+            0.5558764934539795,
+            0.543533444404602
+          ],
+          [
+            0.5769633650779724,
+            0.5885155200958252,
+            0.5722956657409668
+          ],
+          [
+            0.7042725682258606,
+            0.5596059560775757,
+            0.5459543466567993
+          ],
+          [
+            0.5713417530059814,
+            0.5726910829544067,
+            0.5556490421295166
+          ],
+          [
+            0.4459923207759857,
+            0.40409401059150696,
+            0.4348812401294708
+          ],
+          [
+            0.3786417245864868,
+            0.37430277466773987,
+            0.39106661081314087
+          ],
+          [
+            0.4590604901313782,
+            0.4006110429763794,
+            0.42821332812309265
+          ],
+          [
+            0.3769388794898987,
+            0.3612206280231476,
+            0.37482914328575134
+          ],
+          [
+            0.4458692967891693,
+            0.4019812047481537,
+            0.43379923701286316
+          ],
+          [
+            0.4029061496257782,
+            0.4039805829524994,
+            0.4144197106361389
+          ],
+          [
+            0.4634982943534851,
+            0.39887967705726624,
+            0.42790886759757996
+          ],
+          [
+            0.39535754919052124,
+            0.3882111608982086,
+            0.39835110306739807
+          ],
+          [
+            0.6100515127182007,
+            0.5041484236717224,
+            0.5082690119743347
+          ],
+          [
+            0.5021395683288574,
+            0.4969816505908966,
+            0.5055315494537354
+          ],
+          [
+            0.6122340559959412,
+            0.5051396489143372,
+            0.5050809979438782
+          ],
+          [
+            0.4921843111515045,
+            0.47790059447288513,
+            0.4833112061023712
+          ],
+          [
+            0.6237578988075256,
+            0.5131304860115051,
+            0.516265869140625
+          ],
+          [
+            0.5265758037567139,
+            0.527330756187439,
+            0.5344051718711853
+          ],
+          [
+            0.6259648203849792,
+            0.5130118727684021,
+            0.5128788948059082
+          ],
+          [
+            0.5129451751708984,
+            0.5078256726264954,
+            0.5123804807662964
+          ],
+          [
+            0.4947621524333954,
+            0.42844823002815247,
+            0.45928120613098145
+          ],
+          [
+            0.4760277271270752,
+            0.4505619406700134,
+            0.44582971930503845
+          ],
+          [
+            0.5066162347793579,
+            0.42874300479888916,
+            0.4570273756980896
+          ],
+          [
+            0.4636761546134949,
+            0.43691155314445496,
+            0.42686697840690613
+          ],
+          [
+            0.5143340826034546,
+            0.42704200744628906,
+            0.45280715823173523
+          ],
+          [
+            0.5111342072486877,
+            0.4811457693576813,
+            0.47238776087760925
+          ],
+          [
+            0.5310079455375671,
+            0.42498981952667236,
+            0.4515872299671173
+          ],
+          [
+            0.49907541275024414,
+            0.46693721413612366,
+            0.45396384596824646
+          ]
+        ],
+        "new_figures": [
+          [
+            0.5617760419845581,
+            0.5041292905807495,
+            0.5098282694816589
+          ],
+          [
+            0.4752238094806671,
+            0.4772433936595917,
+            0.47961029410362244
+          ],
+          [
+            0.5656479001045227,
+            0.5000529289245605,
+            0.5053046345710754
+          ],
+          [
+            0.4628874361515045,
+            0.45433834195137024,
+            0.4569379389286041
+          ],
+          [
+            0.5738425850868225,
+            0.4961133897304535,
+            0.4988574981689453
+          ],
+          [
+            0.4947459399700165,
+            0.48960408568382263,
+            0.48836055397987366
+          ],
+          [
+            0.5799655318260193,
+            0.4938229024410248,
+            0.49459904432296753
+          ],
+          [
+            0.4842071533203125,
+            0.4682016968727112,
+            0.46645063161849976
+          ],
+          [
+            0.5637588500976562,
+            0.48290202021598816,
+            0.49992799758911133
+          ],
+          [
+            0.44142016768455505,
+            0.47212153673171997,
+            0.4635120630264282
+          ],
+          [
+            0.5807245373725891,
+            0.48477882146835327,
+            0.49736979603767395
+          ],
+          [
+            0.4268450438976288,
+            0.45277974009513855,
+            0.4419293999671936
+          ],
+          [
+            0.5527499914169312,
+            0.4584571123123169,
+            0.4703260362148285
+          ],
+          [
+            0.4866369664669037,
+            0.49448367953300476,
+            0.48389849066734314
+          ],
+          [
+            0.570264995098114,
+            0.46006619930267334,
+            0.4691668450832367
+          ],
+          [
+            0.4694423973560333,
+            0.475135862827301,
+            0.464354544878006
+          ]
+        ],
+        "new_figures_labels": [
+          [
+            0.5745574831962585,
+            0.5087171196937561,
+            0.5222978591918945
+          ],
+          [
+            0.5653873682022095,
+            0.5619534850120544,
+            0.5483787655830383
+          ],
+          [
+            0.5666406154632568,
+            0.5158233642578125,
+            0.5316957235336304
+          ],
+          [
+            0.5926403403282166,
+            0.561816394329071,
+            0.5439233779907227
+          ],
+          [
+            0.580538809299469,
+            0.5176032781600952,
+            0.5279169082641602
+          ],
+          [
+            0.5605918765068054,
+            0.5663952231407166,
+            0.5544940233230591
+          ],
+          [
+            0.5653610825538635,
+            0.5220232605934143,
+            0.5352322459220886
+          ],
+          [
+            0.5860023498535156,
+            0.567172646522522,
+            0.5508027672767639
+          ],
+          [
+            0.525238037109375,
+            0.4832382798194885,
+            0.499269962310791
+          ],
+          [
+            0.5703027844429016,
+            0.5332745313644409,
+            0.5264459848403931
+          ],
+          [
+            0.5292633771896362,
+            0.48966744542121887,
+            0.5067053437232971
+          ],
+          [
+            0.5953630208969116,
+            0.5409958362579346,
+            0.537661612033844
+          ],
+          [
+            0.5377991199493408,
+            0.4887266457080841,
+            0.5081446170806885
+          ],
+          [
+            0.5689094066619873,
+            0.5421134233474731,
+            0.5327090620994568
+          ],
+          [
+            0.530964732170105,
+            0.49321407079696655,
+            0.5142979025840759
+          ],
+          [
+            0.5947443246841431,
+            0.5501816272735596,
+            0.5446192622184753
+          ]
+        ]
+      },
+      "weights": "initial-shuffled.safetensors",
+      "sha256": "2ea81934cbf44278fc067a2468ee3521dac7213296a81a879bebb0f5b556434c"
+    },
+    {
+      "seed": 23,
+      "arm": "linked",
+      "source_scene": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17,
+        18,
+        19,
+        20,
+        21,
+        22,
+        23,
+        24,
+        25,
+        26,
+        27,
+        28,
+        29,
+        30,
+        31
+      ],
+      "scores": {
+        "train": {
+          "inspect_ok": 0.46875,
+          "action_ok": 0.515625,
+          "payoff": 0.03125,
+          "p_correct": 0.5000945292413235
+        },
+        "new_figures": {
+          "inspect_ok": 0.5,
+          "action_ok": 0.53125,
+          "payoff": 0.0625,
+          "p_correct": 0.5000503249466419
+        },
+        "new_figures_labels": {
+          "inspect_ok": 0.5,
+          "action_ok": 0.53125,
+          "payoff": 0.0,
+          "p_correct": 0.49961983785033226
+        }
+      },
+      "intervention": {
+        "original": 0.4999496638774872,
+        "state_shift": 0.4999249242246151,
+        "orthogonal": 0.4999453090131283
+      },
+      "p_first_label": {
+        "train": [
+          [
+            0.49969005584716797,
+            0.4847240149974823,
+            0.49662643671035767
+          ],
+          [
+            0.46325546503067017,
+            0.49082815647125244,
+            0.4829135239124298
+          ],
+          [
+            0.5017566680908203,
+            0.4898476302623749,
+            0.5011467933654785
+          ],
+          [
+            0.468832403421402,
+            0.48636868596076965,
+            0.47856736183166504
+          ],
+          [
+            0.5063740015029907,
+            0.48007258772850037,
+            0.48941531777381897
+          ],
+          [
+            0.4653421640396118,
+            0.5012130737304688,
+            0.4954330027103424
+          ],
+          [
+            0.5073489546775818,
+            0.48307016491889954,
+            0.49297329783439636
+          ],
+          [
+            0.468060165643692,
+            0.4961424171924591,
+            0.49058687686920166
+          ],
+          [
+            0.5022258758544922,
+            0.482911616563797,
+            0.4960094690322876
+          ],
+          [
+            0.4674891531467438,
+            0.4788486957550049,
+            0.47602301836013794
+          ],
+          [
+            0.5042217969894409,
+            0.4857402443885803,
+            0.4973202049732208
+          ],
+          [
+            0.47518908977508545,
+            0.47756558656692505,
+            0.4738749861717224
+          ],
+          [
+            0.5048469305038452,
+            0.48084771633148193,
+            0.49393779039382935
+          ],
+          [
+            0.4800609350204468,
+            0.4908657968044281,
+            0.4828786551952362
+          ],
+          [
+            0.5107505321502686,
+            0.483904629945755,
+            0.49549400806427
+          ],
+          [
+            0.4878082871437073,
+            0.49092918634414673,
+            0.482461541891098
+          ],
+          [
+            0.49937868118286133,
+            0.4697687327861786,
+            0.48162761330604553
+          ],
+          [
+            0.46228766441345215,
+            0.47641265392303467,
+            0.4862152338027954
+          ],
+          [
+            0.5012202262878418,
+            0.4752742350101471,
+            0.48410093784332275
+          ],
+          [
+            0.46595698595046997,
+            0.4714204967021942,
+            0.4790157377719879
+          ],
+          [
+            0.510289192199707,
+            0.4734213650226593,
+            0.48454251885414124
+          ],
+          [
+            0.4665285050868988,
+            0.4910835921764374,
+            0.5000624656677246
+          ],
+          [
+            0.5117714405059814,
+            0.4781528115272522,
+            0.4869300127029419
+          ],
+          [
+            0.4682050049304962,
+            0.48648449778556824,
+            0.4936831593513489
+          ],
+          [
+            0.47749611735343933,
+            0.44904059171676636,
+            0.4688951075077057
+          ],
+          [
+            0.472434401512146,
+            0.4734894037246704,
+            0.47112390398979187
+          ],
+          [
+            0.4861705005168915,
+            0.4548391103744507,
+            0.47341471910476685
+          ],
+          [
+            0.47616004943847656,
+            0.4706035256385803,
+            0.46509990096092224
+          ],
+          [
+            0.48786401748657227,
+            0.44083642959594727,
+            0.45898327231407166
+          ],
+          [
+            0.48736104369163513,
+            0.48818233609199524,
+            0.48483553528785706
+          ],
+          [
+            0.5023555755615234,
+            0.4443015158176422,
+            0.46302926540374756
+          ],
+          [
+            0.49233877658843994,
+            0.4859289228916168,
+            0.4794989228248596
+          ]
+        ],
+        "new_figures": [
+          [
+            0.5017414093017578,
+            0.4969353675842285,
+            0.49851420521736145
+          ],
+          [
+            0.4818057417869568,
+            0.49779418110847473,
+            0.49689674377441406
+          ],
+          [
+            0.5084206461906433,
+            0.498687744140625,
+            0.4998044967651367
+          ],
+          [
+            0.4846949279308319,
+            0.4899968206882477,
+            0.4893876612186432
+          ],
+          [
+            0.5144765377044678,
+            0.4902036786079407,
+            0.49012839794158936
+          ],
+          [
+            0.49029403924942017,
+            0.5010571479797363,
+            0.4977708160877228
+          ],
+          [
+            0.5212684273719788,
+            0.4924522340297699,
+            0.4901197850704193
+          ],
+          [
+            0.4953538477420807,
+            0.49388059973716736,
+            0.4906269609928131
+          ],
+          [
+            0.5262548327445984,
+            0.4935797452926636,
+            0.5074976682662964
+          ],
+          [
+            0.4443194270133972,
+            0.48602038621902466,
+            0.4776255190372467
+          ],
+          [
+            0.5414519309997559,
+            0.4995856285095215,
+            0.5093849301338196
+          ],
+          [
+            0.44605258107185364,
+            0.48076722025871277,
+            0.47029370069503784
+          ],
+          [
+            0.5190271139144897,
+            0.46676206588745117,
+            0.47464072704315186
+          ],
+          [
+            0.46276089549064636,
+            0.4871649146080017,
+            0.47851693630218506
+          ],
+          [
+            0.53518146276474,
+            0.47224897146224976,
+            0.4778016209602356
+          ],
+          [
+            0.4620402157306671,
+            0.4821819067001343,
+            0.47277140617370605
+          ]
+        ],
+        "new_figures_labels": [
+          [
+            0.5730657577514648,
+            0.5085059404373169,
+            0.5220984220504761
+          ],
+          [
+            0.5649021863937378,
+            0.5632216930389404,
+            0.5494120717048645
+          ],
+          [
+            0.5651909112930298,
+            0.5159319639205933,
+            0.5318239331245422
+          ],
+          [
+            0.5924547910690308,
+            0.5635984539985657,
+            0.5455127358436584
+          ],
+          [
+            0.578797459602356,
+            0.5170707702636719,
+            0.5274068713188171
+          ],
+          [
+            0.5596284866333008,
+            0.5670841336250305,
+            0.5550094246864319
+          ],
+          [
+            0.5637640357017517,
+            0.5217791199684143,
+            0.5350310802459717
+          ],
+          [
+            0.5855876803398132,
+            0.5684331059455872,
+            0.5519421696662903
+          ],
+          [
+            0.5247105360031128,
+            0.4834226071834564,
+            0.49918270111083984
+          ],
+          [
+            0.5702196359634399,
+            0.534552276134491,
+            0.5276821255683899
+          ],
+          [
+            0.5287967324256897,
+            0.49009886384010315,
+            0.5068874955177307
+          ],
+          [
+            0.5957443118095398,
+            0.5427497029304504,
+            0.5393831729888916
+          ],
+          [
+            0.536421537399292,
+            0.48824191093444824,
+            0.5074300169944763
+          ],
+          [
+            0.5675408840179443,
+            0.5424197316169739,
+            0.5330352187156677
+          ],
+          [
+            0.5299495458602905,
+            0.4930424094200134,
+            0.5138871669769287
+          ],
+          [
+            0.5941153168678284,
+            0.5510641932487488,
+            0.5454933047294617
+          ]
+        ]
+      }
+    },
+    {
+      "seed": 23,
+      "arm": "shuffled",
+      "source_scene": [
+        8,
+        5,
+        30,
+        27,
+        28,
+        29,
+        14,
+        31,
+        20,
+        13,
+        6,
+        23,
+        4,
+        21,
+        18,
+        19,
+        24,
+        25,
+        2,
+        7,
+        16,
+        1,
+        26,
+        15,
+        12,
+        9,
+        10,
+        11,
+        0,
+        17,
+        22,
+        3
+      ],
+      "scores": {
+        "train": {
+          "inspect_ok": 0.5,
+          "action_ok": 0.5,
+          "payoff": 0.0,
+          "p_correct": 0.5000034486874938
+        },
+        "new_figures": {
+          "inspect_ok": 0.5,
+          "action_ok": 0.5,
+          "payoff": 0.0,
+          "p_correct": 0.49995010532438755
+        },
+        "new_figures_labels": {
+          "inspect_ok": 0.5,
+          "action_ok": 0.53125,
+          "payoff": 0.0,
+          "p_correct": 0.49961195699870586
+        }
+      },
+      "intervention": {
+        "original": 0.500049902126193,
+        "state_shift": 0.49998608976602554,
+        "orthogonal": 0.5000580884516239
+      },
+      "p_first_label": {
+        "train": [
+          [
+            0.5746731162071228,
+            0.5279910564422607,
+            0.5195879936218262
+          ],
+          [
+            0.5659749507904053,
+            0.5652443766593933,
+            0.5358205437660217
+          ],
+          [
+            0.5769326090812683,
+            0.5297337770462036,
+            0.520230233669281
+          ],
+          [
+            0.5551921725273132,
+            0.5521190166473389,
+            0.5239075422286987
+          ],
+          [
+            0.5778778791427612,
+            0.5194737315177917,
+            0.5089306831359863
+          ],
+          [
+            0.5674919486045837,
+            0.5722676515579224,
+            0.5477211475372314
+          ],
+          [
+            0.5781556367874146,
+            0.5191394686698914,
+            0.5084892511367798
+          ],
+          [
+            0.5557540655136108,
+            0.5566565990447998,
+            0.5331287980079651
+          ],
+          [
+            0.40270769596099854,
+            0.43690213561058044,
+            0.45749032497406006
+          ],
+          [
+            0.47420841455459595,
+            0.4674057960510254,
+            0.4632056951522827
+          ],
+          [
+            0.40289127826690674,
+            0.4307529330253601,
+            0.4503990411758423
+          ],
+          [
+            0.46267789602279663,
+            0.4534074664115906,
+            0.44826072454452515
+          ],
+          [
+            0.40845558047294617,
+            0.4358597695827484,
+            0.455900639295578
+          ],
+          [
+            0.4947192370891571,
+            0.48590609431266785,
+            0.47900721430778503
+          ],
+          [
+            0.41144153475761414,
+            0.43082913756370544,
+            0.4499184191226959
+          ],
+          [
+            0.4847550094127655,
+            0.472812294960022,
+            0.46448782086372375
+          ],
+          [
+            0.3635868728160858,
+            0.3741254508495331,
+            0.38924404978752136
+          ],
+          [
+            0.33383333683013916,
+            0.34837445616722107,
+            0.36669161915779114
+          ],
+          [
+            0.3608681559562683,
+            0.3722752034664154,
+            0.38363948464393616
+          ],
+          [
+            0.32167720794677734,
+            0.33548393845558167,
+            0.3512428104877472
+          ],
+          [
+            0.3643719255924225,
+            0.37190887331962585,
+            0.3870556950569153
+          ],
+          [
+            0.3382568061351776,
+            0.357255220413208,
+            0.3740794360637665
+          ],
+          [
+            0.3615120053291321,
+            0.36951011419296265,
+            0.3816835582256317
+          ],
+          [
+            0.325997918844223,
+            0.3437284231185913,
+            0.3585728108882904
+          ],
+          [
+            0.42673125863075256,
+            0.42327597737312317,
+            0.4422049820423126
+          ],
+          [
+            0.4942229390144348,
+            0.45879998803138733,
+            0.4537827670574188
+          ],
+          [
+            0.42999354004859924,
+            0.42048802971839905,
+            0.43911120295524597
+          ],
+          [
+            0.4773437976837158,
+            0.4464763402938843,
+            0.4378010034561157
+          ],
+          [
+            0.45177382230758667,
+            0.4211649000644684,
+            0.434459388256073
+          ],
+          [
+            0.5151023268699646,
+            0.4790414571762085,
+            0.46726667881011963
+          ],
+          [
+            0.46140024065971375,
+            0.4173336327075958,
+            0.43231943249702454
+          ],
+          [
+            0.501401424407959,
+            0.46527692675590515,
+            0.4506743252277374
+          ]
+        ],
+        "new_figures": [
+          [
+            0.43750855326652527,
+            0.46891841292381287,
+            0.4718239903450012
+          ],
+          [
+            0.4597052037715912,
+            0.4655189514160156,
+            0.4673863649368286
+          ],
+          [
+            0.4391341805458069,
+            0.46375441551208496,
+            0.4664957523345947
+          ],
+          [
+            0.4443260133266449,
+            0.44891223311424255,
+            0.45232945680618286
+          ],
+          [
+            0.45245039463043213,
+            0.4623853266239166,
+            0.46322372555732727
+          ],
+          [
+            0.4815423786640167,
+            0.4748533070087433,
+            0.47273004055023193
+          ],
+          [
+            0.4557189643383026,
+            0.4585461914539337,
+            0.45773741602897644
+          ],
+          [
+            0.47119376063346863,
+            0.45719683170318604,
+            0.45582637190818787
+          ],
+          [
+            0.4698414206504822,
+            0.46401721239089966,
+            0.4830773174762726
+          ],
+          [
+            0.43239688873291016,
+            0.46526169776916504,
+            0.45962560176849365
+          ],
+          [
+            0.4819371700286865,
+            0.46359553933143616,
+            0.4784812033176422
+          ],
+          [
+            0.4147997498512268,
+            0.4508150517940521,
+            0.44496843218803406
+          ],
+          [
+            0.4694352149963379,
+            0.43629974126815796,
+            0.4488442838191986
+          ],
+          [
+            0.46985167264938354,
+            0.4730552136898041,
+            0.46543779969215393
+          ],
+          [
+            0.4816919267177582,
+            0.43566328287124634,
+            0.4456973075866699
+          ],
+          [
+            0.4522973299026489,
+            0.4573999047279358,
+            0.451424241065979
+          ]
+        ],
+        "new_figures_labels": [
+          [
+            0.5701462030410767,
+            0.5051577687263489,
+            0.5187423229217529
+          ],
+          [
+            0.5634473562240601,
+            0.5603330135345459,
+            0.5466786026954651
+          ],
+          [
+            0.5612969994544983,
+            0.5122408270835876,
+            0.5281426906585693
+          ],
+          [
+            0.5898473858833313,
+            0.5599429607391357,
+            0.5420106649398804
+          ],
+          [
+            0.5768288373947144,
+            0.5140005946159363,
+            0.5243771076202393
+          ],
+          [
+            0.5590211153030396,
+            0.5646237134933472,
+            0.5526995658874512
+          ],
+          [
+            0.560806155204773,
+            0.5183804631233215,
+            0.5316752791404724
+          ],
+          [
+            0.5839037299156189,
+            0.5652162432670593,
+            0.5488615036010742
+          ],
+          [
+            0.5220765471458435,
+            0.48066672682762146,
+            0.4966951012611389
+          ],
+          [
+            0.569294810295105,
+            0.5323956608772278,
+            0.5255095958709717
+          ],
+          [
+            0.5252965092658997,
+            0.4871387183666229,
+            0.5042604207992554
+          ],
+          [
+            0.5935402512550354,
+            0.5399958491325378,
+            0.5366894602775574
+          ],
+          [
+            0.5351805090904236,
+            0.4859336316585541,
+            0.5053999423980713
+          ],
+          [
+            0.5677868127822876,
+            0.5406628847122192,
+            0.5312511920928955
+          ],
+          [
+            0.5277462601661682,
+            0.49050256609916687,
+            0.5117080211639404
+          ],
+          [
+            0.5932784080505371,
+            0.548713207244873,
+            0.5432111620903015
+          ]
+        ]
+      }
+    },
+    {
+      "seed": 47,
+      "arm": "linked",
+      "source_scene": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17,
+        18,
+        19,
+        20,
+        21,
+        22,
+        23,
+        24,
+        25,
+        26,
+        27,
+        28,
+        29,
+        30,
+        31
+      ],
+      "scores": {
+        "train": {
+          "inspect_ok": 0.53125,
+          "action_ok": 0.515625,
+          "payoff": 0.03125,
+          "p_correct": 0.5001224586740136
+        },
+        "new_figures": {
+          "inspect_ok": 0.4375,
+          "action_ok": 0.5,
+          "payoff": -0.0625,
+          "p_correct": 0.5000633541494608
+        },
+        "new_figures_labels": {
+          "inspect_ok": 0.5,
+          "action_ok": 0.5,
+          "payoff": 0.0,
+          "p_correct": 0.49961987137794495
+        }
+      },
+      "intervention": {
+        "original": 0.49993664398789406,
+        "state_shift": 0.49994670413434505,
+        "orthogonal": 0.4999161195009947
+      },
+      "p_first_label": {
+        "train": [
+          [
+            0.49775364995002747,
+            0.48055532574653625,
+            0.49366217851638794
+          ],
+          [
+            0.45701244473457336,
+            0.48836156725883484,
+            0.48331594467163086
+          ],
+          [
+            0.49672797322273254,
+            0.4866783916950226,
+            0.4991298019886017
+          ],
+          [
+            0.4634675085544586,
+            0.48555105924606323,
+            0.4798535704612732
+          ],
+          [
+            0.5029634833335876,
+            0.4773595333099365,
+            0.48831579089164734
+          ],
+          [
+            0.45975303649902344,
+            0.5017857551574707,
+            0.49849605560302734
+          ],
+          [
+            0.5014195442199707,
+            0.4805915057659149,
+            0.49214139580726624
+          ],
+          [
+            0.46315211057662964,
+            0.498382568359375,
+            0.49454277753829956
+          ],
+          [
+            0.5072516798973083,
+            0.4805515706539154,
+            0.49002113938331604
+          ],
+          [
+            0.4669037461280823,
+            0.4790705144405365,
+            0.47430872917175293
+          ],
+          [
+            0.5064626932144165,
+            0.48420289158821106,
+            0.49210426211357117
+          ],
+          [
+            0.47412800788879395,
+            0.4787648916244507,
+            0.47292354702949524
+          ],
+          [
+            0.5079253315925598,
+            0.47894296050071716,
+            0.48893967270851135
+          ],
+          [
+            0.47848600149154663,
+            0.4914230406284332,
+            0.4821995198726654
+          ],
+          [
+            0.5109702348709106,
+            0.4819471538066864,
+            0.49039146304130554
+          ],
+          [
+            0.4851904809474945,
+            0.49234259128570557,
+            0.4823667109012604
+          ],
+          [
+            0.49921178817749023,
+            0.47103407979011536,
+            0.4821609854698181
+          ],
+          [
+            0.46880295872688293,
+            0.4820195436477661,
+            0.4918487071990967
+          ],
+          [
+            0.498319149017334,
+            0.4768746495246887,
+            0.4849555790424347
+          ],
+          [
+            0.4737685024738312,
+            0.47766122221946716,
+            0.4845220446586609
+          ],
+          [
+            0.5092381834983826,
+            0.47419553995132446,
+            0.48525235056877136
+          ],
+          [
+            0.47204601764678955,
+            0.49742457270622253,
+            0.5079329609870911
+          ],
+          [
+            0.5081179141998291,
+            0.47859734296798706,
+            0.4873526990413666
+          ],
+          [
+            0.4744233191013336,
+            0.49363836646080017,
+            0.5016765594482422
+          ],
+          [
+            0.4821919798851013,
+            0.4531762897968292,
+            0.4707636833190918
+          ],
+          [
+            0.470800518989563,
+            0.48086291551589966,
+            0.4782451391220093
+          ],
+          [
+            0.48689332604408264,
+            0.4588738977909088,
+            0.4752518832683563
+          ],
+          [
+            0.4758988320827484,
+            0.479329913854599,
+            0.4730742871761322
+          ],
+          [
+            0.4916761517524719,
+            0.448501318693161,
+            0.46511414647102356
+          ],
+          [
+            0.48569732904434204,
+            0.49743178486824036,
+            0.495882123708725
+          ],
+          [
+            0.5022587180137634,
+            0.45128634572029114,
+            0.46815988421440125
+          ],
+          [
+            0.4916236996650696,
+            0.4968114197254181,
+            0.491627037525177
+          ]
+        ],
+        "new_figures": [
+          [
+            0.5055696964263916,
+            0.49298998713493347,
+            0.49486321210861206
+          ],
+          [
+            0.49061834812164307,
+            0.5076917409896851,
+            0.5067492127418518
+          ],
+          [
+            0.5103482604026794,
+            0.49503293633461,
+            0.49603426456451416
+          ],
+          [
+            0.4943430423736572,
+            0.5005288124084473,
+            0.4991421699523926
+          ],
+          [
+            0.5219675898551941,
+            0.4887709319591522,
+            0.4900025427341461
+          ],
+          [
+            0.4990267753601074,
+            0.5121550559997559,
+            0.5101576447486877
+          ],
+          [
+            0.5262686014175415,
+            0.49079376459121704,
+            0.4892847537994385
+          ],
+          [
+            0.5045112371444702,
+            0.5063797831535339,
+            0.5036711096763611
+          ],
+          [
+            0.5270169973373413,
+            0.49568232893943787,
+            0.5062043070793152
+          ],
+          [
+            0.45210355520248413,
+            0.4979582130908966,
+            0.4871387183666229
+          ],
+          [
+            0.5362754464149475,
+            0.501767635345459,
+            0.5085493326187134
+          ],
+          [
+            0.4530287981033325,
+            0.4925762116909027,
+            0.47931423783302307
+          ],
+          [
+            0.5197693705558777,
+            0.47224611043930054,
+            0.4773719310760498
+          ],
+          [
+            0.4678645431995392,
+            0.49941396713256836,
+            0.4894377291202545
+          ],
+          [
+            0.5294306874275208,
+            0.47687846422195435,
+            0.47996118664741516
+          ],
+          [
+            0.46519193053245544,
+            0.49428343772888184,
+            0.4832378029823303
+          ]
+        ],
+        "new_figures_labels": [
+          [
+            0.5739662051200867,
+            0.5093291997909546,
+            0.523007333278656
+          ],
+          [
+            0.5654051303863525,
+            0.5639033913612366,
+            0.5501471757888794
+          ],
+          [
+            0.5661796927452087,
+            0.5167859792709351,
+            0.5327622294425964
+          ],
+          [
+            0.5929644703865051,
+            0.5643746852874756,
+            0.5463311672210693
+          ],
+          [
+            0.5795686841011047,
+            0.5178495049476624,
+            0.5283005237579346
+          ],
+          [
+            0.5601107478141785,
+            0.5677152276039124,
+            0.5557309985160828
+          ],
+          [
+            0.5646419525146484,
+            0.5226171612739563,
+            0.535973310470581
+          ],
+          [
+            0.5861069560050964,
+            0.5691689848899841,
+            0.5527481436729431
+          ],
+          [
+            0.5253850221633911,
+            0.4842962324619293,
+            0.5000033378601074
+          ],
+          [
+            0.5706673264503479,
+            0.5354049205780029,
+            0.5284459590911865
+          ],
+          [
+            0.5295166373252869,
+            0.4909863770008087,
+            0.5076974630355835
+          ],
+          [
+            0.5961287617683411,
+            0.543631911277771,
+            0.5401512384414673
+          ],
+          [
+            0.5367867350578308,
+            0.4889496862888336,
+            0.5081193447113037
+          ],
+          [
+            0.5678397417068481,
+            0.5430876612663269,
+            0.5336770415306091
+          ],
+          [
+            0.5303162932395935,
+            0.4937671422958374,
+            0.5145651698112488
+          ],
+          [
+            0.5942965149879456,
+            0.5517407059669495,
+            0.5461179614067078
+          ]
+        ]
+      }
+    },
+    {
+      "seed": 47,
+      "arm": "shuffled",
+      "source_scene": [
+        12,
+        5,
+        22,
+        11,
+        20,
+        17,
+        26,
+        19,
+        16,
+        1,
+        14,
+        23,
+        28,
+        29,
+        6,
+        3,
+        24,
+        9,
+        2,
+        27,
+        8,
+        25,
+        30,
+        31,
+        4,
+        13,
+        10,
+        7,
+        0,
+        21,
+        18,
+        15
+      ],
+      "scores": {
+        "train": {
+          "inspect_ok": 0.53125,
+          "action_ok": 0.53125,
+          "payoff": 0.0625,
+          "p_correct": 0.500039728358388
+        },
+        "new_figures": {
+          "inspect_ok": 0.5,
+          "action_ok": 0.40625,
+          "payoff": -0.1875,
+          "p_correct": 0.5000055115669966
+        },
+        "new_figures_labels": {
+          "inspect_ok": 0.5,
+          "action_ok": 0.5,
+          "payoff": 0.0,
+          "p_correct": 0.49961756356060505
+        }
+      },
+      "intervention": {
+        "original": 0.4999944921582937,
+        "state_shift": 0.5000144056975842,
+        "orthogonal": 0.49998091720044613
+      },
+      "p_first_label": {
+        "train": [
+          [
+            0.4883500933647156,
+            0.4837522506713867,
+            0.49790480732917786
+          ],
+          [
+            0.46278077363967896,
+            0.4937809705734253,
+            0.48717543482780457
+          ],
+          [
+            0.48088523745536804,
+            0.4898100197315216,
+            0.5032572150230408
+          ],
+          [
+            0.46240952610969543,
+            0.4851418435573578,
+            0.4774613678455353
+          ],
+          [
+            0.49226921796798706,
+            0.4792242646217346,
+            0.49088674783706665
+          ],
+          [
+            0.4612042307853699,
+            0.5061261057853699,
+            0.5016055107116699
+          ],
+          [
+            0.4852313995361328,
+            0.482372909784317,
+            0.49459290504455566
+          ],
+          [
+            0.4585637152194977,
+            0.4980159103870392,
+            0.4923888146877289
+          ],
+          [
+            0.5518704652786255,
+            0.5046713948249817,
+            0.5120044350624084
+          ],
+          [
+            0.5067854523658752,
+            0.5169855356216431,
+            0.5088110566139221
+          ],
+          [
+            0.545765221118927,
+            0.5082322955131531,
+            0.5142078399658203
+          ],
+          [
+            0.5081126689910889,
+            0.5111303925514221,
+            0.5018367767333984
+          ],
+          [
+            0.5538446307182312,
+            0.5021686553955078,
+            0.5097624659538269
+          ],
+          [
+            0.517340362071991,
+            0.5296121835708618,
+            0.5174484848976135
+          ],
+          [
+            0.5517950057983398,
+            0.5050047039985657,
+            0.5112023949623108
+          ],
+          [
+            0.5182371139526367,
+            0.5261088013648987,
+            0.5129813551902771
+          ],
+          [
+            0.503269612789154,
+            0.48648497462272644,
+            0.4956718385219574
+          ],
+          [
+            0.47817426919937134,
+            0.4975132644176483,
+            0.5044525861740112
+          ],
+          [
+            0.4978356659412384,
+            0.49128618836402893,
+            0.49761536717414856
+          ],
+          [
+            0.47673192620277405,
+            0.4868742525577545,
+            0.4905792772769928
+          ],
+          [
+            0.5178923606872559,
+            0.4888424575328827,
+            0.49800777435302734
+          ],
+          [
+            0.47765979170799255,
+            0.5115812420845032,
+            0.5202059149742126
+          ],
+          [
+            0.5128998756408691,
+            0.4924970269203186,
+            0.49947404861450195
+          ],
+          [
+            0.4741513133049011,
+            0.5024218559265137,
+            0.5082132816314697
+          ],
+          [
+            0.44214245676994324,
+            0.4370654225349426,
+            0.4583965241909027
+          ],
+          [
+            0.4620359241962433,
+            0.47318127751350403,
+            0.4718744158744812
+          ],
+          [
+            0.4423424303531647,
+            0.4403286874294281,
+            0.46105846762657166
+          ],
+          [
+            0.4574510157108307,
+            0.4639721214771271,
+            0.45910975337028503
+          ],
+          [
+            0.45864182710647583,
+            0.4310588240623474,
+            0.4519972801208496
+          ],
+          [
+            0.4742411971092224,
+            0.489067405462265,
+            0.4891526997089386
+          ],
+          [
+            0.4579571485519409,
+            0.43143728375434875,
+            0.4531819522380829
+          ],
+          [
+            0.4715345501899719,
+            0.4824110269546509,
+            0.4786039888858795
+          ]
+        ],
+        "new_figures": [
+          [
+            0.5033730864524841,
+            0.4996452331542969,
+            0.4986128807067871
+          ],
+          [
+            0.4972362816333771,
+            0.5127382874488831,
+            0.5103940367698669
+          ],
+          [
+            0.5028543472290039,
+            0.500485897064209,
+            0.4988365173339844
+          ],
+          [
+            0.49394065141677856,
+            0.4985552132129669,
+            0.4958396553993225
+          ],
+          [
+            0.5233170986175537,
+            0.4944412410259247,
+            0.4926171898841858
+          ],
+          [
+            0.5059012770652771,
+            0.5208014249801636,
+            0.5178670883178711
+          ],
+          [
+            0.5215244889259338,
+            0.4954048693180084,
+            0.49088388681411743
+          ],
+          [
+            0.504838764667511,
+            0.5091018080711365,
+            0.5053808689117432
+          ],
+          [
+            0.5346348285675049,
+            0.5051754117012024,
+            0.5140763521194458
+          ],
+          [
+            0.4647808372974396,
+            0.5116803646087646,
+            0.4986839294433594
+          ],
+          [
+            0.5378100275993347,
+            0.510611355304718,
+            0.5153865218162537
+          ],
+          [
+            0.4587843716144562,
+            0.49959802627563477,
+            0.48402139544487
+          ],
+          [
+            0.525503396987915,
+            0.4780823886394501,
+            0.48205381631851196
+          ],
+          [
+            0.47777259349823,
+            0.5124486088752747,
+            0.5009613037109375
+          ],
+          [
+            0.5280196070671082,
+            0.48208191990852356,
+            0.4836941361427307
+          ],
+          [
+            0.4684334695339203,
+            0.5019659996032715,
+            0.48908835649490356
+          ]
+        ],
+        "new_figures_labels": [
+          [
+            0.5743229389190674,
+            0.5098778605461121,
+            0.5234593749046326
+          ],
+          [
+            0.5657214522361755,
+            0.564053475856781,
+            0.5502471923828125
+          ],
+          [
+            0.5662781000137329,
+            0.5170775055885315,
+            0.5329540371894836
+          ],
+          [
+            0.5929465293884277,
+            0.5643245577812195,
+            0.5462223887443542
+          ],
+          [
+            0.5798214673995972,
+            0.5183685421943665,
+            0.5287425518035889
+          ],
+          [
+            0.560418963432312,
+            0.5679052472114563,
+            0.5558967590332031
+          ],
+          [
+            0.5646504163742065,
+            0.5229131579399109,
+            0.5361796021461487
+          ],
+          [
+            0.5861356258392334,
+            0.5691807270050049,
+            0.5527188777923584
+          ],
+          [
+            0.5262267589569092,
+            0.48515328764915466,
+            0.5008201599121094
+          ],
+          [
+            0.571567177772522,
+            0.536035418510437,
+            0.5290005803108215
+          ],
+          [
+            0.530127227306366,
+            0.49158361554145813,
+            0.5082475543022156
+          ],
+          [
+            0.5966668128967285,
+            0.5440378785133362,
+            0.5404942631721497
+          ],
+          [
+            0.5373695492744446,
+            0.4896259903907776,
+            0.5087533593177795
+          ],
+          [
+            0.5685477256774902,
+            0.5435892939567566,
+            0.5341246128082275
+          ],
+          [
+            0.5306649804115295,
+            0.4942181408405304,
+            0.5149582028388977
+          ],
+          [
+            0.5947015881538391,
+            0.5520501732826233,
+            0.5463675260543823
+          ]
+        ]
+      }
+    }
+  ],
+  "local_weights_sha256": "88c142557820ccad55bb59756bfcfcf891de9cc6202816bd346445188a0ed342"
+}

@@ -33,10 +33,23 @@ For offline use, supply the downloaded snapshot directory with `--local-model PA
 
 The model owner observes the last token at the final block's MLP down-projection. The top-left 64 × 64 block is fixed before any signal. Initially positive entries are eligible. An entry with input activation above 0.0001 and output activation above 0.0001 moves 5% of the remaining distance toward twice its initial weight. If only its input crosses threshold, the entry loses 0.5% of its current value. Other entries retain their values. These thresholds and bounds are engineering choices for a mechanism check.
 
-A separate Python process waits for activation records and proposes operations on eligible coordinates. The model owner applies those operations to the current weights between decisions. It records each signal ID and resulting version in memory. The example verifies frozen replay and deliberately redelivers a proposal to check idempotence. The tests also exercise two proposals that observed the same earlier version. In this experiment a signal is one complete prompt. External outcomes, persistent event delivery, task-specific initial training and evaluation of long-term behavior belong to later experiments.
+A separate Python process waits for activation records and proposes operations on eligible coordinates. The model owner applies those operations to the current weights between decisions. It records each signal ID and resulting version in memory. The example verifies frozen replay and deliberately redelivers a proposal to check idempotence. The tests also exercise two proposals that observed the same earlier version. In this experiment a signal is one complete prompt. This online probe uses a fresh model and an in-memory ledger. The separate initial-training experiment below uses linked task outcomes.
 
 The JSON output gives the observed and committed versions, numbers of operations and changed weights, maximum projection change, and the change in conditional action probability on replay. A change in that probability demonstrates propagation through the model. Estimating benefit to the task requires independent evaluation episodes and controls.
 
 ## Behavioral experiment
 
 Compare the same base language model with and without additional training on episodes that include internal needs, actions and delayed outcomes. Add a shuffled-feedback control and match compute, token counts and episode splits. Test whether a state intervention changes the agent's choices on unfamiliar tasks without emotion words. Evaluate prediction of outcomes, appropriate action changes and retention after online learning. This tests functional analogues of sensation and affect.
+
+## Initial training on linked transfers
+
+On the frozen base model, learn a residual adapter between the final normalization and the vocabulary projection. Scoring uses two single-token answers. Each scene asks which Figure to inspect, then whether to approach or bypass it. A useful transfer moves the reserve toward its target. The environment supplies the remembered transfers and current reserve. Training pairs correctly linked and shuffled subsequent outcomes at three seeds. The tests hold out Figure pairs and replace the answer alphabet. A representation intervention shifts the final hidden vector along an estimated reserve direction and compares an equal-length orthogonal displacement.
+
+Reproduce the CPU experiment with the Qwen dependencies above. The default loads the pinned public base. Supply its snapshot directory with `--local-model` for offline use.
+
+```sh
+python initial_training.py --output reproduced
+python initial_training.py --weights experiments/initial-linked.safetensors --labels AB --prompt "Reserve low. Low needs a gain. High needs a loss. Last transfers: N3 +1, P5 -1. Inspect one. A: N3. B: P5. Answer:"
+```
+
+The two saved adapters correspond to seed 11. The report includes all scene texts, source permutations, scores at all three seeds, per-prompt probabilities from each trained adapter and SHA-256 digests for the saved weights. Both stages of a decision share one adapter. Their joint payoff and forced-choice accuracies are reported separately. [CPU measurements](experiments/initial-cpu.json)
