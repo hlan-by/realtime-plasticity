@@ -13,6 +13,8 @@ from safetensors.torch import load_file
 from initial_training import (TRAIN, TRANSFER, SEEDS, Readout, candidate_weights,
                               load_base, scenes, scores)
 from qwen_online import MODEL, REVISION
+from dataclasses import asdict
+from hormones import HormoneState, load_profile
 
 WIDTH = 16
 PER_SIGN = 4
@@ -52,10 +54,10 @@ def activity(x, y, signs, theta, kappa):
     return aligned, active & ~aligned
 
 
-def next_values(values, signs, bounds, strong, weak):
+def next_values(values, signs, bounds, strong, weak, alpha=ALPHA, beta=BETA):
     magnitudes = values.abs()
-    up = magnitudes + ALPHA * (bounds - magnitudes)
-    return signs * torch.where(strong, up, torch.where(weak, (1 - BETA)*magnitudes, magnitudes))
+    up = magnitudes + alpha * (bounds - magnitudes)
+    return signs * torch.where(strong, up, torch.where(weak, (1 - beta)*magnitudes, magnitudes))
 
 
 def choose_layouts(earlier, dest, block, theta, kappa):
@@ -101,10 +103,11 @@ class PlasticEdges(torch.nn.Module):
             return y
         return y.index_add(-1, self.rows, source[..., self.cols] * self.values)
 
-    def commit(self, layer, source, y, theta, kappa):
+    def commit(self, layer, source, y, theta, kappa, state=HormoneState()):
         values = self.read(layer)
         strong, weak = activity(source[self.cols], y[self.rows], self.signs, theta, kappa)
-        updated = next_values(values, self.signs, self.bounds, strong, weak)
+        alpha, beta = state.rates(self.rows, ALPHA, BETA)
+        updated = next_values(values, self.signs, self.bounds, strong, weak, alpha, beta)
         if self.existing:
             layer.weight[self.rows, self.cols] = updated
         else:
@@ -132,7 +135,7 @@ def compare_live(model, tok, readout, head, edge, prompt, expected):
 
 
 @torch.no_grad()
-def run(local_model, adapter_path):
+def run(local_model, adapter_path, hormone_profile=None):
     torch.set_num_threads(2)
     tok, model = load_base(local_model)
     readout = Readout(model.config.hidden_size)
@@ -170,6 +173,9 @@ def run(local_model, adapter_path):
     if local_model:
         with (Path(local_model)/"model.safetensors").open("rb") as stream:
             report["local_weights_sha256"] = hashlib.file_digest(stream, "sha256").hexdigest()
+    snapshots = load_profile(hormone_profile, CYCLES * len(prompts["stream"]), WIDTH)
+    if hormone_profile:
+        report["hormonal_states_in_presentation_order"] = [asdict(state) for state in snapshots]
     for seed in SEEDS:
         rng = random.Random(seed)
         size = len(prompts["stream"])
@@ -181,9 +187,9 @@ def run(local_model, adapter_path):
             source = "x" if existing else "early"
             events = []
             try:
-                for i in order:
+                for i, state in zip(order, snapshots):
                     y = edge.add_skip(layer(stream["x"][i]), stream["early"][i])
-                    strong, weak = edge.commit(layer, stream[source][i], y, thresholds[source], kappa)
+                    strong, weak = edge.commit(layer, stream[source][i], y, thresholds[source], kappa, state)
                     events.append([i, strong, weak])
                 logits, metrics = evaluate(edge)
                 live_error = compare_live(model, tok, readout, head, edge, prompts["test"][0], logits[0])
@@ -200,8 +206,9 @@ def run(local_model, adapter_path):
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--local-model")
+    parser.add_argument("--hormone-profile", type=Path)
     parser.add_argument("--adapter", type=Path, default=Path(__file__).parent/"experiments/initial-linked.safetensors")
     parser.add_argument("--output", type=Path, required=True)
     args = parser.parse_args()
-    result = run(args.local_model, args.adapter)
+    result = run(args.local_model, args.adapter, args.hormone_profile)
     args.output.write_text(json.dumps(result, indent=2) + "\n", encoding="utf-8")

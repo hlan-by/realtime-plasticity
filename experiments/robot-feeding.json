@@ -1,0 +1,131 @@
+{
+  "ranges": {
+    "tank": [
+      0,
+      60
+    ],
+    "energy": [
+      50,
+      80
+    ]
+  },
+  "readings": [
+    {
+      "event": "act-S1/intake",
+      "signal": "S1",
+      "action": "act-S1",
+      "figure": "K7",
+      "tick": 0,
+      "channel": "tank",
+      "before": 48,
+      "after": 60,
+      "improvement": 0
+    },
+    {
+      "event": "act-S2/intake",
+      "signal": "S2",
+      "action": "act-S2",
+      "figure": "M4",
+      "tick": 1,
+      "channel": "tank",
+      "before": 60,
+      "after": 74,
+      "improvement": -14
+    },
+    {
+      "event": "act-S2/converted",
+      "signal": "S2",
+      "action": "act-S2",
+      "figure": "M4",
+      "tick": 4,
+      "channel": "tank",
+      "before": 74,
+      "after": 60,
+      "improvement": 14
+    },
+    {
+      "event": "act-S2/energy",
+      "signal": "S2",
+      "action": "act-S2",
+      "figure": "M4",
+      "tick": 4,
+      "channel": "energy",
+      "before": 30,
+      "after": 38,
+      "improvement": 8
+    },
+    {
+      "event": "act-S1/converted",
+      "signal": "S1",
+      "action": "act-S1",
+      "figure": "K7",
+      "tick": 7,
+      "channel": "tank",
+      "before": 60,
+      "after": 48,
+      "improvement": 0
+    },
+    {
+      "event": "act-S1/energy",
+      "signal": "S1",
+      "action": "act-S1",
+      "figure": "K7",
+      "tick": 7,
+      "channel": "energy",
+      "before": 38,
+      "after": 58,
+      "improvement": 12
+    }
+  ],
+  "delivery_order": [
+    "act-S1/energy",
+    "act-S1/converted",
+    "act-S2/energy",
+    "act-S2/converted"
+  ],
+  "read_versions": {
+    "S1": 0,
+    "S2": 0,
+    "S3": 1
+  },
+  "commits": [
+    [
+      1,
+      "S2",
+      "weak",
+      0.2,
+      0.199
+    ],
+    [
+      2,
+      "S1",
+      "strong",
+      0.199,
+      0.20905
+    ],
+    [
+      3,
+      "S3",
+      "hold",
+      0.20905,
+      0.20905
+    ]
+  ],
+  "head_before_delayed": [
+    3,
+    0.20905
+  ],
+  "head_after_retry": [
+    3,
+    0.20905
+  ],
+  "duplicate_outcomes": 4,
+  "original_version_on_weight_retry": 2,
+  "latest_feed_correct": 1,
+  "id_routing_correct": 2,
+  "energy_events": 2,
+  "final_body": {
+    "tank": 48,
+    "energy": 58
+  }
+}

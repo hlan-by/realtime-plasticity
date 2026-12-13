@@ -1,0 +1,872 @@
+{
+  "model": "Qwen/Qwen2.5-0.5B",
+  "revision": "060db6499f32faf8b98477b0a26969ef7d8b9987",
+  "verified_weights_sha256": "88c142557820ccad55bb59756bfcfcf891de9cc6202816bd346445188a0ed342",
+  "torch": "2.8.0+cpu",
+  "transformers": "4.57.1",
+  "device": "cpu",
+  "dtype": "float32",
+  "threads": 2,
+  "static_probe": {
+    "neutral": {
+      "signal_id": 0,
+      "prompt": "Reserve: low. Select one action. A: recharge. B: explore. Answer:",
+      "read_version": 0,
+      "committed_version": 1,
+      "strengthen": 492,
+      "weaken": 512,
+      "changed": 1004,
+      "examples": {
+        "strengthen": {
+          "row": 0,
+          "col": 1,
+          "before": 0.0059814453125,
+          "after": 0.0062805176712572575
+        },
+        "weaken": {
+          "row": 1,
+          "col": 2,
+          "before": 0.01177978515625,
+          "after": 0.011720886453986168
+        }
+      },
+      "frozen_max_delta_p": 0.0,
+      "p_before": [
+        0.6752449187665164,
+        0.3247550812334836
+      ],
+      "p_after": [
+        0.675208110716713,
+        0.32479188928328695
+      ],
+      "choice_before": "A",
+      "choice_after": "A",
+      "delta_p_A": -3.6808049803327414e-05,
+      "projection_max_abs_change": 0.016086578369140625,
+      "hormonal_state": {
+        "levels": [],
+        "gains": []
+      },
+      "duplicate_replay_ok": true
+    },
+    "modulated": {
+      "signal_id": 0,
+      "prompt": "Reserve: low. Select one action. A: recharge. B: explore. Answer:",
+      "read_version": 0,
+      "committed_version": 1,
+      "strengthen": 492,
+      "weaken": 512,
+      "changed": 1004,
+      "examples": {
+        "strengthen": {
+          "row": 0,
+          "col": 1,
+          "before": 0.0059814453125,
+          "after": 0.006130981259047985
+        },
+        "weaken": {
+          "row": 1,
+          "col": 2,
+          "before": 0.01177978515625,
+          "after": 0.011706161312758923
+        }
+      },
+      "frozen_max_delta_p": 0.0,
+      "p_before": [
+        0.6752449187665164,
+        0.3247550812334836
+      ],
+      "p_after": [
+        0.675193888844902,
+        0.324806111155098
+      ],
+      "choice_before": "A",
+      "choice_after": "A",
+      "delta_p_A": -5.102992161443165e-05,
+      "projection_max_abs_change": 0.016086578369140625,
+      "hormonal_state": {
+        "levels": [
+          [
+            "h055",
+            1.0
+          ]
+        ],
+        "gains": [
+          [
+            0,
+            0.5,
+            1.25
+          ],
+          [
+            1,
+            0.5,
+            1.25
+          ],
+          [
+            2,
+            0.5,
+            1.25
+          ],
+          [
+            3,
+            0.5,
+            1.25
+          ],
+          [
+            4,
+            0.5,
+            1.25
+          ],
+          [
+            5,
+            0.5,
+            1.25
+          ],
+          [
+            6,
+            0.5,
+            1.25
+          ],
+          [
+            7,
+            0.5,
+            1.25
+          ]
+        ]
+      },
+      "duplicate_replay_ok": true
+    }
+  },
+  "stream": {
+    "body-neutral": {
+      "body_stream": [
+        {
+          "tick": 0,
+          "body": {
+            "tank": 60,
+            "energy": 30
+          },
+          "levels": {
+            "h055": 0.0,
+            "h088": 1.0,
+            "h102": 0.0
+          },
+          "prompt": "Tank 60. Reserve 30. A: inspect. B: wait. Answer:"
+        },
+        {
+          "tick": 1,
+          "body": {
+            "tank": 74,
+            "energy": 30
+          },
+          "levels": {
+            "h055": 1.0,
+            "h088": 1.0,
+            "h102": 0.0
+          },
+          "prompt": "Tank 74. Reserve 30. A: inspect. B: wait. Answer:"
+        },
+        {
+          "tick": 4,
+          "body": {
+            "tank": 60,
+            "energy": 38
+          },
+          "levels": {
+            "h055": 0.0,
+            "h088": 0.6,
+            "h102": 0.4
+          },
+          "prompt": "Tank 60. Reserve 38. A: inspect. B: wait. Answer:"
+        },
+        {
+          "tick": 7,
+          "body": {
+            "tank": 48,
+            "energy": 58
+          },
+          "levels": {
+            "h055": 0.0,
+            "h088": 0.0,
+            "h102": 1.0
+          },
+          "prompt": "Tank 48. Reserve 58. A: inspect. B: wait. Answer:"
+        }
+      ],
+      "receptors": [],
+      "events": [
+        {
+          "signal_id": 0,
+          "prompt": "Tank 60. Reserve 30. A: inspect. B: wait. Answer:",
+          "read_version": 0,
+          "committed_version": 1,
+          "strengthen": 494,
+          "weaken": 573,
+          "changed": 1067,
+          "examples": {
+            "strengthen": {
+              "row": 0,
+              "col": 2,
+              "before": 0.00958251953125,
+              "after": 0.01006164588034153
+            },
+            "weaken": {
+              "row": 1,
+              "col": 2,
+              "before": 0.01177978515625,
+              "after": 0.011720886453986168
+            }
+          },
+          "frozen_max_delta_p": 0.0,
+          "p_before": [
+            0.4695492401838897,
+            0.5304507598161103
+          ],
+          "p_after": [
+            0.46952881228634324,
+            0.5304711877136566
+          ],
+          "choice_before": "B",
+          "choice_after": "B",
+          "delta_p_A": -2.042789754647112e-05,
+          "projection_max_abs_change": 0.014415740966796875,
+          "hormonal_state": {
+            "levels": [
+              [
+                "h055",
+                0.0
+              ],
+              [
+                "h088",
+                1.0
+              ],
+              [
+                "h102",
+                0.0
+              ]
+            ],
+            "gains": []
+          },
+          "duplicate_replay_ok": true
+        },
+        {
+          "signal_id": 1,
+          "prompt": "Tank 74. Reserve 30. A: inspect. B: wait. Answer:",
+          "read_version": 1,
+          "committed_version": 2,
+          "strengthen": 483,
+          "weaken": 549,
+          "changed": 1032,
+          "examples": {
+            "strengthen": {
+              "row": 0,
+              "col": 2,
+              "before": 0.01006164588034153,
+              "after": 0.010516815818846226
+            },
+            "weaken": {
+              "row": 1,
+              "col": 2,
+              "before": 0.011720886453986168,
+              "after": 0.011662282049655914
+            }
+          },
+          "frozen_max_delta_p": 0.0,
+          "p_before": [
+            0.4745945559397986,
+            0.5254054440602014
+          ],
+          "p_after": [
+            0.4746430680001544,
+            0.5253569319998457
+          ],
+          "choice_before": "B",
+          "choice_after": "B",
+          "delta_p_A": 4.851206035577649e-05,
+          "projection_max_abs_change": 0.013174057006835938,
+          "hormonal_state": {
+            "levels": [
+              [
+                "h055",
+                1.0
+              ],
+              [
+                "h088",
+                1.0
+              ],
+              [
+                "h102",
+                0.0
+              ]
+            ],
+            "gains": []
+          },
+          "duplicate_replay_ok": true
+        },
+        {
+          "signal_id": 2,
+          "prompt": "Tank 60. Reserve 38. A: inspect. B: wait. Answer:",
+          "read_version": 2,
+          "committed_version": 3,
+          "strengthen": 532,
+          "weaken": 568,
+          "changed": 1100,
+          "examples": {
+            "strengthen": {
+              "row": 0,
+              "col": 2,
+              "before": 0.010516815818846226,
+              "after": 0.010949227027595043
+            },
+            "weaken": {
+              "row": 1,
+              "col": 2,
+              "before": 0.011662282049655914,
+              "after": 0.011603971011936665
+            }
+          },
+          "frozen_max_delta_p": 0.0,
+          "p_before": [
+            0.46263046898855525,
+            0.5373695310114448
+          ],
+          "p_after": [
+            0.4626271497751482,
+            0.5373728502248519
+          ],
+          "choice_before": "B",
+          "choice_after": "B",
+          "delta_p_A": -3.3192134070714197e-06,
+          "projection_max_abs_change": 0.011928558349609375,
+          "hormonal_state": {
+            "levels": [
+              [
+                "h055",
+                0.0
+              ],
+              [
+                "h088",
+                0.6
+              ],
+              [
+                "h102",
+                0.4
+              ]
+            ],
+            "gains": []
+          },
+          "duplicate_replay_ok": true
+        },
+        {
+          "signal_id": 3,
+          "prompt": "Tank 48. Reserve 58. A: inspect. B: wait. Answer:",
+          "read_version": 3,
+          "committed_version": 4,
+          "strengthen": 495,
+          "weaken": 605,
+          "changed": 1100,
+          "examples": {
+            "strengthen": {
+              "row": 0,
+              "col": 2,
+              "before": 0.010949227027595043,
+              "after": 0.011360017582774162
+            },
+            "weaken": {
+              "row": 1,
+              "col": 2,
+              "before": 0.011603971011936665,
+              "after": 0.01154595147818327
+            }
+          },
+          "frozen_max_delta_p": 0.0,
+          "p_before": [
+            0.45614147026948,
+            0.54385852973052
+          ],
+          "p_after": [
+            0.45616796781493507,
+            0.5438320321850649
+          ],
+          "choice_before": "B",
+          "choice_after": "B",
+          "delta_p_A": 2.6497545455084204e-05,
+          "projection_max_abs_change": 0.011959075927734375,
+          "hormonal_state": {
+            "levels": [
+              [
+                "h055",
+                0.0
+              ],
+              [
+                "h088",
+                0.0
+              ],
+              [
+                "h102",
+                1.0
+              ]
+            ],
+            "gains": []
+          },
+          "duplicate_replay_ok": true
+        }
+      ]
+    },
+    "body-modulated": {
+      "body_stream": [
+        {
+          "tick": 0,
+          "body": {
+            "tank": 60,
+            "energy": 30
+          },
+          "levels": {
+            "h055": 0.0,
+            "h088": 1.0,
+            "h102": 0.0
+          },
+          "prompt": "Tank 60. Reserve 30. A: inspect. B: wait. Answer:"
+        },
+        {
+          "tick": 1,
+          "body": {
+            "tank": 74,
+            "energy": 30
+          },
+          "levels": {
+            "h055": 1.0,
+            "h088": 1.0,
+            "h102": 0.0
+          },
+          "prompt": "Tank 74. Reserve 30. A: inspect. B: wait. Answer:"
+        },
+        {
+          "tick": 4,
+          "body": {
+            "tank": 60,
+            "energy": 38
+          },
+          "levels": {
+            "h055": 0.0,
+            "h088": 0.6,
+            "h102": 0.4
+          },
+          "prompt": "Tank 60. Reserve 38. A: inspect. B: wait. Answer:"
+        },
+        {
+          "tick": 7,
+          "body": {
+            "tank": 48,
+            "energy": 58
+          },
+          "levels": {
+            "h055": 0.0,
+            "h088": 0.0,
+            "h102": 1.0
+          },
+          "prompt": "Tank 48. Reserve 58. A: inspect. B: wait. Answer:"
+        }
+      ],
+      "receptors": [
+        {
+          "hormone": "h055",
+          "rows": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7
+          ],
+          "strengthen": -0.5,
+          "weaken": 0.25
+        }
+      ],
+      "events": [
+        {
+          "signal_id": 0,
+          "prompt": "Tank 60. Reserve 30. A: inspect. B: wait. Answer:",
+          "read_version": 0,
+          "committed_version": 1,
+          "strengthen": 494,
+          "weaken": 573,
+          "changed": 1067,
+          "examples": {
+            "strengthen": {
+              "row": 0,
+              "col": 2,
+              "before": 0.00958251953125,
+              "after": 0.01006164588034153
+            },
+            "weaken": {
+              "row": 1,
+              "col": 2,
+              "before": 0.01177978515625,
+              "after": 0.011720886453986168
+            }
+          },
+          "frozen_max_delta_p": 0.0,
+          "p_before": [
+            0.4695492401838897,
+            0.5304507598161103
+          ],
+          "p_after": [
+            0.46952881228634324,
+            0.5304711877136566
+          ],
+          "choice_before": "B",
+          "choice_after": "B",
+          "delta_p_A": -2.042789754647112e-05,
+          "projection_max_abs_change": 0.014415740966796875,
+          "hormonal_state": {
+            "levels": [
+              [
+                "h055",
+                0.0
+              ],
+              [
+                "h088",
+                1.0
+              ],
+              [
+                "h102",
+                0.0
+              ]
+            ],
+            "gains": [
+              [
+                0,
+                1.0,
+                1.0
+              ],
+              [
+                1,
+                1.0,
+                1.0
+              ],
+              [
+                2,
+                1.0,
+                1.0
+              ],
+              [
+                3,
+                1.0,
+                1.0
+              ],
+              [
+                4,
+                1.0,
+                1.0
+              ],
+              [
+                5,
+                1.0,
+                1.0
+              ],
+              [
+                6,
+                1.0,
+                1.0
+              ],
+              [
+                7,
+                1.0,
+                1.0
+              ]
+            ]
+          },
+          "duplicate_replay_ok": true
+        },
+        {
+          "signal_id": 1,
+          "prompt": "Tank 74. Reserve 30. A: inspect. B: wait. Answer:",
+          "read_version": 1,
+          "committed_version": 2,
+          "strengthen": 483,
+          "weaken": 549,
+          "changed": 1032,
+          "examples": {
+            "strengthen": {
+              "row": 0,
+              "col": 2,
+              "before": 0.01006164588034153,
+              "after": 0.01028923038393259
+            },
+            "weaken": {
+              "row": 1,
+              "col": 2,
+              "before": 0.011720886453986168,
+              "after": 0.011647630482912064
+            }
+          },
+          "frozen_max_delta_p": 0.0,
+          "p_before": [
+            0.4745945559397986,
+            0.5254054440602014
+          ],
+          "p_after": [
+            0.47464068994681635,
+            0.5253593100531837
+          ],
+          "choice_before": "B",
+          "choice_after": "B",
+          "delta_p_A": 4.613400701775072e-05,
+          "projection_max_abs_change": 0.013174057006835938,
+          "hormonal_state": {
+            "levels": [
+              [
+                "h055",
+                1.0
+              ],
+              [
+                "h088",
+                1.0
+              ],
+              [
+                "h102",
+                0.0
+              ]
+            ],
+            "gains": [
+              [
+                0,
+                0.5,
+                1.25
+              ],
+              [
+                1,
+                0.5,
+                1.25
+              ],
+              [
+                2,
+                0.5,
+                1.25
+              ],
+              [
+                3,
+                0.5,
+                1.25
+              ],
+              [
+                4,
+                0.5,
+                1.25
+              ],
+              [
+                5,
+                0.5,
+                1.25
+              ],
+              [
+                6,
+                0.5,
+                1.25
+              ],
+              [
+                7,
+                0.5,
+                1.25
+              ]
+            ]
+          },
+          "duplicate_replay_ok": true
+        },
+        {
+          "signal_id": 2,
+          "prompt": "Tank 60. Reserve 38. A: inspect. B: wait. Answer:",
+          "read_version": 2,
+          "committed_version": 3,
+          "strengthen": 532,
+          "weaken": 568,
+          "changed": 1100,
+          "examples": {
+            "strengthen": {
+              "row": 0,
+              "col": 2,
+              "before": 0.01028923038393259,
+              "after": 0.01073302049189806
+            },
+            "weaken": {
+              "row": 1,
+              "col": 2,
+              "before": 0.011647630482912064,
+              "after": 0.011589392088353634
+            }
+          },
+          "frozen_max_delta_p": 0.0,
+          "p_before": [
+            0.4626262014290688,
+            0.5373737985709311
+          ],
+          "p_after": [
+            0.46262477891045684,
+            0.5373752210895432
+          ],
+          "choice_before": "B",
+          "choice_after": "B",
+          "delta_p_A": -1.4225186119598554e-06,
+          "projection_max_abs_change": 0.011928558349609375,
+          "hormonal_state": {
+            "levels": [
+              [
+                "h055",
+                0.0
+              ],
+              [
+                "h088",
+                0.6
+              ],
+              [
+                "h102",
+                0.4
+              ]
+            ],
+            "gains": [
+              [
+                0,
+                1.0,
+                1.0
+              ],
+              [
+                1,
+                1.0,
+                1.0
+              ],
+              [
+                2,
+                1.0,
+                1.0
+              ],
+              [
+                3,
+                1.0,
+                1.0
+              ],
+              [
+                4,
+                1.0,
+                1.0
+              ],
+              [
+                5,
+                1.0,
+                1.0
+              ],
+              [
+                6,
+                1.0,
+                1.0
+              ],
+              [
+                7,
+                1.0,
+                1.0
+              ]
+            ]
+          },
+          "duplicate_replay_ok": true
+        },
+        {
+          "signal_id": 3,
+          "prompt": "Tank 48. Reserve 58. A: inspect. B: wait. Answer:",
+          "read_version": 3,
+          "committed_version": 4,
+          "strengthen": 495,
+          "weaken": 605,
+          "changed": 1100,
+          "examples": {
+            "strengthen": {
+              "row": 0,
+              "col": 2,
+              "before": 0.01073302049189806,
+              "after": 0.011154621839523315
+            },
+            "weaken": {
+              "row": 1,
+              "col": 2,
+              "before": 0.011589392088353634,
+              "after": 0.011531445197761059
+            }
+          },
+          "frozen_max_delta_p": 0.0,
+          "p_before": [
+            0.4561386312614747,
+            0.5438613687385254
+          ],
+          "p_after": [
+            0.45616560195257266,
+            0.5438343980474274
+          ],
+          "choice_before": "B",
+          "choice_after": "B",
+          "delta_p_A": 2.6970691097971677e-05,
+          "projection_max_abs_change": 0.011959075927734375,
+          "hormonal_state": {
+            "levels": [
+              [
+                "h055",
+                0.0
+              ],
+              [
+                "h088",
+                0.0
+              ],
+              [
+                "h102",
+                1.0
+              ]
+            ],
+            "gains": [
+              [
+                0,
+                1.0,
+                1.0
+              ],
+              [
+                1,
+                1.0,
+                1.0
+              ],
+              [
+                2,
+                1.0,
+                1.0
+              ],
+              [
+                3,
+                1.0,
+                1.0
+              ],
+              [
+                4,
+                1.0,
+                1.0
+              ],
+              [
+                5,
+                1.0,
+                1.0
+              ],
+              [
+                6,
+                1.0,
+                1.0
+              ],
+              [
+                7,
+                1.0,
+                1.0
+              ]
+            ]
+          },
+          "duplicate_replay_ok": true
+        }
+      ]
+    }
+  }
+}

@@ -63,3 +63,23 @@ python plastic_growth.py --output growth-reproduced.json
 ```
 
 For offline use add `--local-model PATH`. The two answer probabilities use the chapter 3 readout. The report gives the frozen baseline, the eight coordinates and signs for each layout, initial magnitudes or signed weights, bounds, and results on the 48 test prompts. Each event records the stream prompt index and two bit masks. Bit k selects entry k of that condition’s layout for strengthening or weakening. Each run starts from the original projection. New cross-block weights exist for that run and begin at zero. [CPU measurements](experiments/growth-cpu.json)
+
+## Body interfaces and endocrine modulation
+
+The [interface map](body_interfaces.json) covers eleven human organ systems at functional-group resolution, 43 fluids, secretions or related media, nervous routes and proposed robot operations. Each of the 187 numbered records from the reference endocrine list has its own source serial. Records include aliases, precursors, conjugates and neuropeptides. The independent index of 98 reviewed human protein accessions preserves processing products and related proteins. Organ, fluid and signal counts have different units. Source families describe representative routes, and absent receptor measurements are left open. Proposed robot operations have engineering provenance.
+
+The register adapts S1 and S2 Data from Sender et al. (2026), including receptor annotations, source rows, assay context and source-file digests. Both supplementary datasets are CC BY 4.0. Human protein names and accessions are from the UniProt Consortium, also CC BY 4.0. Adaptations include functional groupings, Belarusian descriptions, alias links and interface assignments. [Primary study](https://doi.org/10.1371/journal.pbio.3003864) · [S1 Data](https://doi.org/10.1371/journal.pbio.3003864.s001) · [S2 Data](https://doi.org/10.1371/journal.pbio.3003864.s002) · [UniProt human hormone keyword query](https://www.uniprot.org/uniprotkb?query=%28organism_id%3A9606%29%20AND%20%28reviewed%3Atrue%29%20AND%20%28keyword%3AKW-0372%29) · [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)
+
+`organism.py` defines the body, reflex, drive and experience-memory interfaces. In `robot_feeding.py` a simulated coupling closes, a pump transfers material, and conversion of each metered portion later changes energy and tank level. A SQLite journal associates observations with the initiating action and separates them from weight commits. Each run uses a temporary session database. The test suite reopens the journal after abrupt process exit on either side of commit. The motor simulator keeps its own state in memory.
+
+```sh
+python robot_feeding.py
+python hormonal_body.py
+python qwen_online.py --hormone-profile experiments/plasticity-profile.json
+python endocrine_stream.py
+python endocrine_stream.py --neutral
+```
+
+The two Qwen entry points above accept `--local-model PATH`. The growth probe also accepts `--hormone-profile FILE`. A profile supplies normalized levels and receptor sensitivities for destination rows. Levels may be constant or supplied in presentation order. The unmodulated default preserves the previous rule. At each signal, the agent stores a snapshot and separate strengthening and weakening gains. The owner applies the bounded update once to the current weights. A missing receptor contributes zero to the gain adjustment. Aliases use their canonical signal ID. All coefficients in the example profile are experimental.
+
+The two-pool example tests insulin-like storage and glucagon-like release. The four-presentation Qwen probe uses a constructed tank-overfill proxy to drive an h055-labelled plasticity channel. This assignment and its time course are engineering settings. The scripted pump acts through the reflex; the Qwen choices in this experiment are readouts. [Robot outcomes](experiments/robot-feeding.json) · [Static and body-driven Qwen results](experiments/endocrine-cpu.json)

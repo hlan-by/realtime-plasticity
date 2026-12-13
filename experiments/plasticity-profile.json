@@ -1,0 +1,6 @@
+{
+  "receptors": [
+    {"hormone":"h055","rows":[0,1,2,3,4,5,6,7],"strengthen":-0.5,"weaken":0.25}
+  ],
+  "levels": [{"h055":1.0}]
+}

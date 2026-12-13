@@ -3,7 +3,9 @@ import argparse
 import json
 import multiprocessing
 from concurrent.futures import ProcessPoolExecutor
-from dataclasses import dataclass
+from dataclasses import asdict, dataclass, replace
+
+from hormones import HormoneState, load_profile
 
 MODEL = "Qwen/Qwen2.5-0.5B"
 REVISION = "060db6499f32faf8b98477b0a26969ef7d8b9987"
@@ -16,6 +18,7 @@ class Event:
     version: int
     active_inputs: tuple
     active_outputs: tuple
+    hormonal_state: HormoneState = HormoneState()
 
 
 def propose(event, eligible):
@@ -47,10 +50,12 @@ class WeightOwner:
             if strong:
                 rows, cols = zip(*strong)
                 weight = candidate[rows, cols]
-                candidate[rows, cols] = weight + 0.05 * (self.upper[rows, cols] - weight)
+                alpha, _ = event.hormonal_state.rates(rows, 0.05, 0.005)
+                candidate[rows, cols] = weight + alpha * (self.upper[rows, cols] - weight)
             if weak:
                 rows, cols = zip(*weak)
-                candidate[rows, cols] *= 0.995
+                _, beta = event.hormonal_state.rates(rows, 0.05, 0.005)
+                candidate[rows, cols] *= 1 - beta
             self.block.copy_(candidate)
         self.version += 1
         self.settled[event.signal_id] = self.version
@@ -110,11 +115,14 @@ def run(args):
     print(json.dumps(dict(model=str(source), revision=None if args.local_model else REVISION,
                           torch=torch.__version__, transformers=transformers.__version__,
                           eligible=len(owner.eligible), action_ids=action_ids)), flush=True)
+    signals = args.signal or [DEFAULT_SIGNAL]
+    states = load_profile(getattr(args, "hormone_profile", None), len(signals), owner.block.shape[0])
     with ProcessPoolExecutor(max_workers=1, mp_context=multiprocessing.get_context("spawn")) as agents:
-        for signal_id, prompt in enumerate(args.signal or [DEFAULT_SIGNAL]):
+        for signal_id, prompt in enumerate(signals):
             def probe():
                 return observe(model, tokenizer, projection, owner, signal_id, prompt, action_ids)
             event, before_y, before = probe()
+            event = replace(event, hormonal_state=states[signal_id])
             _, frozen_y, frozen = probe()
             if frozen != before or not torch.equal(before_y, frozen_y):
                 raise RuntimeError("Frozen replay differs")
@@ -143,7 +151,7 @@ def run(args):
                                   choice_after="AB"[int(after[1] > after[0])],
                                   delta_p_A=after[0]-before[0],
                                   projection_max_abs_change=(after_y-before_y).abs().max().item(),
-                                  duplicate_replay_ok=True)), flush=True)
+                                  hormonal_state=asdict(event.hormonal_state), duplicate_replay_ok=True)), flush=True)
     if args.save_model:
         model.save_pretrained(args.save_model)
         tokenizer.save_pretrained(args.save_model)
@@ -153,6 +161,7 @@ if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--local-model", help="Local Qwen2-format model and tokenizer directory")
     parser.add_argument("--signal", action="append", help="Repeat to submit successive signals")
+    parser.add_argument("--hormone-profile", help="JSON with normalized levels and receptor row sensitivities")
     parser.add_argument("--save-model", help="New directory for the resulting weights and tokenizer")
     args = parser.parse_args()
     if args.save_model:
