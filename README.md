@@ -83,3 +83,13 @@ python endocrine_stream.py --neutral
 The two Qwen entry points above accept `--local-model PATH`. The growth probe also accepts `--hormone-profile FILE`. A profile supplies normalized levels and receptor sensitivities for destination rows. Levels may be constant or supplied in presentation order. The unmodulated default preserves the previous rule. At each signal, the agent stores a snapshot and separate strengthening and weakening gains. The owner applies the bounded update once to the current weights. A missing receptor contributes zero to the gain adjustment. Aliases use their canonical signal ID. All coefficients in the example profile are experimental.
 
 The two-pool example tests insulin-like storage and glucagon-like release. The four-presentation Qwen probe uses a constructed tank-overfill proxy to drive an h055-labelled plasticity channel. This assignment and its time course are engineering settings. The scripted pump acts through the reflex; the Qwen choices in this experiment are readouts. [Robot outcomes](experiments/robot-feeding.json) · [Static and body-driven Qwen results](experiments/endocrine-cpu.json)
+
+## Choice under memory and body-state interventions
+
+The chapter 6 probe scores the first pump or stop decision from a reset simulator state. Four cartridge names occur with both yields across two layouts. Each trial has a matched observation, four balanced memory permutations and a masked-memory condition. For each of three prompt sets the evaluator scores 64 trial configurations. The trained readouts are the saved linked and shuffled seed-11 adapters. No fitting takes place during evaluation.
+
+```sh
+python affect_choice.py --output affect-choice-reproduced.json
+```
+
+For offline use add `--local-model PATH`. The report records 288 prompts, the mapping from trials to model inputs, the two-token decisions and the effects of three activation interventions. On the new names at fee 6, all three readouts chose A under both action mappings. With linked memory each earned −7 on average, compared with 0 for stopping and +1.75 for choosing the more valuable action in each state. [CPU measurements](experiments/affect-choice-cpu.json)
