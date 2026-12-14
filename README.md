@@ -93,3 +93,15 @@ python affect_choice.py --output affect-choice-reproduced.json
 ```
 
 For offline use add `--local-model PATH`. The report records 288 prompts, the mapping from trials to model inputs, the two-token decisions and the effects of three activation interventions. On the new names at fee 6, all three readouts chose A under both action mappings. With linked memory each earned −7 on average, compared with 0 for stopping and +1.75 for choosing the more valuable action in each state. [CPU measurements](experiments/affect-choice-cpu.json)
+
+## Delayed learning and retention in a changing stream
+
+The chapter 7 experiment adds a bounded 896-weight motor readout to the frozen linked seed-11 adapter. Each four-contact block records greedy choices before releasing any measured pump outcomes. A fixed pump contact supplies feedback for every cue, including those the model would have bypassed. Two cartridge yields reverse after block 12. The two unchanged cues then receive read-only probes. The report retains the event links, before and after margins, and every clipping decision for three paired schedules. The checkpoint contains the final linked readout for schedule 11 and the two calibration centers.
+
+```sh
+python stream_readout.py --output reproduced-stream
+python audit_stream.py experiments/stream-cpu.json
+python stream_readout.py --replay experiments/stream-readout.safetensors
+```
+
+The two model commands accept `--local-model PATH`. The audit needs only the Python standard library and replays all nine trajectories from recorded inner products. [Trial records](experiments/stream-cpu.json) · [Motor readout](experiments/stream-readout.safetensors)
