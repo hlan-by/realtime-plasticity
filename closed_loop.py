@@ -67,6 +67,10 @@ def representations(local_model, adapter_path):
     adapter.load_state_dict(load_file(str(adapter_path)))
     hidden = encode(prompts(), tokenizer, base)
     logits = adapter(hidden, candidate_weights("AB", tokenizer, base))
+    return motor_inputs(hidden, logits)
+
+
+def motor_inputs(hidden, logits):
     grouped = hidden.reshape(len(STATES), len(NOVEL), 2, -1).mean(dim=2)
     centered = functional.normalize(grouped - grouped.mean(dim=1, keepdim=True), dim=-1)
     features = functional.normalize(functional.pad(centered, (0, 1), value=0.6), dim=-1)
@@ -110,6 +114,13 @@ class Motor:
     def margin(self, state, cue):
         return float(self.prior[state, cue] + self.features[state, cue] @ self.weights[state])
 
+    def remember(self, event):
+        """Static features are already identified by the recorded state and cue."""
+
+    def adjust(self, state, trace, delta):
+        proposed = self.weights[state] + delta * trace
+        self.weights[state] = proposed / max(1., float(proposed.norm()) / CAP)
+
     def observe(self, event, tick):
         if self.arm == "frozen":
             return
@@ -131,8 +142,7 @@ class Motor:
             before = self.margin(state, cue)
             if source["reward"] != 0:
                 delta = rate if positive else -rate
-                proposed = self.weights[state] + delta * self.features[state, cue]
-                self.weights[state] = proposed / max(1., float(proposed.norm()) / CAP)
+                self.adjust(state, self.features[state, cue], delta)
                 self.version += 1
             event.update(source=source["tick"], commit_tick=tick, version=self.version,
                          before=before, after=self.margin(state, cue))
@@ -146,6 +156,10 @@ def probe(features, prior, weights):
 
 def rollout(features, prior, initial, arm, seed, events):
     motor = Motor(features, prior, initial, arm, seed)
+    return play(motor, events)
+
+
+def play(motor, events):
     robot = PumpRobot({}, tank=48, energy=30)
     pending = {}
     records = []
@@ -174,6 +188,7 @@ def rollout(features, prior, initial, arm, seed, events):
                      pump=pump, reward=0)
         records.append(event)
         if pump:
+            motor.remember(event)
             name = NOVEL[cue]
             phase = int(tick >= PHASE_LENGTH)
             robot.cartridges[name] = Cartridge(VOLUME, yield_units(phase, cue), DELAY)
