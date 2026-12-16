@@ -105,3 +105,20 @@ python stream_readout.py --replay experiments/stream-readout.safetensors
 ```
 
 The two model commands accept `--local-model PATH`. The audit needs only the Python standard library and replays all nine trajectories from recorded inner products. [Trial records](experiments/stream-cpu.json) · [Motor readout](experiments/stream-readout.safetensors)
+
+## Closed-loop learning from chosen actions
+
+Run from the repository root with the Qwen dependencies. Each command needs a new output directory. Both accept `--local-model PATH` for offline use and `--full` for the event histories of all 60 runs.
+
+```sh
+python closed_loop.py --output first-loop
+python closed_loop.py --weights first-loop/closed-loop.safetensors --output next-loop
+```
+
+The first command starts the motor weights at zero. The second loads the learned policy into fresh bodies and repeats the schedules. It checks the stored features and initial scores against the encoder and adapter. The checkpoint stores the linked weights for seed 11. Body state, pending actions and the random stream belong to each simulation.
+
+The agent observes one of four cues and two sensor flags (energy below 50, another portion would exceed tank level 60). The fixed Qwen encoder and chapter 3 adapter process both assignments of A and B to pump and stop. The controller averages the motor score differences and centres the cue vectors within each sensor state. Each state has its own 897 trainable coefficients, including the shared bias feature. A sigmoid maps the corrected score to a pump probability with a 5% exploration floor for either action. The precomputed 32 prompts contain only observations available to the policy.
+
+The body starts with energy 30 and tank 48. Energy falls by 3 per tick down to zero. A pump adds 12 tank units, costs 6 plus twice the additional overfill, then delivers energy three ticks later. A stop leaves any earlier conversions in flight and supplies no new pump measurement. The score for a pump is the observed reduction in distance from 50–80 at conversion minus its intake cost. Its sign determines the update to the original trace, with a zero score leaving the weights intact. Shortage (h088) scales strengthening by up to 1.5 and current overfill (h055) scales weakening by up to 1.25 using the decision-time readings. These gains are experimental. The step is 0.6 and each row norm is capped at 8.
+
+Each seed fixes the cue order and sampling draws for five separate bodies. Q2 and L8 exchange yields halfway through the 384 decisions. Compare immediate linked learning with the frozen policy and the neutral-gain learner. Compare batched and shuffled learning at the same four-observation release rule. Shuffling permutes only completed pump outcomes, with no fixed points except a possible last singleton. The policies can experience different numbers of contacts. The report provides per-phase results, final pump probabilities by state and cue, and the linked seed-11 event history. Reward belongs to the initiating tick, including outcomes drained after the last choice. [Results](experiments/closed-loop.json) · [Learned motor policy](experiments/closed-loop.safetensors)
