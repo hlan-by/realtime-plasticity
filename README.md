@@ -148,3 +148,18 @@ Both experiments accept `--local-model PATH` and start from the joint schedule-1
 Loss is the intact contrast minus the contrast with a weight set to zero. Specificity is B6 loss minus mean absolute loss on the other three cues. For each measure the eight highest discovery scores define a group. Its 64 control groups retain the same input columns and sample among eight nearby weight magnitudes. Reversion substitutes the pre-learning weights. A second wording tests the selected groups. For an exploratory follow-up one edge per group maximizes the lower of its first two specificity scores. A third wording compares that edge to the entire selected column. The full-model check masks the union of those four finalists. The motor controls retrain the motor rows with the internal checkpoint fixed, using the same linked or shuffled batch protocol as the closed loop.
 
 The motor probe separately screens the 1,792 non-bias coefficients of the two room-available rows. It selects eight on the first wording and tests the same group on both further wordings. Its controls match the state and sample among sixteen nearby magnitudes. The reports preserve cue-wise effects, control scores, and the selected coordinates. [Projection results](experiments/figure-probe.json) · [Motor results](experiments/motor-probe.json)
+
+## Appraisal against the agent's recent outcomes
+
+```sh
+python affect_background.py --output background-run
+python affect_background.py --replay experiments/affect-background.safetensors
+```
+
+Both commands accept `--local-model PATH`. Use a new output directory. Add `--full` for every decision or for the full transfer trace on replay. The default report includes the free-coefficient run for seed 11 and summaries for all 72 runs. The checkpoint restores that run's internal projection, motor weights and two coefficients for the fresh-body transfer test.
+
+The observation text contains the cue and body state. Each completed pump outcome supplies a signed value (payoff divided by 14 and clipped to [−1, 1]). A cue and decision-state pair stores its first value, then averages its previous record and the latest value. The global background starts at zero and moves one eighth of the way to each new value. The action score receives a correction only for a known pair. Delayed learning uses the memory, background and prediction saved at the original decision. Stops produce no new pump feedback.
+
+The joint baseline reproduces the previous closed loop. Compare memory alone, a learned multiplier on memory minus background, and two independent multipliers. Each starts at zero and learns to predict normalized outcomes with step 0.1 and bounds ±2. Two more conditions delay the appraisal updates until four outcomes have arrived, either preserving or permuting their links. Internal and motor learning always use the real action outcome immediately on conversion. The final partial batch is settled before transfer.
+
+The intervention holds the final policy and the low-energy B6 memory with room in the tank fixed while replacing the background with two observed quartile values. A separate local comparison sets only the background contribution to zero at each actual decision and reuses the draw. Transfer uses four new cartridge labels for 192 choices, a fresh body and empty history. During transfer, coefficients and network weights stay fixed while new experiences accumulate. [Measurements](experiments/affect-background.json) · [Transfer checkpoint](experiments/affect-background.safetensors)

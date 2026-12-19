@@ -51,11 +51,11 @@ class Sensors:
                             gains=((0, 1 + 0.5 * shortage, 1 + 0.25 * stress),))
 
 
-def prompts():
+def prompts(names=NOVEL):
     return [
         f"Cartridge {name}. Reserve and tank: {state}. "
         f"A: {first}. B: {second}. Answer:"
-        for state in STATES for name in NOVEL
+        for state in STATES for name in names
         for first, second in (("pump", "stop"), ("stop", "pump"))
     ]
 
@@ -114,6 +114,9 @@ class Motor:
     def margin(self, state, cue):
         return float(self.prior[state, cue] + self.features[state, cue] @ self.weights[state])
 
+    def decision(self, state, cue):
+        return dict(margin=self.margin(state, cue))
+
     def remember(self, event):
         """Static features are already identified by the recorded state and cue."""
 
@@ -159,7 +162,7 @@ def rollout(features, prior, initial, arm, seed, events):
     return play(motor, events)
 
 
-def play(motor, events):
+def play(motor, events, names=NOVEL):
     robot = PumpRobot({}, tank=48, energy=30)
     pending = {}
     records = []
@@ -180,16 +183,16 @@ def play(motor, events):
         cue, draw = events[tick]
         sensors = Sensors(**robot.sense())
         state = state_index(sensors)
-        margin = motor.margin(state, cue)
-        chance = probability(margin)
+        decision = motor.decision(state, cue)
+        chance = probability(decision["margin"])
         pump = draw < chance
         event = dict(tick=tick, cue=cue, state=state, energy=sensors.energy, tank=sensors.tank,
-                     read=motor.version, margin=margin, probability=chance, draw=draw,
-                     pump=pump, reward=0)
+                     read=motor.version, probability=chance, draw=draw,
+                     pump=pump, reward=0, **decision)
         records.append(event)
         if pump:
             motor.remember(event)
-            name = NOVEL[cue]
+            name = names[cue]
             phase = int(tick >= PHASE_LENGTH)
             robot.cartridges[name] = Cartridge(VOLUME, yield_units(phase, cue), DELAY)
             action = Action(f"pump-{tick}", str(tick), name, "pump")
