@@ -213,3 +213,22 @@ An empty bank grows when the best cosine similarity falls below the threshold. A
 The first cutoff was 0.70. After examining similarities on the circle and square descriptions we added 0.80 and tested it on triangles and stars in four new colours. Both sets use the same wording templates. The 0.50–0.90 sweep replays sensory observations alone. The main report stores cumulative counts of pairs of different Figures sharing an address (`merged`) and pairs of the same Figure using different addresses (`split`). Precision and recall use pairs sharing an address and pairs of the same Figure as denominators respectively. The `reused` count is local to a block and compares with the first address of each Figure in earlier blocks. An address can be shared by different Figures. Check the pair counts alongside reuse. The `zero_value_flips` probe removes the learned correction at each recorded decision with the original draw.
 
 To restore a saved bank, choose the prefix `initial_`, `revised_` or `held_out_` and pass the corresponding tensors to `Bank.restore` after stripping the prefix. Each snapshot is taken after all pending outcomes have settled. It contains the learned memory for a fresh episode. The base model and adapter are separate.
+
+## When new wording gains access to a learned value
+
+```sh
+python insight_access.py --output access-run
+```
+
+Choose a new directory. Use `--local-model PATH` for a local copy. The script runs both vocabularies from the [prototype experiment](prototype_stream.py), checks that reloaded weights and links reproduce two complete transfer trajectories, and saves [the report](experiments/insight-access.json) and [inference state](experiments/insight-access.safetensors). Add `--full` for all 101,376 action records. Pair observations and counterfactual probes are counted separately.
+
+For each schedule 501–512 and both yield assignments, acquire the original addresses and their action values in 192 decisions. Each marking occurs 24 times. Use a threshold of 0.80 and the four-outcome delayed learning protocol. Freeze the resulting bank. A passive observation period then supplies a sequence of pairs, one paraphrase followed by an original description. The simulator supplies the pair boundaries. The matching rule sees vectors and the addresses they retrieve. No outcome is delivered in this period. Test with 192 paraphrase-only decisions in a fresh body, keeping the links and motor weights fixed. The same seed pairs the order and action draws across conditions.
+
+Each round presents all eight paraphrases and all eight original descriptions once. Four pairs match. The others exchange two partners in each yield class. A separate bank at cosine threshold 0.999 distinguishes nearly exact repeats of the new wording. Each such entry counts the original addresses that follow it. An address becomes accessible when it has at least four observations and leads its closest competitor by at least three. Losing either condition closes access. Several new entries may access one original address. The original weights remain unchanged. No link gives zero correction to the Qwen action score.
+
+- `accumulate` uses 16 rounds. The recorded openings and withdrawals include low-reserve, room-available probes before and after the change, with one common draw.
+- `first` keeps the first observed partner. `permuted` randomly reassigns partners within yield classes each round, allowing chance matches. `coarse` uses 0.80 for the new entries. `disconnected` disables the learned correction.
+- `shuffled_reward` permutes feedback during acquisition while preserving the original pairing protocol.
+- The exploratory `opposite` and `opposite_first` conditions keep the same mismatch positions and draws but exchange partners across yield classes. `longer` extends the original sequence to 32 rounds.
+
+The identity counts refer to the final links. Count each schedule once for identity because both yield assignments replay the same pairs. The two vocabularies also share pairing schedules. An opening may later be withdrawn. A local action flip reuses the draw and observation at that decision. The reports retain all transitions for `accumulate`, plus example trajectories for schedule 501, mapping 0. Use `restore(load_file(path), "circle")` or `"star"` for the trained original bank and final lookup links. The checkpoint supports inference after observation. Resuming the vote process requires the pairing history.
