@@ -546,3 +546,40 @@ For each completed cycle use the original robot's mean energy deviation plus six
 The fixed order minimises predicted cost among all 81 schedules. The reassigned control permutes whole adaptive schedules from another bank, preserving the exact counts of every sequence. Both controls use their own receipts to choose the final repair. Shuffling reassigns total service costs within each chosen repair before fitting. The main shuffled result varies considerably with calibration data. Eight additional fits use new calibration draws and the same test streams. Their adaptive costs were lower than their corresponding fixed schedules in all eight comparisons. The first probe changed station in three fits and changed reader in five.
 
 The main adaptive rule made 2,523 unnecessary changes in 8,192 transient cases. With the later inversion probability raised to 0.30 on matched draws, accuracy dropped from 83.79% to 61.46%. These tests assume a single cause, a stable fault during diagnosis and working reference channels. They measure task-specific correction of an address mapping or a local yield estimate.
+
+## When has the robot seen enough to change memory?
+
+```sh
+python evidence.py --output evidence-run
+python consolidation.py --state evidence-run/evidence-state.json --output consolidation-run
+```
+
+Use new output directories. Add `--full` to each command for episode traces. See the [estimated probabilities and costs](experiments/evidence-state.json), [stopping experiment](experiments/evidence.json) and [provisional memory experiment](experiments/consolidation.json). Both experiments reuse the task above and its 589,824 random training episodes. Only the evaluator sees the injected causes. The intervention changes the robot's local memory for this episode. The Qwen encoder remains fixed.
+
+**Stopping.** Fit a mixture of three response patterns to the observed probe counts by expectation maximisation with five initialisations. Within each pattern, assume independent readings with one weak-portion probability per route. For each chosen repair regress mean service cost on the posterior probabilities of the patterns. In the shuffled control permute service costs within each repair before regression.
+
+At each count state compare the expected cost of keeping memory, revising station A or remapping the primary reader for H cycles against the cost of each available probe and the best continuation after its outcome. Solve backwards from a supplied limit of eight probes. Compare costs rounded to eight decimal places, resolving ties in action order. Carry unrounded costs into the preceding step. The service schedule cycles through all three routes. Charge the same body costs as above for probes and service, with no separate charge for writing memory. Reserve separate draws for service so stopping early cannot change the comparison stream.
+
+The test uses fresh matched draws (seed 940011) on the 256 held-out arrangements. With H = 48 and 15% independent reading errors, the results were as follows.
+
+| Policy | Mean probes | Unnecessary edits / 8,192 | Persistent faults left untouched / 16,384 | Wrong repair for a persistent fault | Mean total cost |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| Previous controller | 4 | 2,370 | 342 | 1,026 | 1,548.85 |
+| New estimates, four probes required | 4 | 1,634 | 706 | 782 | 1,537.91 |
+| Probe counts reassigned | 3.59 | 1,878 | 1,562 | 827 | 1,552.23 |
+| Decide after each result | 3.59 | 645 | 570 | 344 | 1,494.22 |
+| Shuffled training costs | 0 | 0 | 16,384 | 0 | 1,759.91 |
+
+The reassignment control permutes the probe counts from another bank, preserving the exact histogram. It chooses routes and repairs using its own observations given that budget. Of the 645 unnecessary edits, 291 changed a station estimate and 354 damaged a reader mapping. At H = 12 adaptive stopping reduced mean cost from 485.07 to 425.73 but also reduced correct decisions from 20,838 to 18,881. H = 96 gave 651 unnecessary edits. With 30% noise at H = 48, adaptive stopping cost 1,794.54, above the 1,783.38 for keeping every original entry.
+
+**Provisional changes.** Use new matched draws (seed 950011). Take the H = 12 decision as provisional and retain the original. Fit route-specific probabilities of a weak portion under each chosen repair by regressing observed service frequencies on the training posteriors. During 12 scheduled service cycles update the probabilities of the patterns using only outcomes under the provisional action. The review time is fixed. Compare future cost over the next 48 cycles after freezing each final choice. All rules share the same probe and provisional work history, excluded from these future costs.
+
+| Rule at 15% noise | Unnecessary edits | Persistent faults left untouched | Wrong repair | Correct / 24,576 | Mean future cost |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| Retain provisional decision | 2,235 | 2,071 | 1,375 | 18,895 | 1,472.90 |
+| Retain only if still best, otherwise restore | 49 | 3,485 | 33 | 21,009 | 1,415.69 |
+| Choose again among all three versions | 103 | 103 | 90 | 24,280 | 1,327.50 |
+| Restore every original | 0 | 16,384 | 0 | 8,192 | 1,760.14 |
+| Choose again with shuffled service records | 3,491 | 3,491 | 2,352 | 15,242 | 1,571.01 |
+
+Every candidate is relative to the original snapshot. Shuffling reassigns entire 12-cycle records within each provisional decision. At 30% noise reconsideration made 1,460 unnecessary edits versus 4,120 for immediate commitment. The design assumes a single stable cause, reversible local edits, informative reference routes and a known schedule. Both the number of patterns and the set of possible repairs are supplied.
