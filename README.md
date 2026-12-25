@@ -452,3 +452,36 @@ Use the last 1,024 pre-decision weights of each half. The short weight increased
 **Intervention.** Retain only the final relative weights. Put both predictors in the same certainly unreliable state with all mass on zero recovery probability. Count first inspections before cycle 512. The value 512 in each run means no inspection in the window. Summary transfer means are capped at 512. A retrospective control permutes the observed deadlines within each half of each stream, preserving inspection times and counts. All shuffled replays reached the cap. This control uses the recorded schedule and tests the influence of order. It does not evaluate a complete alternative policy in the environment.
 
 Across 1,048,576 cycles per controller, the learner inspected 326,770 times versus 344,447 for the previous controller and 344,301 for the frozen combination. Mean distances were 30.505, 30.480 and 30.482 respectively. The learned weighting responded to volatility and altered later choices. It did not improve the overall energy objective on these streams.
+
+## Which memory better serves the robot's drives?
+
+```sh
+python opportunity.py --output opportunity-run
+python opportunity.py --extended --output opportunity-more
+python personal_opportunity.py --state opportunity-more/opportunity-extended-state.json --output opportunity-online
+```
+
+Choose new directories. Add `--full` for NumPy archives with the chosen receipts and outcomes and a separate paired evaluation. Without `--state` the online run reads the published [extended estimates](experiments/opportunity-extended-state.json). See the [initial estimates](experiments/opportunity-state.json), [initial report](experiments/opportunity.json), [larger study](experiments/opportunity-extended.json) and [online comparison](experiments/personal-opportunity.json).
+
+**What learns.** The two memory filters and their forecast weighting from the previous experiment continue to receive chosen observations. A new decision concerns which filter to follow when their recommended actions differ. The selected memory directs the next 24 cycles, including the first disagreement. Both filters update on the resulting trajectory. Outside these non-overlapping windows the previous blended planner acts. The final incomplete window is never opened. The Qwen encoder stays fixed.
+
+**Two measured costs.** Consumption contributes the mean distance of the energy reserve from 50–80 over ticks 0–18. Safety contributes six cost units for a shutdown. At this operating point a failed recovery always entails shutdown, verified for every robot fixture, line assignment, fallback, sensor inversion and delivery option. The two signals are correlated. Six is an experimental priority, separate from the six energy units debited for sensing. The planner inside each memory is unchanged. The additional cost affects the choice of memory.
+
+**Assignment and credit.** At a disagreement, encode three binary facts as 4 × (short requests inspection) + 2 × (blended forecast requests inspection) + (at least 24 consecutive waits). Training assigns either memory with equal probability. Credit the observed pair of totals to the selected memory and starting context only when the window closes. On transfer choose the smaller estimated combined cost. With fewer than 20 samples for either memory or a tie, follow the memory that agrees with the blended choice. A positive ledger gap (long minus short) favours short memory. The estimated cost of a missed opportunity to inspect is the expected cost of following the memory proposing a wait minus that of following the other one. The estimate includes later actions. No counterfactual enters training.
+
+**Three experiments.** Use four matched volatility regimes of 4,096 cycles per seed, with the transition at the midpoint where applicable. Reuse 32 stored address banks. Train on 1701–1732 and test on 1801–1832. On these new test streams each rule acts on its own observations. The 24-cycle loss per cycle was 32.991 versus 33.056 with first-cycle credit alone, 32.903 after shuffling and 32.951 with the previous blended planner. Lower is better.
+
+After the weak result against shuffling, collect a separate larger sample (1901–2156, 99,267 completed training windows) and test on 2201–2232. The corresponding losses were 33.111, 33.124, 33.078 and 33.111. Selecting by Consumption alone gave 33.170 under the common two-drive score. In each shuffle, keep the assignment and permute the two costs together among completed windows of the same context. In each report, `drive_wins` counts seed groups favouring the drive learner over that row after averaging the four regimes.
+
+**What waiting cost.** Only after each run, replay both commitments from the learner's state at each disagreement, holding future external draws fixed. Check that the selected branch reproduces its logged totals. In context 5 of the larger test, the short memory proposed inspection after at least 24 waits and the blended planner favoured waiting. The training ledger favoured waiting by 2.53. Across 2,268 test windows, inspection cost 6.53 more on the first cycle, yet waiting cost 7.96 more over the whole window on average. These are signed differences. The evaluation exposes an error in the learned price. Of 128 further shuffled assignments, 104 achieved a lower mean window cost on these same decision points across all contexts. This comparison holds the starting histories fixed. It is separate from the closed-loop runs.
+
+**Individual updates.** On fresh streams 2301–2332, initialise each robot's personal ledger from the larger training means with a weight of eight observations per memory and context. Each new completed window contributes one observation. In the exploration arms a quarter of disagreements use a fair random choice. Shared random draws occur at matched calendar times. All four policies receive only their own outcomes. The arm named `drive` combines updating and exploration.
+
+| Personal updates | Exploration | Shutdowns in 524,288 cycles | Mean energy distance | Mean combined cost |
+| --- | --- | ---: | ---: | ---: |
+| No | No | 223,633 | 30.521 | 33.080 |
+| Yes | No | 221,311 | 30.484 | 33.017 |
+| No | Yes | 220,925 | 30.477 | 33.006 |
+| Yes | Yes | 220,608 | 30.485 | 33.010 |
+
+In 5,999 of 12,498 decisions the personal ledger recommended a different memory from the original ledger at the same context, before exploration. In 1,990 cases the new recommendation was to inspect. The update with exploration produced fewer shutdowns than exploration alone, but did not lower mean combined cost. Results are descriptive. The prior strength, exploration probability, context partition, commitment duration and drive priorities are supplied assumptions.
