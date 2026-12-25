@@ -232,3 +232,32 @@ Each round presents all eight paraphrases and all eight original descriptions on
 - The exploratory `opposite` and `opposite_first` conditions keep the same mismatch positions and draws but exchange partners across yield classes. `longer` extends the original sequence to 32 rounds.
 
 The identity counts refer to the final links. Count each schedule once for identity because both yield assignments replay the same pairs. The two vocabularies also share pairing schedules. An opening may later be withdrawn. A local action flip reuses the draw and observation at that decision. The reports retain all transitions for `accumulate`, plus example trajectories for schedule 501, mapping 0. Use `restore(load_file(path), "circle")` or `"star"` for the trained original bank and final lookup links. The checkpoint supports inference after observation. Resuming the vote process requires the pairing history.
+
+## Finding related observations without pair markers
+
+```sh
+python stream_access.py --output stream-run
+```
+
+Choose a new directory. Add `--local-model PATH` for a local model and `--full` for all 165,888 action records and every simulated sensory schedule. [Measurements](experiments/stream-access.json) · [Inference state](experiments/stream-access.safetensors)
+
+The previous [pairing experiment](insight_access.py) supplies the frozen encoder, labelled environment for evaluation and original bank learning protocol. Two vocabularies and two complementary yield assignments use the same twelve schedules (601–612). Acquire original addresses in 192 decisions before the passive sensory period. Each association test uses a fresh body and 192 paraphrase-only decisions. The two snapshots after 512 and 2,048 signals come from one continuing sequence. The transfer probes never alter it.
+
+The simulator generates 1,024 latent pairs per schedule, half correctly matched, the rest paired within the same yield class. Pair starts have independent exponential spacings with mean 2. Delays are uniform from 0.5 to 5.5 time units, with the order within each pair randomized. Sort all arrivals by time. Only one vector per arrival reaches the learner. Input arrays and pair identifiers in the report are for reconstruction. The learner receives neither identifiers, boundaries, timestamps, role labels nor feedback during this period.
+
+A match in the existing bank at cosine threshold 0.80 counts as familiar. Other vectors enter the secondary bank at 0.999. The learner compares the current observation with each of the last four arrivals. Every familiar–unfamiliar combination casts one vote, regardless of arrival order. Reassess the affected links after each signal. Four votes for the leader and a lead of three open access. The guarded variant also requires a lead of at least 1.5 times the square root of the sum of the two largest counts. This heuristic has no calibrated significance level.
+
+- `window` and `previous` use the last four or one signal respectively.
+- `permuted` and `guarded_permuted` shuffle the familiar observations across their own slots within each 512-signal block. They preserve role order and counts. `guarded` uses the stricter criterion on the original stream.
+- `declared` uses the simulator's true pair membership once both observations have arrived. `disconnected` suppresses all retrieved values. `shuffled_reward` permutes feedback during acquisition while keeping the four-signal rule.
+- The two environments and vocabularies reuse the same signal schedules. Count final identity decisions once per schedule, and compare behaviour within matched schedules. A local flip removes the retrieved weight while holding the recorded state and draw fixed.
+
+The checkpoint contains the original bank and final links for schedule 601, mapping 0, after 2,048 signals with the four-signal rule. Use the inference loader in `insight_access.py` with prefix `circle` or `star`. Both 192-choice transfers are checked after reloading. The checkpoint omits the running evidence counters and recent history needed to resume association learning.
+
+### Confirmation on fresh schedules
+
+```sh
+python stream_confirmation.py --output confirmation-run.json
+```
+
+This exploratory follow-up uses schedules 613–624. Compare one 2,048-signal pass with two 1,024-signal passes that start with separate empty histories, counters and secondary banks. A link survives only if both intervals independently select the same original address for a query. Compare by vector because entry order differs. The interval boundaries are chosen for the check and carry no information about the simulator's pairs. Both policies are evaluated with the same initial experience and transfer draws. The same comparison is repeated on permuted streams. Add `--full` for all 46,080 action records. The local-model option is the same as above. [Follow-up measurements](experiments/stream-confirmation.json)
