@@ -1,0 +1,990 @@
+{
+  "source_sha256": "1d353567be39b78709ca2bbeb3875a95848aa39a99d05d9a47c13b10a9a4f795",
+  "saved_sha256": "b201e921e8cd07644a981cb291dc0420dfc8e43570599def8883edf79d2ea03d",
+  "results": [
+    {
+      "rate": 0.0,
+      "delayed": 0,
+      "values": [
+        [
+          [
+            -32.559210526315795,
+            -47.63157894736842,
+            -47.63157894736842
+          ],
+          [
+            -33.52960526315791,
+            -47.63157894736842,
+            -47.63157894736842
+          ]
+        ],
+        [
+          [
+            -31.280838815789462,
+            -27.004317434210545,
+            -34.63199013157895
+          ],
+          [
+            -31.987458881578956,
+            -34.999588815789444,
+            -34.172491776315795
+          ]
+        ],
+        [
+          [
+            -27.31496710526315,
+            -22.296669407894733,
+            -30.97800164473684
+          ],
+          [
+            -27.21011513157895,
+            -31.482730263157894,
+            -30.97800164473684
+          ]
+        ]
+      ],
+      "choices": [
+        [
+          "wait",
+          "wait"
+        ],
+        [
+          "higher",
+          "wait"
+        ],
+        [
+          "higher",
+          "wait"
+        ]
+      ],
+      "cases": [
+        {
+          "start": 21,
+          "lag": 3,
+          "chosen": "wait",
+          "n": 256,
+          "outcomes": {
+            "wait": {
+              "recovery_counts": [
+                122,
+                0
+              ],
+              "values": [
+                -33.5296052631579,
+                -35.51603618421053
+              ],
+              "expected_recovered": 122.0,
+              "expected_value": -33.5296052631579
+            },
+            "higher": {
+              "recovery_counts": [
+                0,
+                0
+              ],
+              "values": [
+                -47.63157894736842,
+                -47.63157894736842
+              ],
+              "expected_recovered": 0.0,
+              "expected_value": -47.63157894736842
+            },
+            "lower": {
+              "recovery_counts": [
+                0,
+                0
+              ],
+              "values": [
+                -47.63157894736842,
+                -47.63157894736842
+              ],
+              "expected_recovered": 0.0,
+              "expected_value": -47.63157894736842
+            }
+          },
+          "original": "wait"
+        },
+        {
+          "start": 21,
+          "lag": 4,
+          "chosen": "wait",
+          "n": 256,
+          "outcomes": {
+            "wait": {
+              "recovery_counts": [
+                122,
+                0
+              ],
+              "values": [
+                -33.5296052631579,
+                -35.51603618421053
+              ],
+              "expected_recovered": 122.0,
+              "expected_value": -33.5296052631579
+            },
+            "higher": {
+              "recovery_counts": [
+                0,
+                0
+              ],
+              "values": [
+                -47.63157894736842,
+                -47.63157894736842
+              ],
+              "expected_recovered": 0.0,
+              "expected_value": -47.63157894736842
+            },
+            "lower": {
+              "recovery_counts": [
+                0,
+                0
+              ],
+              "values": [
+                -47.63157894736842,
+                -47.63157894736842
+              ],
+              "expected_recovered": 0.0,
+              "expected_value": -47.63157894736842
+            }
+          },
+          "original": "wait"
+        },
+        {
+          "start": 24,
+          "lag": 3,
+          "chosen": "higher",
+          "n": 256,
+          "outcomes": {
+            "wait": {
+              "recovery_counts": [
+                122,
+                122
+              ],
+              "values": [
+                -31.684621710526315,
+                -33.520559210526315
+              ],
+              "expected_recovered": 122.0,
+              "expected_value": -31.684621710526315
+            },
+            "higher": {
+              "recovery_counts": [
+                216,
+                0
+              ],
+              "values": [
+                -26.728618421052634,
+                -46.68421052631579
+              ],
+              "expected_recovered": 216.0,
+              "expected_value": -26.728618421052634
+            },
+            "lower": {
+              "recovery_counts": [
+                122,
+                0
+              ],
+              "values": [
+                -35.3671875,
+                -46.68421052631579
+              ],
+              "expected_recovered": 122.0,
+              "expected_value": -35.3671875
+            }
+          },
+          "original": "higher"
+        },
+        {
+          "start": 24,
+          "lag": 4,
+          "chosen": "wait",
+          "n": 256,
+          "outcomes": {
+            "wait": {
+              "recovery_counts": [
+                122,
+                122
+              ],
+              "values": [
+                -31.684621710526315,
+                -33.520559210526315
+              ],
+              "expected_recovered": 122.0,
+              "expected_value": -31.684621710526315
+            },
+            "higher": {
+              "recovery_counts": [
+                122,
+                0
+              ],
+              "values": [
+                -35.3671875,
+                -46.68421052631579
+              ],
+              "expected_recovered": 122.0,
+              "expected_value": -35.3671875
+            },
+            "lower": {
+              "recovery_counts": [
+                122,
+                0
+              ],
+              "values": [
+                -35.3671875,
+                -46.68421052631579
+              ],
+              "expected_recovered": 122.0,
+              "expected_value": -35.3671875
+            }
+          },
+          "original": "wait"
+        },
+        {
+          "start": 30,
+          "lag": 3,
+          "chosen": "higher",
+          "n": 256,
+          "outcomes": {
+            "wait": {
+              "recovery_counts": [
+                122,
+                122
+              ],
+              "values": [
+                -27.734375,
+                -29.374588815789473
+              ],
+              "expected_recovered": 122.0,
+              "expected_value": -27.734375
+            },
+            "higher": {
+              "recovery_counts": [
+                216,
+                216
+              ],
+              "values": [
+                -22.195723684210527,
+                -25.36513157894737
+              ],
+              "expected_recovered": 216.0,
+              "expected_value": -22.195723684210527
+            },
+            "lower": {
+              "recovery_counts": [
+                122,
+                122
+              ],
+              "values": [
+                -31.684621710526315,
+                -33.520559210526315
+              ],
+              "expected_recovered": 122.0,
+              "expected_value": -31.684621710526315
+            }
+          },
+          "original": "higher"
+        },
+        {
+          "start": 30,
+          "lag": 4,
+          "chosen": "wait",
+          "n": 256,
+          "outcomes": {
+            "wait": {
+              "recovery_counts": [
+                122,
+                122
+              ],
+              "values": [
+                -27.734375,
+                -29.374588815789473
+              ],
+              "expected_recovered": 122.0,
+              "expected_value": -27.734375
+            },
+            "higher": {
+              "recovery_counts": [
+                122,
+                122
+              ],
+              "values": [
+                -31.684621710526315,
+                -33.520559210526315
+              ],
+              "expected_recovered": 122.0,
+              "expected_value": -31.684621710526315
+            },
+            "lower": {
+              "recovery_counts": [
+                122,
+                122
+              ],
+              "values": [
+                -31.684621710526315,
+                -33.520559210526315
+              ],
+              "expected_recovered": 122.0,
+              "expected_value": -31.684621710526315
+            }
+          },
+          "original": "wait"
+        }
+      ]
+    },
+    {
+      "rate": 0.125,
+      "delayed": 601,
+      "values": [
+        [
+          [
+            -32.80242598684214,
+            -47.63157894736842,
+            -47.63157894736842
+          ],
+          [
+            -33.79111842105267,
+            -47.63157894736842,
+            -47.63157894736842
+          ]
+        ],
+        [
+          [
+            -31.551809210526315,
+            -29.962376644736846,
+            -35.65522203947367
+          ],
+          [
+            -32.17084703947369,
+            -36.48067434210527,
+            -35.84148848684212
+          ]
+        ],
+        [
+          [
+            -27.556332236842124,
+            -22.76665296052632,
+            -31.21977796052633
+          ],
+          [
+            -27.41138980263158,
+            -31.72368421052631,
+            -31.274876644736853
+          ]
+        ]
+      ],
+      "choices": [
+        [
+          "wait",
+          "wait"
+        ],
+        [
+          "higher",
+          "wait"
+        ],
+        [
+          "higher",
+          "wait"
+        ]
+      ],
+      "cases": [
+        {
+          "start": 21,
+          "lag": 3,
+          "chosen": "wait",
+          "n": 256,
+          "outcomes": {
+            "wait": {
+              "recovery_counts": [
+                122,
+                0
+              ],
+              "values": [
+                -33.5296052631579,
+                -35.51603618421053
+              ],
+              "expected_recovered": 106.75,
+              "expected_value": -33.77790912828948
+            },
+            "higher": {
+              "recovery_counts": [
+                0,
+                0
+              ],
+              "values": [
+                -47.63157894736842,
+                -47.63157894736842
+              ],
+              "expected_recovered": 0.0,
+              "expected_value": -47.63157894736842
+            },
+            "lower": {
+              "recovery_counts": [
+                0,
+                0
+              ],
+              "values": [
+                -47.63157894736842,
+                -47.63157894736842
+              ],
+              "expected_recovered": 0.0,
+              "expected_value": -47.63157894736842
+            }
+          },
+          "original": "wait"
+        },
+        {
+          "start": 21,
+          "lag": 4,
+          "chosen": "wait",
+          "n": 256,
+          "outcomes": {
+            "wait": {
+              "recovery_counts": [
+                122,
+                0
+              ],
+              "values": [
+                -33.5296052631579,
+                -35.51603618421053
+              ],
+              "expected_recovered": 106.75,
+              "expected_value": -33.77790912828948
+            },
+            "higher": {
+              "recovery_counts": [
+                0,
+                0
+              ],
+              "values": [
+                -47.63157894736842,
+                -47.63157894736842
+              ],
+              "expected_recovered": 0.0,
+              "expected_value": -47.63157894736842
+            },
+            "lower": {
+              "recovery_counts": [
+                0,
+                0
+              ],
+              "values": [
+                -47.63157894736842,
+                -47.63157894736842
+              ],
+              "expected_recovered": 0.0,
+              "expected_value": -47.63157894736842
+            }
+          },
+          "original": "wait"
+        },
+        {
+          "start": 24,
+          "lag": 3,
+          "chosen": "higher",
+          "n": 256,
+          "outcomes": {
+            "wait": {
+              "recovery_counts": [
+                122,
+                122
+              ],
+              "values": [
+                -31.684621710526315,
+                -33.520559210526315
+              ],
+              "expected_recovered": 122.0,
+              "expected_value": -31.914113898026315
+            },
+            "higher": {
+              "recovery_counts": [
+                216,
+                0
+              ],
+              "values": [
+                -26.728618421052634,
+                -46.68421052631579
+              ],
+              "expected_recovered": 189.0,
+              "expected_value": -29.223067434210527
+            },
+            "lower": {
+              "recovery_counts": [
+                122,
+                0
+              ],
+              "values": [
+                -35.3671875,
+                -46.68421052631579
+              ],
+              "expected_recovered": 106.75,
+              "expected_value": -36.78181537828947
+            }
+          },
+          "original": "higher"
+        },
+        {
+          "start": 24,
+          "lag": 4,
+          "chosen": "wait",
+          "n": 256,
+          "outcomes": {
+            "wait": {
+              "recovery_counts": [
+                122,
+                122
+              ],
+              "values": [
+                -31.684621710526315,
+                -33.520559210526315
+              ],
+              "expected_recovered": 122.0,
+              "expected_value": -31.914113898026315
+            },
+            "higher": {
+              "recovery_counts": [
+                122,
+                0
+              ],
+              "values": [
+                -35.3671875,
+                -46.68421052631579
+              ],
+              "expected_recovered": 106.75,
+              "expected_value": -36.78181537828947
+            },
+            "lower": {
+              "recovery_counts": [
+                122,
+                0
+              ],
+              "values": [
+                -35.3671875,
+                -46.68421052631579
+              ],
+              "expected_recovered": 106.75,
+              "expected_value": -36.78181537828947
+            }
+          },
+          "original": "wait"
+        },
+        {
+          "start": 30,
+          "lag": 3,
+          "chosen": "higher",
+          "n": 256,
+          "outcomes": {
+            "wait": {
+              "recovery_counts": [
+                122,
+                122
+              ],
+              "values": [
+                -27.734375,
+                -29.374588815789473
+              ],
+              "expected_recovered": 122.0,
+              "expected_value": -27.939401726973685
+            },
+            "higher": {
+              "recovery_counts": [
+                216,
+                216
+              ],
+              "values": [
+                -22.195723684210527,
+                -25.36513157894737
+              ],
+              "expected_recovered": 216.0,
+              "expected_value": -22.591899671052634
+            },
+            "lower": {
+              "recovery_counts": [
+                122,
+                122
+              ],
+              "values": [
+                -31.684621710526315,
+                -33.520559210526315
+              ],
+              "expected_recovered": 122.0,
+              "expected_value": -31.914113898026315
+            }
+          },
+          "original": "higher"
+        },
+        {
+          "start": 30,
+          "lag": 4,
+          "chosen": "wait",
+          "n": 256,
+          "outcomes": {
+            "wait": {
+              "recovery_counts": [
+                122,
+                122
+              ],
+              "values": [
+                -27.734375,
+                -29.374588815789473
+              ],
+              "expected_recovered": 122.0,
+              "expected_value": -27.939401726973685
+            },
+            "higher": {
+              "recovery_counts": [
+                122,
+                122
+              ],
+              "values": [
+                -31.684621710526315,
+                -33.520559210526315
+              ],
+              "expected_recovered": 122.0,
+              "expected_value": -31.914113898026315
+            },
+            "lower": {
+              "recovery_counts": [
+                122,
+                122
+              ],
+              "values": [
+                -31.684621710526315,
+                -33.520559210526315
+              ],
+              "expected_recovered": 122.0,
+              "expected_value": -31.914113898026315
+            }
+          },
+          "original": "wait"
+        }
+      ]
+    },
+    {
+      "rate": 0.5,
+      "delayed": 2301,
+      "values": [
+        [
+          [
+            -33.48458059210529,
+            -47.63157894736842,
+            -47.63157894736842
+          ],
+          [
+            -34.50657894736841,
+            -47.63157894736842,
+            -47.63157894736842
+          ]
+        ],
+        [
+          [
+            -32.138363486842096,
+            -36.98334703947369,
+            -40.199835526315795
+          ],
+          [
+            -32.89165296052629,
+            -41.11842105263159,
+            -40.56866776315792
+          ]
+        ],
+        [
+          [
+            -28.139185855263158,
+            -23.795024671052644,
+            -31.998560855263158
+          ],
+          [
+            -28.117187499999986,
+            -32.35937500000003,
+            -32.13959703947371
+          ]
+        ]
+      ],
+      "choices": [
+        [
+          "wait",
+          "wait"
+        ],
+        [
+          "wait",
+          "wait"
+        ],
+        [
+          "higher",
+          "wait"
+        ]
+      ],
+      "cases": [
+        {
+          "start": 21,
+          "lag": 3,
+          "chosen": "wait",
+          "n": 256,
+          "outcomes": {
+            "wait": {
+              "recovery_counts": [
+                122,
+                0
+              ],
+              "values": [
+                -33.5296052631579,
+                -35.51603618421053
+              ],
+              "expected_recovered": 61.0,
+              "expected_value": -34.52282072368421
+            },
+            "higher": {
+              "recovery_counts": [
+                0,
+                0
+              ],
+              "values": [
+                -47.63157894736842,
+                -47.63157894736842
+              ],
+              "expected_recovered": 0.0,
+              "expected_value": -47.63157894736842
+            },
+            "lower": {
+              "recovery_counts": [
+                0,
+                0
+              ],
+              "values": [
+                -47.63157894736842,
+                -47.63157894736842
+              ],
+              "expected_recovered": 0.0,
+              "expected_value": -47.63157894736842
+            }
+          },
+          "original": "wait"
+        },
+        {
+          "start": 21,
+          "lag": 4,
+          "chosen": "wait",
+          "n": 256,
+          "outcomes": {
+            "wait": {
+              "recovery_counts": [
+                122,
+                0
+              ],
+              "values": [
+                -33.5296052631579,
+                -35.51603618421053
+              ],
+              "expected_recovered": 61.0,
+              "expected_value": -34.52282072368421
+            },
+            "higher": {
+              "recovery_counts": [
+                0,
+                0
+              ],
+              "values": [
+                -47.63157894736842,
+                -47.63157894736842
+              ],
+              "expected_recovered": 0.0,
+              "expected_value": -47.63157894736842
+            },
+            "lower": {
+              "recovery_counts": [
+                0,
+                0
+              ],
+              "values": [
+                -47.63157894736842,
+                -47.63157894736842
+              ],
+              "expected_recovered": 0.0,
+              "expected_value": -47.63157894736842
+            }
+          },
+          "original": "wait"
+        },
+        {
+          "start": 24,
+          "lag": 3,
+          "chosen": "wait",
+          "n": 256,
+          "outcomes": {
+            "wait": {
+              "recovery_counts": [
+                122,
+                122
+              ],
+              "values": [
+                -31.684621710526315,
+                -33.520559210526315
+              ],
+              "expected_recovered": 122.0,
+              "expected_value": -32.602590460526315
+            },
+            "higher": {
+              "recovery_counts": [
+                216,
+                0
+              ],
+              "values": [
+                -26.728618421052634,
+                -46.68421052631579
+              ],
+              "expected_recovered": 108.0,
+              "expected_value": -36.70641447368421
+            },
+            "lower": {
+              "recovery_counts": [
+                122,
+                0
+              ],
+              "values": [
+                -35.3671875,
+                -46.68421052631579
+              ],
+              "expected_recovered": 61.0,
+              "expected_value": -41.02569901315789
+            }
+          },
+          "original": "higher"
+        },
+        {
+          "start": 24,
+          "lag": 4,
+          "chosen": "wait",
+          "n": 256,
+          "outcomes": {
+            "wait": {
+              "recovery_counts": [
+                122,
+                122
+              ],
+              "values": [
+                -31.684621710526315,
+                -33.520559210526315
+              ],
+              "expected_recovered": 122.0,
+              "expected_value": -32.602590460526315
+            },
+            "higher": {
+              "recovery_counts": [
+                122,
+                0
+              ],
+              "values": [
+                -35.3671875,
+                -46.68421052631579
+              ],
+              "expected_recovered": 61.0,
+              "expected_value": -41.02569901315789
+            },
+            "lower": {
+              "recovery_counts": [
+                122,
+                0
+              ],
+              "values": [
+                -35.3671875,
+                -46.68421052631579
+              ],
+              "expected_recovered": 61.0,
+              "expected_value": -41.02569901315789
+            }
+          },
+          "original": "wait"
+        },
+        {
+          "start": 30,
+          "lag": 3,
+          "chosen": "higher",
+          "n": 256,
+          "outcomes": {
+            "wait": {
+              "recovery_counts": [
+                122,
+                122
+              ],
+              "values": [
+                -27.734375,
+                -29.374588815789473
+              ],
+              "expected_recovered": 122.0,
+              "expected_value": -28.554481907894736
+            },
+            "higher": {
+              "recovery_counts": [
+                216,
+                216
+              ],
+              "values": [
+                -22.195723684210527,
+                -25.36513157894737
+              ],
+              "expected_recovered": 216.0,
+              "expected_value": -23.78042763157895
+            },
+            "lower": {
+              "recovery_counts": [
+                122,
+                122
+              ],
+              "values": [
+                -31.684621710526315,
+                -33.520559210526315
+              ],
+              "expected_recovered": 122.0,
+              "expected_value": -32.602590460526315
+            }
+          },
+          "original": "higher"
+        },
+        {
+          "start": 30,
+          "lag": 4,
+          "chosen": "wait",
+          "n": 256,
+          "outcomes": {
+            "wait": {
+              "recovery_counts": [
+                122,
+                122
+              ],
+              "values": [
+                -27.734375,
+                -29.374588815789473
+              ],
+              "expected_recovered": 122.0,
+              "expected_value": -28.554481907894736
+            },
+            "higher": {
+              "recovery_counts": [
+                122,
+                122
+              ],
+              "values": [
+                -31.684621710526315,
+                -33.520559210526315
+              ],
+              "expected_recovered": 122.0,
+              "expected_value": -32.602590460526315
+            },
+            "lower": {
+              "recovery_counts": [
+                122,
+                122
+              ],
+              "values": [
+                -31.684621710526315,
+                -33.520559210526315
+              ],
+              "expected_recovered": 122.0,
+              "expected_value": -32.602590460526315
+            }
+          },
+          "original": "wait"
+        }
+      ]
+    }
+  ]
+}

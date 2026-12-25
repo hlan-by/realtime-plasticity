@@ -320,3 +320,24 @@ On schedules 801–832 with circles and squares, sample a random sensor with pro
 - `discard` chooses like `shared` but discards the reading. Its subsequent choices can diverge, so the control is not matched on total spend.
 
 At fixed contexts and tie draws, the combined policy selected 0, 106 and 256 inspections out of 256 opportunities at reserves 30, 65 and 95. All were affordable. In the actual trajectories 58 of 366 inspections above 80 eliminated no candidate. Compare time in range, deviation magnitude, charge spent and final identity separately. This design tests sensitivity to internal state under deterministic measurement and fixed preferences. It does not estimate long-term action values or establish that extra expenditure represents curiosity.
+
+## Learning the future value of inspection under shortage
+
+```sh
+python future_probe.py --output future-run
+python supply_risk.py future-run/future-probe.json --output risk-run
+```
+
+Choose new directories. Add `--local-model PATH` to the first command for local Qwen weights. Its `--full` option includes every reserve trajectory. The follow-up can also run directly on [the compact report](experiments/future-probe.json). [Learned action values](experiments/future-probe.safetensors) · [Supply delay experiment](experiments/supply-risk.json) · [Recalibrated values](experiments/supply-risk.safetensors)
+
+This is a finite emergency task. Each fixture starts a new body. First acquire eight original addresses from Qwen vectors and measured pump increments in 192 choices per schedule. Exchange the yield classes on alternate schedules. The candidates are two familiar addresses, one yielding 20 units and one yielding 2. Their assignment to the two supply lines is hidden. Random binary reference readings differ on exactly one sensor. The previous [inspection policy](drive_probe.py) ranks sensors at tied support. The simulator flips a reading with probability 0.15. The learned policy sees the reserve, the announced sensor lag and the sensor ranking. It receives no line identity, future error or supply delay.
+
+At tick 0 choose to wait, illuminate or press. A measurement costs six energy units. The body loses three units each subsequent tick. The sensor reports at tick 3 or 4. At tick 3 the line selector uses a distinguishing reading if available and chooses the line predicted to yield more from the measured original increments. It falls back to a seeded random choice without usable evidence. The valve then locks. Automatic pump requests at ticks 3, 6, 9, 12 and 15 normally deliver three ticks later. A receipt can cover exact exhaustion on the same tick. An earlier shutdown is terminal. Unobserved levels after shutdown count as zero through tick 18.
+
+Training uses circles and squares in schedules 901–932. For every combination of reserve (21, 24 or 30) and lag (3 or 4), randomly allocate eight fixtures per action role in each schedule. A Monte Carlo update credits the initial action with the negative mean distance from 50–80 across all 19 levels. Only the chosen action supplies a return. Each of the 18 cells receives 256 observations. Recovery is a separate endpoint, a final reserve in range. The table stores values for these discrete contexts. Qwen stays fixed. Load with `ReturnTable.load`.
+
+Freeze the policy and transfer to triangles and stars on schedules 933–964, eight fixtures per schedule. Each fixture repeats across reserves and lags. For paired comparisons, reuse the hidden connections, sensor error and fallback draw across actions. The evaluator computes all three trajectories after training. The immediate rule, always checking, discarding the reading, switching sensors and 64 within-context permutations of training returns provide controls. The stress test adds one tick to every conversion. The compact report retains the trajectories for schedule 933 and summaries for all cases.
+
+At reserve 24 with a timely reading the policy inspected and recovered in 216 of 256 fixtures. The immediate rule waited and recovered in 122. The check rescued 114 trials and lost 20 that would otherwise have recovered. Withholding the reading while charging for the action gave 122 recoveries. A one-tick supply delay eliminated every recovery after paying at this reserve.
+
+The exploratory [follow-up](supply_risk.py) reuses the same fixtures, initial action assignments and settings. Fit separate tables in three regimes. A single hidden draw per training episode delays all its portions by one tick with probability 0, 0.125 or 0.5. At test time integrate both supply timings at the specified probabilities for each fixture. Expected counts are calculated over these two possible outcomes. The agent has no estimate of the probability as an input. Compare the tables across regimes to test how training changes a choice. Detecting a regime change during operation remains open.
