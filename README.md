@@ -361,3 +361,33 @@ Choose a new directory. Add `--full` for all 140,274 cycle records including pai
 The response delay is the zero-based offset of the first of three consecutive choices favoured by the new rate. The evaluator alone uses that rate. Report already aligned cases and misses separately. Constant-rate runs measure switching without regime changes. The primary policy recovered in 6,206 of 10,029 cycles versus 5,257 with the cumulative mean. The median response delays were five cycles after deterioration and eleven after improvement.
 
 **Follow-up.** After observing switches on stationary streams, repeat on fresh streams 1101–1132 with a second policy that waits for three consecutive recommendations before changing its current action. Both policies use the same forecast. Confirmation reduced switches from 276 to 182 but also reduced recoveries from 6,257 to 6,178 across 10,007 changing cycles. The response measure describes behaviour. It leaves the exact change point unknown to the controller.
+
+## Will the agent retry an action it has learned to avoid?
+
+```sh
+python curiosity.py --output curiosity-run
+```
+
+Choose a new directory. Add `--full` for all 138,852 cycle records. The [compact report](experiments/curiosity.json) includes both complete histories for seed 1301 under all six policies. The [saved controller](experiments/curiosity-state.json) contains the forecast model, conditional returns, planning horizon, grid resolution and final belief for the changing stream 1301. The script rebuilds the planner and checks the next decision margin. It reuses [stored Qwen-derived memories](experiments/future-probe.json). This experiment updates a belief outside the encoder.
+
+**Intervention.** Retain the operating point, 40-tick cycle, emergency dock and conditional returns from the previous experiment. Waiting now selects a random cartridge with guaranteed punctual delivery. Its outcome is independent of the experimental supply's timing. An inspection costs six units, uses the higher-ranked sensor to choose a cartridge, and exposes the experimental supply's first deadline at tick 6. Only the simulator and retrospective scorer see the schedule.
+
+**Learning and choice.** Fit a symmetric two-state model to 64 separate simulated timing logs of 512 observations each (seeds 1201–1264). Calibration switches with probability 0.02 per cycle. For equal stationary state probabilities, the lag-k covariance is the squared half-difference between delay rates times (1 − 2 × switch probability) to power k. Use the mean and covariances at lags 1 and 9. If the covariances fail the positive decay check, use a single rate. Shuffling within each calibration stream triggers this fallback here. At test time start in the reliable state, condition on the deadline by Bayes' rule if observed, then propagate the belief through the transition model.
+
+At each decision minimize expected cumulative mean distance from 50–80 over 24 cycles. Use backward induction on 1,001 belief points with linear interpolation. There is no information bonus. To identify a costly retry, require at least one preceding wait and a positive inspection margin that becomes negative when only the current deadline's influence on subsequent choices is removed. The immediate sensor benefit remains in both estimates. The one-cycle policy also runs independently with its own observation history.
+
+**Controls.** Select the periodic rule on streams 1265–1296 by mean return over 11 candidate intervals. It inspects whenever immediately favourable or after six consecutive waits. Test on streams 1301–1332, with seven stretches of 32–72 cycles alternating between delay probabilities 0.05 and 0.65, starting reliable. Each paired stream keeps the higher delay probability after the first deterioration. Within a pair, preserve the random draws for timing, templates, wiring, reading errors and fallback lines. The offline matched-count estimate mixes the always and never outcomes in each stream in proportion to the planner's inspection count. It gives the expectation for uniformly placing that many inspections, since each cycle begins at the same reserve.
+
+| Policy in changing streams | Inspections | Recoveries in 11,571 cycles | Mean distance |
+| --- | ---: | ---: | ---: |
+| Plan over 24 cycles | 5,776 | 7,292 | 29.88 |
+| Current cycle only | 712 | 5,963 | 30.96 |
+| Periodic retry | 4,859 | 6,870 | 30.45 |
+| Shuffle calibration timing | 0 | 5,727 | 31.21 |
+| Always inspect | 11,571 | 6,827 | 32.73 |
+| Always wait | 0 | 5,727 | 31.21 |
+| Uniform placement, expected | 5,776 | 6,288.99 | 31.94 |
+
+Of 96 hidden improvements, 86 followed a wait by the planner. It inspected in all 86 improved stretches (median offset 8, counting from zero). In 84 it made three consecutive inspections (median offset to the start of the first such run 9 among those 84). The current-cycle policy was waiting before all 96 and resumed in none. The planner made 312 costly retries across the changing streams, including trials during poor conditions. The counterfactual identifies the value assigned to learning from an action. It cannot establish subjective curiosity.
+
+The planner achieved lower mean distance than periodic retries in 27 of 32 changing streams. When deterioration persisted, the planner made 445 costly retries. Its mean distance rose to 31.22 versus 30.96 for the current-cycle policy, despite more recoveries (6,091 versus 5,963). The horizon, possibility of improvement and model structure are supplied assumptions.
