@@ -425,3 +425,30 @@ Sampling means at least one inspection during the improved stretch. A single tim
 A costly retry follows waiting and would be rejected on immediate return alone. The fixed rule responded sooner. The persistent-rate learner spent least in the permanently poor condition. The changing-rate controller preserved access to late evidence while reducing costly retries relative to the fixed rule. These are descriptive comparisons on simulated streams.
 
 **Numerical sensitivity.** A separate replay with 257 rate values and 4,001 belief points changed 122 of 458,752 local decisions at the original states. Recomputing entire trajectories on this finer grid left the late-return counts unchanged. In the follow-up the changing-rate controller made 847 costly retries under permanent deterioration and had a median offset of 16 cycles after a late return. Exact retry timings are sensitive to the planning grid.
+
+## Learning how much influence old evidence should retain
+
+```sh
+python volatility.py --output volatility-run
+```
+
+Choose a new directory. The [compact report](experiments/volatility.json) contains all 128 stream summaries. The [checkpoint](experiments/volatility-state.json) stores the two joint distributions, short-memory weight and observation count after the acceleration in stream 1601. Add `--full` for `cycles.npz`. Arrays use cycle, stream in report order and policy (learned, previous, frozen). The shuffled history has only the first two axes. A receipt of −1 denotes waiting, 0 an on-time delivery and 1 a delay. The short-memory weight is read before the decision and applies to the two-model policies only.
+
+**Controller.** Reuse the fitted timing model and energy returns from [the previous experiment](experiments/reassessment-state.json), starting fresh beliefs. One predictor redistributes a fraction 1/2,048 of its probability mass over recovery rates each cycle, the other 1/32. Both preserve the current supply-state marginal at redistribution. Both process the same chosen deadlines. The short predictor starts with weight 5/21 so the initial weighted renewal probability equals the previous 1/128. This equality holds for the mean, not the whole memory curve.
+
+At each inspection multiply the two weights by the probabilities each predictor assigned to the actual receipt before observing it, then normalise. After observation n, mix a fraction 1/(n + 1) of the initial weights back in to keep both alternatives available. This schedule and the two time scales are supplied. Waiting leaves their relative weights unchanged while both predictors propagate their states. Use weighted estimates of current unreliability and recovery probability in the existing 24-cycle planner. The previous controller uses one time scale of 1/128. The frozen control runs both predictors on its own receipts with their relative weights held at the initial values. Qwen weights are unchanged.
+
+**Simulation.** Seeds 1601–1632 each contribute four matched streams of 8,192 cycles. At each cycle boundary the simulator can redraw the recovery probability from 0, 0.005, 0.02 and 0.08 with probabilities 0.15, 0.20, 0.55 and 0.10. A redraw can repeat a value. The probability of a redraw stays low (1/2,048), stays high (1/32) or switches between those levels in either direction at the midpoint. This is separate from the deterioration probability of 0.02 and the two miss probabilities of 0.05 and 0.65. Only the simulator and scorer have the schedule. The simulation tabulates the original settled robot cycle for each fixture, wiring, fallback, sensor inversion and action/timing combination. This works because the same reserve and empty queue precede every choice. Only the selected outcome is delivered.
+
+| Redraw frequency | Short weight, first half | Short weight, second half | Retries in transfer | Mean distance, learned / previous / frozen |
+| --- | ---: | ---: | ---: | ---: |
+| Low | 0.183 | 0.180 | 5/32 | 30.538 / 30.540 / 30.519 |
+| High | 0.309 | 0.414 | 17/32 | 30.478 / 30.437 / 30.447 |
+| Low to high | 0.183 | 0.360 | 17/32 | 30.531 / 30.494 / 30.506 |
+| High to low | 0.309 | 0.201 | 3/32 | 30.472 / 30.451 / 30.457 |
+
+Use the last 1,024 pre-decision weights of each half. The short weight increased in 27 of 32 accelerating streams and decreased in 23 of 32 decelerating ones. In both directions 27 of 32 paired comparisons with the corresponding unchanged stream favoured the expected direction at the end. For short weight w the fraction of a common initial deviation in the mean recovery rate that remains after 128 waits is (1 − w)(1 − 1/2,048)¹²⁸ + w(1 − 1/32)¹²⁸.
+
+**Intervention.** Retain only the final relative weights. Put both predictors in the same certainly unreliable state with all mass on zero recovery probability. Count first inspections before cycle 512. The value 512 in each run means no inspection in the window. Summary transfer means are capped at 512. A retrospective control permutes the observed deadlines within each half of each stream, preserving inspection times and counts. All shuffled replays reached the cap. This control uses the recorded schedule and tests the influence of order. It does not evaluate a complete alternative policy in the environment.
+
+Across 1,048,576 cycles per controller, the learner inspected 326,770 times versus 344,447 for the previous controller and 344,301 for the frozen combination. Mean distances were 30.505, 30.480 and 30.482 respectively. The learned weighting responded to volatility and altered later choices. It did not improve the overall energy objective on these streams.

@@ -1,0 +1,6044 @@
+{
+  "source_sha256": "1d353567be39b78709ca2bbeb3875a95848aa39a99d05d9a47c13b10a9a4f795",
+  "calibration_sha256": "722e4857f4bc896caa8811a3617a5b96b363a9f9bdb223b0b0891dc1ad7c7a54",
+  "state_sha256": "910349bda82ba2221d164301f31a1a0557e66f220d7f4f5dc7152b8340d7e02c",
+  "long": 0.00048828125,
+  "short": 0.03125,
+  "initial": 0.23809523809523808,
+  "half": 4096,
+  "regimes": {
+    "stable": [
+      0.00048828125,
+      0.00048828125
+    ],
+    "variable": [
+      0.03125,
+      0.03125
+    ],
+    "speed_up": [
+      0.00048828125,
+      0.03125
+    ],
+    "slow_down": [
+      0.03125,
+      0.00048828125
+    ]
+  },
+  "transfer_baselines": [
+    512,
+    512,
+    60
+  ],
+  "summary": {
+    "stable": {
+      "transfer": 480.53125,
+      "shuffled_transfer": 512,
+      "short": [
+        0.18333067131338618,
+        0.180448483704999
+      ],
+      "shuffled": [
+        0.0445601086155469,
+        0.01181380454073611
+      ],
+      "increased": 13,
+      "learned": {
+        "distance": 30.538186123496605,
+        "probes": 73923,
+        "recoveries": 148892
+      },
+      "previous": {
+        "distance": 30.53956664235968,
+        "probes": 80614,
+        "recoveries": 149947
+      },
+      "frozen": {
+        "distance": 30.519123880486738,
+        "probes": 78045,
+        "recoveries": 149758
+      },
+      "wins_previous": 17,
+      "wins_frozen": 16
+    },
+    "variable": {
+      "transfer": 322.875,
+      "shuffled_transfer": 512,
+      "short": [
+        0.3088311681322518,
+        0.41445962927766267
+      ],
+      "shuffled": [
+        0.01209310152422085,
+        0.007079029158727263
+      ],
+      "increased": 24,
+      "learned": {
+        "distance": 30.47757981952868,
+        "probes": 88408,
+        "recoveries": 151885
+      },
+      "previous": {
+        "distance": 30.43662583200555,
+        "probes": 90407,
+        "recoveries": 152655
+      },
+      "frozen": {
+        "distance": 30.447291524786696,
+        "probes": 93593,
+        "recoveries": 153054
+      },
+      "wins_previous": 11,
+      "wins_frozen": 14
+    },
+    "speed_up": {
+      "transfer": 345.03125,
+      "shuffled_transfer": 512,
+      "short": [
+        0.18333067131338618,
+        0.3598497124864219
+      ],
+      "shuffled": [
+        0.05599302919801864,
+        0.009900922647305417
+      ],
+      "increased": 27,
+      "learned": {
+        "distance": 30.531046214856598,
+        "probes": 77833,
+        "recoveries": 149594
+      },
+      "previous": {
+        "distance": 30.494104084215664,
+        "probes": 83973,
+        "recoveries": 150975
+      },
+      "frozen": {
+        "distance": 30.50628059788754,
+        "probes": 82074,
+        "recoveries": 150548
+      },
+      "wins_previous": 14,
+      "wins_frozen": 12
+    },
+    "slow_down": {
+      "transfer": 481.5625,
+      "shuffled_transfer": 512,
+      "short": [
+        0.3088311681322518,
+        0.20077747099984236
+      ],
+      "shuffled": [
+        0.013812736328936023,
+        0.007309853209788176
+      ],
+      "increased": 9,
+      "learned": {
+        "distance": 30.471541354530736,
+        "probes": 86606,
+        "recoveries": 151663
+      },
+      "previous": {
+        "distance": 30.45051554629677,
+        "probes": 89453,
+        "recoveries": 152360
+      },
+      "frozen": {
+        "distance": 30.45705293354235,
+        "probes": 90589,
+        "recoveries": 152465
+      },
+      "wins_previous": 14,
+      "wins_frozen": 13
+    }
+  },
+  "runs": [
+    {
+      "seed": 1601,
+      "condition": "stable",
+      "transfer": 94,
+      "shuffled_transfer": 512,
+      "halves": [
+        {
+          "short": 0.24683652662811184,
+          "shuffled": 0.01664398622839109,
+          "learned": {
+            "distance": 30.57935855263158,
+            "probes": 1438,
+            "recoveries": 2366
+          },
+          "previous": {
+            "distance": 30.389468544407897,
+            "probes": 1567,
+            "recoveries": 2419
+          },
+          "frozen": {
+            "distance": 30.507491262335527,
+            "probes": 1461,
+            "recoveries": 2382
+          }
+        },
+        {
+          "short": 0.49011403552622795,
+          "shuffled": 0.004234013453212013,
+          "learned": {
+            "distance": 29.9013671875,
+            "probes": 1712,
+            "recoveries": 2522
+          },
+          "previous": {
+            "distance": 30.00205592105263,
+            "probes": 1539,
+            "recoveries": 2477
+          },
+          "frozen": {
+            "distance": 29.973928351151315,
+            "probes": 1706,
+            "recoveries": 2509
+          }
+        }
+      ]
+    },
+    {
+      "seed": 1601,
+      "condition": "variable",
+      "transfer": 96,
+      "shuffled_transfer": 512,
+      "halves": [
+        {
+          "short": 0.28165181155320224,
+          "shuffled": 0.00971497721600724,
+          "learned": {
+            "distance": 30.18721731085526,
+            "probes": 1650,
+            "recoveries": 2464
+          },
+          "previous": {
+            "distance": 30.24146792763158,
+            "probes": 1561,
+            "recoveries": 2441
+          },
+          "frozen": {
+            "distance": 30.181422183388158,
+            "probes": 1718,
+            "recoveries": 2477
+          }
+        },
+        {
+          "short": 0.5326853376677174,
+          "shuffled": 0.003851165808027282,
+          "learned": {
+            "distance": 30.221448396381575,
+            "probes": 1558,
+            "recoveries": 2446
+          },
+          "previous": {
+            "distance": 30.02442691200658,
+            "probes": 1620,
+            "recoveries": 2489
+          },
+          "frozen": {
+            "distance": 30.167698910361842,
+            "probes": 1642,
+            "recoveries": 2467
+          }
+        }
+      ]
+    },
+    {
+      "seed": 1601,
+      "condition": "speed_up",
+      "transfer": 86,
+      "shuffled_transfer": 512,
+      "halves": [
+        {
+          "short": 0.24683652662811184,
+          "shuffled": 0.011323130207618015,
+          "learned": {
+            "distance": 30.57935855263158,
+            "probes": 1438,
+            "recoveries": 2366
+          },
+          "previous": {
+            "distance": 30.389468544407897,
+            "probes": 1567,
+            "recoveries": 2419
+          },
+          "frozen": {
+            "distance": 30.507491262335527,
+            "probes": 1461,
+            "recoveries": 2382
+          }
+        },
+        {
+          "short": 0.5721616775440503,
+          "shuffled": 0.007175439522968044,
+          "learned": {
+            "distance": 30.328947368421048,
+            "probes": 1389,
+            "recoveries": 2399
+          },
+          "previous": {
+            "distance": 30.249151932565788,
+            "probes": 1442,
+            "recoveries": 2422
+          },
+          "frozen": {
+            "distance": 30.401611328124996,
+            "probes": 1337,
+            "recoveries": 2378
+          }
+        }
+      ]
+    },
+    {
+      "seed": 1601,
+      "condition": "slow_down",
+      "transfer": 512,
+      "shuffled_transfer": 512,
+      "halves": [
+        {
+          "short": 0.28165181155320224,
+          "shuffled": 0.009641946335034552,
+          "learned": {
+            "distance": 30.18721731085526,
+            "probes": 1650,
+            "recoveries": 2464
+          },
+          "previous": {
+            "distance": 30.24146792763158,
+            "probes": 1561,
+            "recoveries": 2441
+          },
+          "frozen": {
+            "distance": 30.181422183388158,
+            "probes": 1718,
+            "recoveries": 2477
+          }
+        },
+        {
+          "short": 0.28087815248859643,
+          "shuffled": 0.006738064824509947,
+          "learned": {
+            "distance": 29.70127467105263,
+            "probes": 2214,
+            "recoveries": 2642
+          },
+          "previous": {
+            "distance": 29.448614823190795,
+            "probes": 2229,
+            "recoveries": 2686
+          },
+          "frozen": {
+            "distance": 29.702109888980264,
+            "probes": 2137,
+            "recoveries": 2628
+          }
+        }
+      ]
+    },
+    {
+      "seed": 1602,
+      "condition": "stable",
+      "transfer": 512,
+      "shuffled_transfer": 512,
+      "halves": [
+        {
+          "short": 0.31488915413217616,
+          "shuffled": 0.006299752145579244,
+          "learned": {
+            "distance": 29.967991879111842,
+            "probes": 1640,
+            "recoveries": 2499
+          },
+          "previous": {
+            "distance": 30.058131167763158,
+            "probes": 1537,
+            "recoveries": 2467
+          },
+          "frozen": {
+            "distance": 29.999665912828945,
+            "probes": 1654,
+            "recoveries": 2496
+          }
+        },
+        {
+          "short": 0.23821910516421996,
+          "shuffled": 0.0048470132617797305,
+          "learned": {
+            "distance": 30.82894736842105,
+            "probes": 1128,
+            "recoveries": 2274
+          },
+          "previous": {
+            "distance": 30.832198293585527,
+            "probes": 1131,
+            "recoveries": 2274
+          },
+          "frozen": {
+            "distance": 30.72788599917763,
+            "probes": 1254,
+            "recoveries": 2311
+          }
+        }
+      ]
+    },
+    {
+      "seed": 1602,
+      "condition": "variable",
+      "transfer": 512,
+      "shuffled_transfer": 512,
+      "halves": [
+        {
+          "short": 0.25622165570252237,
+          "shuffled": 0.008960849127752775,
+          "learned": {
+            "distance": 30.232935855263158,
+            "probes": 1673,
+            "recoveries": 2459
+          },
+          "previous": {
+            "distance": 30.130461040296055,
+            "probes": 1671,
+            "recoveries": 2478
+          },
+          "frozen": {
+            "distance": 30.175460012335527,
+            "probes": 1787,
+            "recoveries": 2488
+          }
+        },
+        {
+          "short": 0.2847969456060644,
+          "shuffled": 0.0033955721021703125,
+          "learned": {
+            "distance": 30.377762643914473,
+            "probes": 1520,
+            "recoveries": 2413
+          },
+          "previous": {
+            "distance": 30.369076377467103,
+            "probes": 1509,
+            "recoveries": 2414
+          },
+          "frozen": {
+            "distance": 30.319387335526315,
+            "probes": 1526,
+            "recoveries": 2424
+          }
+        }
+      ]
+    },
+    {
+      "seed": 1602,
+      "condition": "speed_up",
+      "transfer": 512,
+      "shuffled_transfer": 512,
+      "halves": [
+        {
+          "short": 0.31488915413217616,
+          "shuffled": 0.007988389827768769,
+          "learned": {
+            "distance": 29.967991879111842,
+            "probes": 1640,
+            "recoveries": 2499
+          },
+          "previous": {
+            "distance": 30.058131167763158,
+            "probes": 1537,
+            "recoveries": 2467
+          },
+          "frozen": {
+            "distance": 29.999665912828945,
+            "probes": 1654,
+            "recoveries": 2496
+          }
+        },
+        {
+          "short": 0.3854788720280755,
+          "shuffled": 0.003309722000999165,
+          "learned": {
+            "distance": 30.292596114309212,
+            "probes": 1462,
+            "recoveries": 2417
+          },
+          "previous": {
+            "distance": 30.445736533717103,
+            "probes": 1371,
+            "recoveries": 2378
+          },
+          "frozen": {
+            "distance": 30.339201274671055,
+            "probes": 1476,
+            "recoveries": 2412
+          }
+        }
+      ]
+    },
+    {
+      "seed": 1602,
+      "condition": "slow_down",
+      "transfer": 512,
+      "shuffled_transfer": 512,
+      "halves": [
+        {
+          "short": 0.25622165570252237,
+          "shuffled": 0.009379105904827486,
+          "learned": {
+            "distance": 30.232935855263158,
+            "probes": 1673,
+            "recoveries": 2459
+          },
+          "previous": {
+            "distance": 30.130461040296055,
+            "probes": 1671,
+            "recoveries": 2478
+          },
+          "frozen": {
+            "distance": 30.175460012335527,
+            "probes": 1787,
+            "recoveries": 2488
+          }
+        },
+        {
+          "short": 0.07830796438990417,
+          "shuffled": 0.001227395312761768,
+          "learned": {
+            "distance": 30.65346165707237,
+            "probes": 963,
+            "recoveries": 2276
+          },
+          "previous": {
+            "distance": 30.42103978207237,
+            "probes": 1354,
+            "recoveries": 2379
+          },
+          "frozen": {
+            "distance": 30.369937294407894,
+            "probes": 1353,
+            "recoveries": 2387
+          }
+        }
+      ]
+    },
+    {
+      "seed": 1603,
+      "condition": "stable",
+      "transfer": 512,
+      "shuffled_transfer": 512,
+      "halves": [
+        {
+          "short": 0.22035896603533445,
+          "shuffled": 0.00785027403794809,
+          "learned": {
+            "distance": 30.281481291118418,
+            "probes": 1505,
+            "recoveries": 2425
+          },
+          "previous": {
+            "distance": 30.449398643092103,
+            "probes": 1364,
+            "recoveries": 2374
+          },
+          "frozen": {
+            "distance": 30.385999177631575,
+            "probes": 1463,
+            "recoveries": 2401
+          }
+        },
+        {
+          "short": 0.18056692332826932,
+          "shuffled": 0.003925977981018396,
+          "learned": {
+            "distance": 30.409989206414473,
+            "probes": 1572,
+            "recoveries": 2415
+          },
+          "previous": {
+            "distance": 30.42075709292763,
+            "probes": 1363,
+            "recoveries": 2378
+          },
+          "frozen": {
+            "distance": 30.445081208881575,
+            "probes": 1549,
+            "recoveries": 2405
+          }
+        }
+      ]
+    },
+    {
+      "seed": 1603,
+      "condition": "variable",
+      "transfer": 384,
+      "shuffled_transfer": 512,
+      "halves": [
+        {
+          "short": 0.19655751367662527,
+          "shuffled": 0.010710530696422886,
+          "learned": {
+            "distance": 30.311973170230264,
+            "probes": 1676,
+            "recoveries": 2449
+          },
+          "previous": {
+            "distance": 30.390946237664473,
+            "probes": 1601,
+            "recoveries": 2424
+          },
+          "frozen": {
+            "distance": 30.348748458059212,
+            "probes": 1688,
+            "recoveries": 2445
+          }
+        },
+        {
+          "short": 0.3751903287967916,
+          "shuffled": 0.005425919371387063,
+          "learned": {
+            "distance": 30.03809878700658,
+            "probes": 1641,
+            "recoveries": 2490
+          },
+          "previous": {
+            "distance": 29.99399928042763,
+            "probes": 1561,
+            "recoveries": 2484
+          },
+          "frozen": {
+            "distance": 30.02991365131579,
+            "probes": 1624,
+            "recoveries": 2488
+          }
+        }
+      ]
+    },
+    {
+      "seed": 1603,
+      "condition": "speed_up",
+      "transfer": 396,
+      "shuffled_transfer": 512,
+      "halves": [
+        {
+          "short": 0.22035896603533445,
+          "shuffled": 0.018792087726056925,
+          "learned": {
+            "distance": 30.281481291118418,
+            "probes": 1505,
+            "recoveries": 2425
+          },
+          "previous": {
+            "distance": 30.449398643092103,
+            "probes": 1364,
+            "recoveries": 2374
+          },
+          "frozen": {
+            "distance": 30.385999177631575,
+            "probes": 1463,
+            "recoveries": 2401
+          }
+        },
+        {
+          "short": 0.3724340165904717,
+          "shuffled": 0.004218397858690273,
+          "learned": {
+            "distance": 29.999550267269736,
+            "probes": 1639,
+            "recoveries": 2496
+          },
+          "previous": {
+            "distance": 29.99399928042763,
+            "probes": 1561,
+            "recoveries": 2484
+          },
+          "frozen": {
+            "distance": 30.034835012335527,
+            "probes": 1632,
+            "recoveries": 2489
+          }
+        }
+      ]
+    },
+    {
+      "seed": 1603,
+      "condition": "slow_down",
+      "transfer": 512,
+      "shuffled_transfer": 512,
+      "halves": [
+        {
+          "short": 0.19655751367662527,
+          "shuffled": 0.009917033564428914,
+          "learned": {
+            "distance": 30.311973170230264,
+            "probes": 1676,
+            "recoveries": 2449
+          },
+          "previous": {
+            "distance": 30.390946237664473,
+            "probes": 1601,
+            "recoveries": 2424
+          },
+          "frozen": {
+            "distance": 30.348748458059212,
+            "probes": 1688,
+            "recoveries": 2445
+          }
+        },
+        {
+          "short": 0.14200105451898906,
+          "shuffled": 0.005012654350726862,
+          "learned": {
+            "distance": 30.155903063322366,
+            "probes": 1756,
+            "recoveries": 2487
+          },
+          "previous": {
+            "distance": 30.26685855263158,
+            "probes": 1440,
+            "recoveries": 2416
+          },
+          "frozen": {
+            "distance": 30.205887643914473,
+            "probes": 1667,
+            "recoveries": 2464
+          }
+        }
+      ]
+    },
+    {
+      "seed": 1604,
+      "condition": "stable",
+      "transfer": 512,
+      "shuffled_transfer": 512,
+      "halves": [
+        {
+          "short": 0.26107298642546106,
+          "shuffled": 0.010815138661170249,
+          "learned": {
+            "distance": 30.493575246710524,
+            "probes": 1054,
+            "recoveries": 2314
+          },
+          "previous": {
+            "distance": 30.546386718749996,
+            "probes": 1028,
+            "recoveries": 2300
+          },
+          "frozen": {
+            "distance": 30.45748098273026,
+            "probes": 1055,
+            "recoveries": 2320
+          }
+        },
+        {
+          "short": 0.12709247656778344,
+          "shuffled": 0.00944271317843277,
+          "learned": {
+            "distance": 30.617855674342106,
+            "probes": 1121,
+            "recoveries": 2307
+          },
+          "previous": {
+            "distance": 30.358848170230264,
+            "probes": 1516,
+            "recoveries": 2415
+          },
+          "frozen": {
+            "distance": 30.495798211348685,
+            "probes": 1402,
+            "recoveries": 2373
+          }
+        }
+      ]
+    },
+    {
+      "seed": 1604,
+      "condition": "variable",
+      "transfer": 79,
+      "shuffled_transfer": 512,
+      "halves": [
+        {
+          "short": 0.5100533729786476,
+          "shuffled": 0.010573279568410709,
+          "learned": {
+            "distance": 30.558426706414473,
+            "probes": 1189,
+            "recoveries": 2326
+          },
+          "previous": {
+            "distance": 30.34039627878289,
+            "probes": 1242,
+            "recoveries": 2371
+          },
+          "frozen": {
+            "distance": 30.667454769736842,
+            "probes": 1068,
+            "recoveries": 2288
+          }
+        },
+        {
+          "short": 0.6787070081592221,
+          "shuffled": 0.0058500471520307705,
+          "learned": {
+            "distance": 30.717670641447366,
+            "probes": 1246,
+            "recoveries": 2310
+          },
+          "previous": {
+            "distance": 30.838173314144736,
+            "probes": 1110,
+            "recoveries": 2268
+          },
+          "frozen": {
+            "distance": 30.754176089638158,
+            "probes": 1205,
+            "recoveries": 2296
+          }
+        }
+      ]
+    },
+    {
+      "seed": 1604,
+      "condition": "speed_up",
+      "transfer": 106,
+      "shuffled_transfer": 512,
+      "halves": [
+        {
+          "short": 0.26107298642546106,
+          "shuffled": 0.007124223622361548,
+          "learned": {
+            "distance": 30.493575246710524,
+            "probes": 1054,
+            "recoveries": 2314
+          },
+          "previous": {
+            "distance": 30.546386718749996,
+            "probes": 1028,
+            "recoveries": 2300
+          },
+          "frozen": {
+            "distance": 30.45748098273026,
+            "probes": 1055,
+            "recoveries": 2320
+          }
+        },
+        {
+          "short": 0.48631724347815786,
+          "shuffled": 0.006997799567021545,
+          "learned": {
+            "distance": 30.736520867598678,
+            "probes": 949,
+            "recoveries": 2258
+          },
+          "previous": {
+            "distance": 30.789242393092103,
+            "probes": 1175,
+            "recoveries": 2287
+          },
+          "frozen": {
+            "distance": 30.68603515625,
+            "probes": 1136,
+            "recoveries": 2296
+          }
+        }
+      ]
+    },
+    {
+      "seed": 1604,
+      "condition": "slow_down",
+      "transfer": 512,
+      "shuffled_transfer": 512,
+      "halves": [
+        {
+          "short": 0.5100533729786476,
+          "shuffled": 0.010445611402800519,
+          "learned": {
+            "distance": 30.558426706414473,
+            "probes": 1189,
+            "recoveries": 2326
+          },
+          "previous": {
+            "distance": 30.34039627878289,
+            "probes": 1242,
+            "recoveries": 2371
+          },
+          "frozen": {
+            "distance": 30.667454769736842,
+            "probes": 1068,
+            "recoveries": 2288
+          }
+        },
+        {
+          "short": 0.16191526936596531,
+          "shuffled": 0.008719497514068947,
+          "learned": {
+            "distance": 30.754420230263158,
+            "probes": 913,
+            "recoveries": 2251
+          },
+          "previous": {
+            "distance": 30.54724763569079,
+            "probes": 1333,
+            "recoveries": 2354
+          },
+          "frozen": {
+            "distance": 30.60702354029605,
+            "probes": 1378,
+            "recoveries": 2351
+          }
+        }
+      ]
+    },
+    {
+      "seed": 1605,
+      "condition": "stable",
+      "transfer": 512,
+      "shuffled_transfer": 512,
+      "halves": [
+        {
+          "short": 0.18104018593134635,
+          "shuffled": 0.01539159000000793,
+          "learned": {
+            "distance": 30.79452354029605,
+            "probes": 1109,
+            "recoveries": 2278
+          },
+          "previous": {
+            "distance": 30.504535875822366,
+            "probes": 1306,
+            "recoveries": 2357
+          },
+          "frozen": {
+            "distance": 30.686086554276315,
+            "probes": 1202,
+            "recoveries": 2310
+          }
+        },
+        {
+          "short": 0.11159932671215805,
+          "shuffled": 0.005946549524553018,
+          "learned": {
+            "distance": 29.66249486019737,
+            "probes": 2254,
+            "recoveries": 2654
+          },
+          "previous": {
+            "distance": 29.795679995888158,
+            "probes": 2058,
+            "recoveries": 2599
+          },
+          "frozen": {
+            "distance": 29.784398129111842,
+            "probes": 2125,
+            "recoveries": 2612
+          }
+        }
+      ]
+    },
+    {
+      "seed": 1605,
+      "condition": "variable",
+      "transfer": 67,
+      "shuffled_transfer": 512,
+      "halves": [
+        {
+          "short": 0.28758074513261217,
+          "shuffled": 0.0060076116506874375,
+          "learned": {
+            "distance": 30.207827919407897,
+            "probes": 1895,
+            "recoveries": 2505
+          },
+          "previous": {
+            "distance": 30.216321443256582,
+            "probes": 1799,
+            "recoveries": 2488
+          },
+          "frozen": {
+            "distance": 30.185007195723685,
+            "probes": 1875,
+            "recoveries": 2505
+          }
+        },
+        {
+          "short": 0.7112886078890086,
+          "shuffled": 0.004392565883490226,
+          "learned": {
+            "distance": 30.505820826480264,
+            "probes": 1369,
+            "recoveries": 2366
+          },
+          "previous": {
+            "distance": 30.508030941611842,
+            "probes": 1304,
+            "recoveries": 2355
+          },
+          "frozen": {
+            "distance": 30.54642526726974,
+            "probes": 1371,
+            "recoveries": 2360
+          }
+        }
+      ]
+    },
+    {
+      "seed": 1605,
+      "condition": "speed_up",
+      "transfer": 83,
+      "shuffled_transfer": 512,
+      "halves": [
+        {
+          "short": 0.18104018593134635,
+          "shuffled": 0.02868843716752082,
+          "learned": {
+            "distance": 30.79452354029605,
+            "probes": 1109,
+            "recoveries": 2278
+          },
+          "previous": {
+            "distance": 30.504535875822366,
+            "probes": 1306,
+            "recoveries": 2357
+          },
+          "frozen": {
+            "distance": 30.686086554276315,
+            "probes": 1202,
+            "recoveries": 2310
+          }
+        },
+        {
+          "short": 0.4865070630410421,
+          "shuffled": 0.00525677977285505,
+          "learned": {
+            "distance": 30.736405222039473,
+            "probes": 1327,
+            "recoveries": 2321
+          },
+          "previous": {
+            "distance": 30.639558490953945,
+            "probes": 1222,
+            "recoveries": 2319
+          },
+          "frozen": {
+            "distance": 30.595163445723685,
+            "probes": 1433,
+            "recoveries": 2361
+          }
+        }
+      ]
+    },
+    {
+      "seed": 1605,
+      "condition": "slow_down",
+      "transfer": 82,
+      "shuffled_transfer": 512,
+      "halves": [
+        {
+          "short": 0.28758074513261217,
+          "shuffled": 0.0058249133998201546,
+          "learned": {
+            "distance": 30.207827919407897,
+            "probes": 1895,
+            "recoveries": 2505
+          },
+          "previous": {
+            "distance": 30.216321443256582,
+            "probes": 1799,
+            "recoveries": 2488
+          },
+          "frozen": {
+            "distance": 30.185007195723685,
+            "probes": 1875,
+            "recoveries": 2505
+          }
+        },
+        {
+          "short": 0.5211895889324307,
+          "shuffled": 0.0023078592825154106,
+          "learned": {
+            "distance": 30.94921875,
+            "probes": 1090,
+            "recoveries": 2246
+          },
+          "previous": {
+            "distance": 30.74658203125,
+            "probes": 1233,
+            "recoveries": 2305
+          },
+          "frozen": {
+            "distance": 30.857074938322366,
+            "probes": 1085,
+            "recoveries": 2262
+          }
+        }
+      ]
+    },
+    {
+      "seed": 1606,
+      "condition": "stable",
+      "transfer": 512,
+      "shuffled_transfer": 512,
+      "halves": [
+        {
+          "short": 0.3196002389589442,
+          "shuffled": 0.011111276437264886,
+          "learned": {
+            "distance": 30.293893914473685,
+            "probes": 1894,
+            "recoveries": 2488
+          },
+          "previous": {
+            "distance": 30.352372018914473,
+            "probes": 1872,
+            "recoveries": 2475
+          },
+          "frozen": {
+            "distance": 30.29087428042763,
+            "probes": 1947,
+            "recoveries": 2498
+          }
+        },
+        {
+          "short": 0.1318902922782954,
+          "shuffled": 0.0020037310906731807,
+          "learned": {
+            "distance": 30.975046258223678,
+            "probes": 1238,
+            "recoveries": 2268
+          },
+          "previous": {
+            "distance": 30.94518400493421,
+            "probes": 1220,
+            "recoveries": 2270
+          },
+          "frozen": {
+            "distance": 31.020494962993418,
+            "probes": 1203,
+            "recoveries": 2254
+          }
+        }
+      ]
+    },
+    {
+      "seed": 1606,
+      "condition": "variable",
+      "transfer": 434,
+      "shuffled_transfer": 512,
+      "halves": [
+        {
+          "short": 0.20234629731099057,
+          "shuffled": 0.05790325767421999,
+          "learned": {
+            "distance": 31.203985916940784,
+            "probes": 558,
+            "recoveries": 2119
+          },
+          "previous": {
+            "distance": 31.14595754523026,
+            "probes": 1157,
+            "recoveries": 2226
+          },
+          "frozen": {
+            "distance": 31.031995271381575,
+            "probes": 1034,
+            "recoveries": 2224
+          }
+        },
+        {
+          "short": 0.4477579271312651,
+          "shuffled": 0.009748860753042685,
+          "learned": {
+            "distance": 30.726652446546055,
+            "probes": 1504,
+            "recoveries": 2353
+          },
+          "previous": {
+            "distance": 30.587068256578945,
+            "probes": 1494,
+            "recoveries": 2374
+          },
+          "frozen": {
+            "distance": 30.799097964638158,
+            "probes": 1471,
+            "recoveries": 2336
+          }
+        }
+      ]
+    },
+    {
+      "seed": 1606,
+      "condition": "speed_up",
+      "transfer": 389,
+      "shuffled_transfer": 512,
+      "halves": [
+        {
+          "short": 0.3196002389589442,
+          "shuffled": 0.008748341391811968,
+          "learned": {
+            "distance": 30.293893914473685,
+            "probes": 1894,
+            "recoveries": 2488
+          },
+          "previous": {
+            "distance": 30.352372018914473,
+            "probes": 1872,
+            "recoveries": 2475
+          },
+          "frozen": {
+            "distance": 30.29087428042763,
+            "probes": 1947,
+            "recoveries": 2498
+          }
+        },
+        {
+          "short": 0.4404573685072184,
+          "shuffled": 0.004023270740831138,
+          "learned": {
+            "distance": 30.262913754111842,
+            "probes": 1763,
+            "recoveries": 2472
+          },
+          "previous": {
+            "distance": 30.276611328125,
+            "probes": 1682,
+            "recoveries": 2457
+          },
+          "frozen": {
+            "distance": 30.499267578125,
+            "probes": 1607,
+            "recoveries": 2408
+          }
+        }
+      ]
+    },
+    {
+      "seed": 1606,
+      "condition": "slow_down",
+      "transfer": 512,
+      "shuffled_transfer": 512,
+      "halves": [
+        {
+          "short": 0.20234629731099057,
+          "shuffled": 0.052618308647753784,
+          "learned": {
+            "distance": 31.203985916940784,
+            "probes": 558,
+            "recoveries": 2119
+          },
+          "previous": {
+            "distance": 31.14595754523026,
+            "probes": 1157,
+            "recoveries": 2226
+          },
+          "frozen": {
+            "distance": 31.031995271381575,
+            "probes": 1034,
+            "recoveries": 2224
+          }
+        },
+        {
+          "short": 0.27812345715009856,
+          "shuffled": 0.004603401916126215,
+          "learned": {
+            "distance": 30.801590768914473,
+            "probes": 1550,
+            "recoveries": 2349
+          },
+          "previous": {
+            "distance": 30.855687191611842,
+            "probes": 1470,
+            "recoveries": 2327
+          },
+          "frozen": {
+            "distance": 30.893593236019736,
+            "probes": 1425,
+            "recoveries": 2312
+          }
+        }
+      ]
+    },
+    {
+      "seed": 1607,
+      "condition": "stable",
+      "transfer": 512,
+      "shuffled_transfer": 512,
+      "halves": [
+        {
+          "short": 0.06860722020881477,
+          "shuffled": 0.03168906806545392,
+          "learned": {
+            "distance": 30.838751541940788,
+            "probes": 687,
+            "recoveries": 2198
+          },
+          "previous": {
+            "distance": 30.949231599506575,
+            "probes": 890,
+            "recoveries": 2213
+          },
+          "frozen": {
+            "distance": 31.035670230263158,
+            "probes": 726,
+            "recoveries": 2172
+          }
+        },
+        {
+          "short": 0.05020984558628505,
+          "shuffled": 0.008407674881404044,
+          "learned": {
+            "distance": 30.685187088815784,
+            "probes": 585,
+            "recoveries": 2207
+          },
+          "previous": {
+            "distance": 30.560084292763158,
+            "probes": 1027,
+            "recoveries": 2299
+          },
+          "frozen": {
+            "distance": 30.492341694078945,
+            "probes": 1006,
+            "recoveries": 2308
+          }
+        }
+      ]
+    },
+    {
+      "seed": 1607,
+      "condition": "variable",
+      "transfer": 512,
+      "shuffled_transfer": 512,
+      "halves": [
+        {
+          "short": 0.24165188200826324,
+          "shuffled": 0.008404174647085903,
+          "learned": {
+            "distance": 30.5791015625,
+            "probes": 1405,
+            "recoveries": 2359
+          },
+          "previous": {
+            "distance": 30.547671669407894,
+            "probes": 1340,
+            "recoveries": 2354
+          },
+          "frozen": {
+            "distance": 30.614180715460527,
+            "probes": 1417,
+            "recoveries": 2355
+          }
+        },
+        {
+          "short": 0.24387051162025886,
+          "shuffled": 0.005396244301590358,
+          "learned": {
+            "distance": 30.24448756167763,
+            "probes": 1456,
+            "recoveries": 2423
+          },
+          "previous": {
+            "distance": 30.402048211348685,
+            "probes": 1357,
+            "recoveries": 2382
+          },
+          "frozen": {
+            "distance": 30.461682771381575,
+            "probes": 1335,
+            "recoveries": 2367
+          }
+        }
+      ]
+    },
+    {
+      "seed": 1607,
+      "condition": "speed_up",
+      "transfer": 512,
+      "shuffled_transfer": 512,
+      "halves": [
+        {
+          "short": 0.06860722020881477,
+          "shuffled": 0.06810371658305978,
+          "learned": {
+            "distance": 30.838751541940788,
+            "probes": 687,
+            "recoveries": 2198
+          },
+          "previous": {
+            "distance": 30.949231599506575,
+            "probes": 890,
+            "recoveries": 2213
+          },
+          "frozen": {
+            "distance": 31.035670230263158,
+            "probes": 726,
+            "recoveries": 2172
+          }
+        },
+        {
+          "short": 0.17397812959828873,
+          "shuffled": 0.008526996838067031,
+          "learned": {
+            "distance": 30.201210423519736,
+            "probes": 1267,
+            "recoveries": 2400
+          },
+          "previous": {
+            "distance": 30.463301809210524,
+            "probes": 1243,
+            "recoveries": 2353
+          },
+          "frozen": {
+            "distance": 30.480494449013158,
+            "probes": 1183,
+            "recoveries": 2339
+          }
+        }
+      ]
+    },
+    {
+      "seed": 1607,
+      "condition": "slow_down",
+      "transfer": 512,
+      "shuffled_transfer": 512,
+      "halves": [
+        {
+          "short": 0.24165188200826324,
+          "shuffled": 0.01010823447850699,
+          "learned": {
+            "distance": 30.5791015625,
+            "probes": 1405,
+            "recoveries": 2359
+          },
+          "previous": {
+            "distance": 30.547671669407894,
+            "probes": 1340,
+            "recoveries": 2354
+          },
+          "frozen": {
+            "distance": 30.614180715460527,
+            "probes": 1417,
+            "recoveries": 2355
+          }
+        },
+        {
+          "short": 0.07969780045289238,
+          "shuffled": 0.005704897696722751,
+          "learned": {
+            "distance": 30.215846011513158,
+            "probes": 1813,
+            "recoveries": 2487
+          },
+          "previous": {
+            "distance": 30.214149876644736,
+            "probes": 1597,
+            "recoveries": 2451
+          },
+          "frozen": {
+            "distance": 30.105186060855264,
+            "probes": 1904,
+            "recoveries": 2520
+          }
+        }
+      ]
+    },
+    {
+      "seed": 1608,
+      "condition": "stable",
+      "transfer": 512,
+      "shuffled_transfer": 512,
+      "halves": [
+        {
+          "short": 0.04618137558417289,
+          "shuffled": 0.21268397063744535,
+          "learned": {
+            "distance": 30.75421463815789,
+            "probes": 167,
+            "recoveries": 2127
+          },
+          "previous": {
+            "distance": 30.699270148026315,
+            "probes": 785,
+            "recoveries": 2237
+          },
+          "frozen": {
+            "distance": 30.516781455592103,
+            "probes": 518,
+            "recoveries": 2224
+          }
+        },
+        {
+          "short": 0.15965181023113215,
+          "shuffled": 0.00779881661446554,
+          "learned": {
+            "distance": 29.920474403782894,
+            "probes": 1865,
+            "recoveries": 2542
+          },
+          "previous": {
+            "distance": 30.269749691611842,
+            "probes": 1611,
+            "recoveries": 2444
+          },
+          "frozen": {
+            "distance": 30.04995888157895,
+            "probes": 1817,
+            "recoveries": 2513
+          }
+        }
+      ]
+    },
+    {
+      "seed": 1608,
+      "condition": "variable",
+      "transfer": 70,
+      "shuffled_transfer": 512,
+      "halves": [
+        {
+          "short": 0.5658626094904269,
+          "shuffled": 0.007496489085910199,
+          "learned": {
+            "distance": 30.426783511513158,
+            "probes": 1240,
+            "recoveries": 2356
+          },
+          "previous": {
+            "distance": 30.335873252467103,
+            "probes": 1268,
+            "recoveries": 2377
+          },
+          "frozen": {
+            "distance": 30.359182257401315,
+            "probes": 1204,
+            "recoveries": 2363
+          }
+        },
+        {
+          "short": 0.7365144072817909,
+          "shuffled": 0.004847613447064482,
+          "learned": {
+            "distance": 30.777626439144736,
+            "probes": 1178,
+            "recoveries": 2288
+          },
+          "previous": {
+            "distance": 30.746671977796055,
+            "probes": 1126,
+            "recoveries": 2285
+          },
+          "frozen": {
+            "distance": 30.9482421875,
+            "probes": 1208,
+            "recoveries": 2264
+          }
+        }
+      ]
+    },
+    {
+      "seed": 1608,
+      "condition": "speed_up",
+      "transfer": 85,
+      "shuffled_transfer": 512,
+      "halves": [
+        {
+          "short": 0.04618137558417289,
+          "shuffled": 0.16606201885599983,
+          "learned": {
+            "distance": 30.75421463815789,
+            "probes": 167,
+            "recoveries": 2127
+          },
+          "previous": {
+            "distance": 30.699270148026315,
+            "probes": 785,
+            "recoveries": 2237
+          },
+          "frozen": {
+            "distance": 30.516781455592103,
+            "probes": 518,
+            "recoveries": 2224
+          }
+        },
+        {
+          "short": 0.5637758380588775,
+          "shuffled": 0.017326798876173305,
+          "learned": {
+            "distance": 30.880987870065788,
+            "probes": 1162,
+            "recoveries": 2268
+          },
+          "previous": {
+            "distance": 30.816766036184212,
+            "probes": 1066,
+            "recoveries": 2264
+          },
+          "frozen": {
+            "distance": 31.014879728618418,
+            "probes": 1035,
+            "recoveries": 2225
+          }
+        }
+      ]
+    },
+    {
+      "seed": 1608,
+      "condition": "slow_down",
+      "transfer": 512,
+      "shuffled_transfer": 512,
+      "halves": [
+        {
+          "short": 0.5658626094904269,
+          "shuffled": 0.009774280351948168,
+          "learned": {
+            "distance": 30.426783511513158,
+            "probes": 1240,
+            "recoveries": 2356
+          },
+          "previous": {
+            "distance": 30.335873252467103,
+            "probes": 1268,
+            "recoveries": 2377
+          },
+          "frozen": {
+            "distance": 30.359182257401315,
+            "probes": 1204,
+            "recoveries": 2363
+          }
+        },
+        {
+          "short": 0.0989713656088221,
+          "shuffled": 0.005506513406562982,
+          "learned": {
+            "distance": 30.123098273026315,
+            "probes": 1801,
+            "recoveries": 2499
+          },
+          "previous": {
+            "distance": 30.279708059210527,
+            "probes": 1615,
+            "recoveries": 2443
+          },
+          "frozen": {
+            "distance": 30.111045435855264,
+            "probes": 1807,
+            "recoveries": 2501
+          }
+        }
+      ]
+    },
+    {
+      "seed": 1609,
+      "condition": "stable",
+      "transfer": 512,
+      "shuffled_transfer": 512,
+      "halves": [
+        {
+          "short": 0.19892702216987687,
+          "shuffled": 0.008691775312903816,
+          "learned": {
+            "distance": 30.196957236842103,
+            "probes": 1725,
+            "recoveries": 2475
+          },
+          "previous": {
+            "distance": 30.240786903782897,
+            "probes": 1655,
+            "recoveries": 2458
+          },
+          "frozen": {
+            "distance": 30.168701171875,
+            "probes": 1792,
+            "recoveries": 2491
+          }
+        },
+        {
+          "short": 0.1786584090863013,
+          "shuffled": 0.0019241155772429133,
+          "learned": {
+            "distance": 30.199655633223685,
+            "probes": 1229,
+            "recoveries": 2395
+          },
+          "previous": {
+            "distance": 30.385446648848685,
+            "probes": 1080,
+            "recoveries": 2339
+          },
+          "frozen": {
+            "distance": 30.19463147615131,
+            "probes": 1216,
+            "recoveries": 2393
+          }
+        }
+      ]
+    },
+    {
+      "seed": 1609,
+      "condition": "variable",
+      "transfer": 512,
+      "shuffled_transfer": 512,
+      "halves": [
+        {
+          "short": 0.1574598458818749,
+          "shuffled": 0.005334175566808432,
+          "learned": {
+            "distance": 30.684159128289473,
+            "probes": 1059,
+            "recoveries": 2287
+          },
+          "previous": {
+            "distance": 30.739501953125,
+            "probes": 1274,
+            "recoveries": 2313
+          },
+          "frozen": {
+            "distance": 30.677670127467103,
+            "probes": 1334,
+            "recoveries": 2333
+          }
+        },
+        {
+          "short": 0.23874261526538745,
+          "shuffled": 0.009134990151791584,
+          "learned": {
+            "distance": 30.217426500822363,
+            "probes": 1075,
+            "recoveries": 2366
+          },
+          "previous": {
+            "distance": 29.801025390625,
+            "probes": 1578,
+            "recoveries": 2517
+          },
+          "frozen": {
+            "distance": 29.810302734375,
+            "probes": 1678,
+            "recoveries": 2533
+          }
+        }
+      ]
+    },
+    {
+      "seed": 1609,
+      "condition": "speed_up",
+      "transfer": 512,
+      "shuffled_transfer": 512,
+      "halves": [
+        {
+          "short": 0.19892702216987687,
+          "shuffled": 0.010995066606731425,
+          "learned": {
+            "distance": 30.196957236842103,
+            "probes": 1725,
+            "recoveries": 2475
+          },
+          "previous": {
+            "distance": 30.240786903782897,
+            "probes": 1655,
+            "recoveries": 2458
+          },
+          "frozen": {
+            "distance": 30.168701171875,
+            "probes": 1792,
+            "recoveries": 2491
+          }
+        },
+        {
+          "short": 0.19381843890919814,
+          "shuffled": 0.004308193089148649,
+          "learned": {
+            "distance": 29.819271689967103,
+            "probes": 1609,
+            "recoveries": 2520
+          },
+          "previous": {
+            "distance": 29.786376953125,
+            "probes": 1617,
+            "recoveries": 2526
+          },
+          "frozen": {
+            "distance": 29.82824064555921,
+            "probes": 1648,
+            "recoveries": 2525
+          }
+        }
+      ]
+    },
+    {
+      "seed": 1609,
+      "condition": "slow_down",
+      "transfer": 512,
+      "shuffled_transfer": 512,
+      "halves": [
+        {
+          "short": 0.1574598458818749,
+          "shuffled": 0.003217012063422882,
+          "learned": {
+            "distance": 30.684159128289473,
+            "probes": 1059,
+            "recoveries": 2287
+          },
+          "previous": {
+            "distance": 30.739501953125,
+            "probes": 1274,
+            "recoveries": 2313
+          },
+          "frozen": {
+            "distance": 30.677670127467103,
+            "probes": 1334,
+            "recoveries": 2333
+          }
+        },
+        {
+          "short": 0.0790139782872717,
+          "shuffled": 0.0015176688906778188,
+          "learned": {
+            "distance": 30.541375411184205,
+            "probes": 662,
+            "recoveries": 2244
+          },
+          "previous": {
+            "distance": 30.411017166940788,
+            "probes": 1075,
+            "recoveries": 2334
+          },
+          "frozen": {
+            "distance": 30.321764494243418,
+            "probes": 1136,
+            "recoveries": 2359
+          }
+        }
+      ]
+    },
+    {
+      "seed": 1610,
+      "condition": "stable",
+      "transfer": 512,
+      "shuffled_transfer": 512,
+      "halves": [
+        {
+          "short": 0.02970169003467197,
+          "shuffled": 0.011301005049823688,
+          "learned": {
+            "distance": 30.191123560855264,
+            "probes": 1896,
+            "recoveries": 2506
+          },
+          "previous": {
+            "distance": 30.175357216282894,
+            "probes": 1672,
+            "recoveries": 2471
+          },
+          "frozen": {
+            "distance": 30.251220703125,
+            "probes": 1761,
+            "recoveries": 2474
+          }
+        },
+        {
+          "short": 0.16073743977525248,
+          "shuffled": 0.0038528511128135103,
+          "learned": {
+            "distance": 29.839907997532897,
+            "probes": 2070,
+            "recoveries": 2593
+          },
+          "previous": {
+            "distance": 29.715383429276315,
+            "probes": 2012,
+            "recoveries": 2604
+          },
+          "frozen": {
+            "distance": 29.874074835526315,
+            "probes": 2034,
+            "recoveries": 2582
+          }
+        }
+      ]
+    },
+    {
+      "seed": 1610,
+      "condition": "variable",
+      "transfer": 512,
+      "shuffled_transfer": 512,
+      "halves": [
+        {
+          "short": 0.3131727351924749,
+          "shuffled": 0.012516948951123395,
+          "learned": {
+            "distance": 30.35578998766447,
+            "probes": 1434,
+            "recoveries": 2401
+          },
+          "previous": {
+            "distance": 30.53527189555921,
+            "probes": 1346,
+            "recoveries": 2357
+          },
+          "frozen": {
+            "distance": 30.451223273026315,
+            "probes": 1287,
+            "recoveries": 2361
+          }
+        },
+        {
+          "short": 0.03394426061369752,
+          "shuffled": 0.0599125238241948,
+          "learned": {
+            "distance": 31.34206671463815,
+            "probes": 41,
+            "recoveries": 2012
+          },
+          "previous": {
+            "distance": 31.04976613898026,
+            "probes": 889,
+            "recoveries": 2196
+          },
+          "frozen": {
+            "distance": 31.142976459703945,
+            "probes": 815,
+            "recoveries": 2170
+          }
+        }
+      ]
+    },
+    {
+      "seed": 1610,
+      "condition": "speed_up",
+      "transfer": 279,
+      "shuffled_transfer": 512,
+      "halves": [
+        {
+          "short": 0.02970169003467197,
+          "shuffled": 0.010257338530647702,
+          "learned": {
+            "distance": 30.191123560855264,
+            "probes": 1896,
+            "recoveries": 2506
+          },
+          "previous": {
+            "distance": 30.175357216282894,
+            "probes": 1672,
+            "recoveries": 2471
+          },
+          "frozen": {
+            "distance": 30.251220703125,
+            "probes": 1761,
+            "recoveries": 2474
+          }
+        },
+        {
+          "short": 0.311710730280517,
+          "shuffled": 0.007010545295923092,
+          "learned": {
+            "distance": 30.788342927631575,
+            "probes": 1131,
+            "recoveries": 2281
+          },
+          "previous": {
+            "distance": 30.574244449013158,
+            "probes": 1243,
+            "recoveries": 2333
+          },
+          "frozen": {
+            "distance": 30.819040398848685,
+            "probes": 1326,
+            "recoveries": 2307
+          }
+        }
+      ]
+    },
+    {
+      "seed": 1610,
+      "condition": "slow_down",
+      "transfer": 512,
+      "shuffled_transfer": 512,
+      "halves": [
+        {
+          "short": 0.3131727351924749,
+          "shuffled": 0.012944456407221985,
+          "learned": {
+            "distance": 30.35578998766447,
+            "probes": 1434,
+            "recoveries": 2401
+          },
+          "previous": {
+            "distance": 30.53527189555921,
+            "probes": 1346,
+            "recoveries": 2357
+          },
+          "frozen": {
+            "distance": 30.451223273026315,
+            "probes": 1287,
+            "recoveries": 2361
+          }
+        },
+        {
+          "short": 0.06194863808724032,
+          "shuffled": 0.01139601423680222,
+          "learned": {
+            "distance": 31.368318256578945,
+            "probes": 217,
+            "recoveries": 2037
+          },
+          "previous": {
+            "distance": 30.94873046875,
+            "probes": 1334,
+            "recoveries": 2288
+          },
+          "frozen": {
+            "distance": 30.952790912828945,
+            "probes": 1407,
+            "recoveries": 2299
+          }
+        }
+      ]
+    },
+    {
+      "seed": 1611,
+      "condition": "stable",
+      "transfer": 512,
+      "shuffled_transfer": 512,
+      "halves": [
+        {
+          "short": 0.20193853718159818,
+          "shuffled": 0.0067639808167875275,
+          "learned": {
+            "distance": 30.39878443667763,
+            "probes": 1409,
+            "recoveries": 2392
+          },
+          "previous": {
+            "distance": 30.247931229440788,
+            "probes": 1563,
+            "recoveries": 2442
+          },
+          "frozen": {
+            "distance": 30.426963404605264,
+            "probes": 1555,
+            "recoveries": 2411
+          }
+        },
+        {
+          "short": 0.08984658635385497,
+          "shuffled": 0.0017171440264298048,
+          "learned": {
+            "distance": 30.668122944078945,
+            "probes": 596,
+            "recoveries": 2212
+          },
+          "previous": {
+            "distance": 30.418958162006575,
+            "probes": 1296,
+            "recoveries": 2369
+          },
+          "frozen": {
+            "distance": 30.503559313322366,
+            "probes": 1038,
+            "recoveries": 2313
+          }
+        }
+      ]
+    },
+    {
+      "seed": 1611,
+      "condition": "variable",
+      "transfer": 512,
+      "shuffled_transfer": 512,
+      "halves": [
+        {
+          "short": 0.09397564897943263,
+          "shuffled": 0.021619742955929874,
+          "learned": {
+            "distance": 31.108372738486835,
+            "probes": 710,
+            "recoveries": 2160
+          },
+          "previous": {
+            "distance": 31.108732524671048,
+            "probes": 775,
+            "recoveries": 2169
+          },
+          "frozen": {
+            "distance": 31.070877878289473,
+            "probes": 746,
+            "recoveries": 2172
+          }
+        },
+        {
+          "short": 0.3225478813688487,
+          "shuffled": 0.00792351360288333,
+          "learned": {
+            "distance": 30.47782175164474,
+            "probes": 1402,
+            "recoveries": 2376
+          },
+          "previous": {
+            "distance": 30.543032997532894,
+            "probes": 1240,
+            "recoveries": 2339
+          },
+          "frozen": {
+            "distance": 30.632015830592103,
+            "probes": 1260,
+            "recoveries": 2328
+          }
+        }
+      ]
+    },
+    {
+      "seed": 1611,
+      "condition": "speed_up",
+      "transfer": 334,
+      "shuffled_transfer": 512,
+      "halves": [
+        {
+          "short": 0.20193853718159818,
+          "shuffled": 0.008359892760538034,
+          "learned": {
+            "distance": 30.39878443667763,
+            "probes": 1409,
+            "recoveries": 2392
+          },
+          "previous": {
+            "distance": 30.247931229440788,
+            "probes": 1563,
+            "recoveries": 2442
+          },
+          "frozen": {
+            "distance": 30.426963404605264,
+            "probes": 1555,
+            "recoveries": 2411
+          }
+        },
+        {
+          "short": 0.407702925921611,
+          "shuffled": 0.0059056288505081826,
+          "learned": {
+            "distance": 30.409153988486842,
+            "probes": 1459,
+            "recoveries": 2397
+          },
+          "previous": {
+            "distance": 30.489553351151315,
+            "probes": 1294,
+            "recoveries": 2357
+          },
+          "frozen": {
+            "distance": 30.292287726151315,
+            "probes": 1507,
+            "recoveries": 2424
+          }
+        }
+      ]
+    },
+    {
+      "seed": 1611,
+      "condition": "slow_down",
+      "transfer": 512,
+      "shuffled_transfer": 512,
+      "halves": [
+        {
+          "short": 0.09397564897943263,
+          "shuffled": 0.015263450428630554,
+          "learned": {
+            "distance": 31.108372738486835,
+            "probes": 710,
+            "recoveries": 2160
+          },
+          "previous": {
+            "distance": 31.108732524671048,
+            "probes": 775,
+            "recoveries": 2169
+          },
+          "frozen": {
+            "distance": 31.070877878289473,
+            "probes": 746,
+            "recoveries": 2172
+          }
+        },
+        {
+          "short": 0.17095362388153135,
+          "shuffled": 0.012509415060103422,
+          "learned": {
+            "distance": 30.595600328947366,
+            "probes": 988,
+            "recoveries": 2290
+          },
+          "previous": {
+            "distance": 30.785721628289473,
+            "probes": 1038,
+            "recoveries": 2266
+          },
+          "frozen": {
+            "distance": 30.562448601973685,
+            "probes": 1060,
+            "recoveries": 2306
+          }
+        }
+      ]
+    },
+    {
+      "seed": 1612,
+      "condition": "stable",
+      "transfer": 512,
+      "shuffled_transfer": 512,
+      "halves": [
+        {
+          "short": 0.02389335439929416,
+          "shuffled": 0.16351698615898183,
+          "learned": {
+            "distance": 31.007195723684205,
+            "probes": 199,
+            "recoveries": 2091
+          },
+          "previous": {
+            "distance": 30.97725637335526,
+            "probes": 706,
+            "recoveries": 2178
+          },
+          "frozen": {
+            "distance": 30.880640933388154,
+            "probes": 496,
+            "recoveries": 2161
+          }
+        },
+        {
+          "short": 0.2143188658933126,
+          "shuffled": 0.009387378137936298,
+          "learned": {
+            "distance": 30.628212376644736,
+            "probes": 1068,
+            "recoveries": 2296
+          },
+          "previous": {
+            "distance": 30.66569438733552,
+            "probes": 1182,
+            "recoveries": 2309
+          },
+          "frozen": {
+            "distance": 30.612034847861842,
+            "probes": 1319,
+            "recoveries": 2340
+          }
+        }
+      ]
+    },
+    {
+      "seed": 1612,
+      "condition": "variable",
+      "transfer": 512,
+      "shuffled_transfer": 512,
+      "halves": [
+        {
+          "short": 0.1334257239121896,
+          "shuffled": 0.0037070760529299145,
+          "learned": {
+            "distance": 30.640753495065788,
+            "probes": 919,
+            "recoveries": 2271
+          },
+          "previous": {
+            "distance": 30.339625308388158,
+            "probes": 1294,
+            "recoveries": 2383
+          },
+          "frozen": {
+            "distance": 30.47052323190789,
+            "probes": 1081,
+            "recoveries": 2325
+          }
+        },
+        {
+          "short": 0.02316541029246473,
+          "shuffled": 0.012604765525983979,
+          "learned": {
+            "distance": 31.03667249177631,
+            "probes": 119,
+            "recoveries": 2073
+          },
+          "previous": {
+            "distance": 30.471422697368418,
+            "probes": 1061,
+            "recoveries": 2319
+          },
+          "frozen": {
+            "distance": 30.377338610197363,
+            "probes": 1325,
+            "recoveries": 2379
+          }
+        }
+      ]
+    },
+    {
+      "seed": 1612,
+      "condition": "speed_up",
+      "transfer": 512,
+      "shuffled_transfer": 512,
+      "halves": [
+        {
+          "short": 0.02389335439929416,
+          "shuffled": 0.1608067795952806,
+          "learned": {
+            "distance": 31.007195723684205,
+            "probes": 199,
+            "recoveries": 2091
+          },
+          "previous": {
+            "distance": 30.97725637335526,
+            "probes": 706,
+            "recoveries": 2178
+          },
+          "frozen": {
+            "distance": 30.880640933388154,
+            "probes": 496,
+            "recoveries": 2161
+          }
+        },
+        {
+          "short": 0.1833368759507232,
+          "shuffled": 0.01667283108487465,
+          "learned": {
+            "distance": 30.72423673930921,
+            "probes": 673,
+            "recoveries": 2216
+          },
+          "previous": {
+            "distance": 30.45324064555921,
+            "probes": 1032,
+            "recoveries": 2317
+          },
+          "frozen": {
+            "distance": 30.63912160773026,
+            "probes": 931,
+            "recoveries": 2272
+          }
+        }
+      ]
+    },
+    {
+      "seed": 1612,
+      "condition": "slow_down",
+      "transfer": 512,
+      "shuffled_transfer": 512,
+      "halves": [
+        {
+          "short": 0.1334257239121896,
+          "shuffled": 0.06836517564458061,
+          "learned": {
+            "distance": 30.640753495065788,
+            "probes": 919,
+            "recoveries": 2271
+          },
+          "previous": {
+            "distance": 30.339625308388158,
+            "probes": 1294,
+            "recoveries": 2383
+          },
+          "frozen": {
+            "distance": 30.47052323190789,
+            "probes": 1081,
+            "recoveries": 2325
+          }
+        },
+        {
+          "short": 0.19337243922649783,
+          "shuffled": 0.006014725205145258,
+          "learned": {
+            "distance": 30.605443050986842,
+            "probes": 1285,
+            "recoveries": 2335
+          },
+          "previous": {
+            "distance": 30.65153423108552,
+            "probes": 1163,
+            "recoveries": 2308
+          },
+          "frozen": {
+            "distance": 30.613422594572366,
+            "probes": 1397,
+            "recoveries": 2352
+          }
+        }
+      ]
+    },
+    {
+      "seed": 1613,
+      "condition": "stable",
+      "transfer": 512,
+      "shuffled_transfer": 512,
+      "halves": [
+        {
+          "short": 0.2517506959742225,
+          "shuffled": 0.018934216264238038,
+          "learned": {
+            "distance": 30.370297080592103,
+            "probes": 1239,
+            "recoveries": 2369
+          },
+          "previous": {
+            "distance": 30.237818667763158,
+            "probes": 1494,
+            "recoveries": 2432
+          },
+          "frozen": {
+            "distance": 30.44906455592105,
+            "probes": 1059,
+            "recoveries": 2327
+          }
+        },
+        {
+          "short": 0.32073177741657133,
+          "shuffled": 0.006691736500350732,
+          "learned": {
+            "distance": 31.34052477384868,
+            "probes": 968,
+            "recoveries": 2163
+          },
+          "previous": {
+            "distance": 31.217966180098678,
+            "probes": 950,
+            "recoveries": 2181
+          },
+          "frozen": {
+            "distance": 31.349365234374996,
+            "probes": 637,
+            "recoveries": 2108
+          }
+        }
+      ]
+    },
+    {
+      "seed": 1613,
+      "condition": "variable",
+      "transfer": 77,
+      "shuffled_transfer": 512,
+      "halves": [
+        {
+          "short": 0.34373184044671934,
+          "shuffled": 0.011654630834937944,
+          "learned": {
+            "distance": 30.497597142269733,
+            "probes": 1323,
+            "recoveries": 2360
+          },
+          "previous": {
+            "distance": 30.30944181743421,
+            "probes": 1613,
+            "recoveries": 2439
+          },
+          "frozen": {
+            "distance": 30.278268914473685,
+            "probes": 1648,
+            "recoveries": 2450
+          }
+        },
+        {
+          "short": 0.6529516985575142,
+          "shuffled": 0.004881196913547547,
+          "learned": {
+            "distance": 31.02842310855263,
+            "probes": 1136,
+            "recoveries": 2242
+          },
+          "previous": {
+            "distance": 31.09076891447368,
+            "probes": 998,
+            "recoveries": 2210
+          },
+          "frozen": {
+            "distance": 31.015714946546048,
+            "probes": 722,
+            "recoveries": 2177
+          }
+        }
+      ]
+    },
+    {
+      "seed": 1613,
+      "condition": "speed_up",
+      "transfer": 512,
+      "shuffled_transfer": 512,
+      "halves": [
+        {
+          "short": 0.2517506959742225,
+          "shuffled": 0.026132736540632986,
+          "learned": {
+            "distance": 30.370297080592103,
+            "probes": 1239,
+            "recoveries": 2369
+          },
+          "previous": {
+            "distance": 30.237818667763158,
+            "probes": 1494,
+            "recoveries": 2432
+          },
+          "frozen": {
+            "distance": 30.44906455592105,
+            "probes": 1059,
+            "recoveries": 2327
+          }
+        },
+        {
+          "short": 0.0339992955662403,
+          "shuffled": 0.07175157085012102,
+          "learned": {
+            "distance": 31.505165501644733,
+            "probes": 157,
+            "recoveries": 2005
+          },
+          "previous": {
+            "distance": 31.07482267680921,
+            "probes": 1024,
+            "recoveries": 2217
+          },
+          "frozen": {
+            "distance": 30.998278166118418,
+            "probes": 1208,
+            "recoveries": 2260
+          }
+        }
+      ]
+    },
+    {
+      "seed": 1613,
+      "condition": "slow_down",
+      "transfer": 512,
+      "shuffled_transfer": 512,
+      "halves": [
+        {
+          "short": 0.34373184044671934,
+          "shuffled": 0.010755052257165854,
+          "learned": {
+            "distance": 30.497597142269733,
+            "probes": 1323,
+            "recoveries": 2360
+          },
+          "previous": {
+            "distance": 30.30944181743421,
+            "probes": 1613,
+            "recoveries": 2439
+          },
+          "frozen": {
+            "distance": 30.278268914473685,
+            "probes": 1648,
+            "recoveries": 2450
+          }
+        },
+        {
+          "short": 0.3816118257438951,
+          "shuffled": 0.0070078570074686335,
+          "learned": {
+            "distance": 30.857948704769733,
+            "probes": 1179,
+            "recoveries": 2278
+          },
+          "previous": {
+            "distance": 30.74216180098684,
+            "probes": 1261,
+            "recoveries": 2311
+          },
+          "frozen": {
+            "distance": 30.839535361842103,
+            "probes": 1246,
+            "recoveries": 2292
+          }
+        }
+      ]
+    },
+    {
+      "seed": 1614,
+      "condition": "stable",
+      "transfer": 400,
+      "shuffled_transfer": 512,
+      "halves": [
+        {
+          "short": 0.056458739606681047,
+          "shuffled": 0.006297307144984244,
+          "learned": {
+            "distance": 31.11788137335526,
+            "probes": 382,
+            "recoveries": 2104
+          },
+          "previous": {
+            "distance": 30.96026932565789,
+            "probes": 790,
+            "recoveries": 2196
+          },
+          "frozen": {
+            "distance": 30.93672902960526,
+            "probes": 669,
+            "recoveries": 2181
+          }
+        },
+        {
+          "short": 0.4630827285945175,
+          "shuffled": 0.008478103941730174,
+          "learned": {
+            "distance": 30.197920949835527,
+            "probes": 1279,
+            "recoveries": 2402
+          },
+          "previous": {
+            "distance": 30.00609066611842,
+            "probes": 1483,
+            "recoveries": 2467
+          },
+          "frozen": {
+            "distance": 30.120592619243418,
+            "probes": 1472,
+            "recoveries": 2445
+          }
+        }
+      ]
+    },
+    {
+      "seed": 1614,
+      "condition": "variable",
+      "transfer": 512,
+      "shuffled_transfer": 512,
+      "halves": [
+        {
+          "short": 0.2061350969386677,
+          "shuffled": 0.009265058885789249,
+          "learned": {
+            "distance": 30.83095189144737,
+            "probes": 1498,
+            "recoveries": 2334
+          },
+          "previous": {
+            "distance": 30.6376953125,
+            "probes": 1511,
+            "recoveries": 2369
+          },
+          "frozen": {
+            "distance": 30.83197985197368,
+            "probes": 1486,
+            "recoveries": 2332
+          }
+        },
+        {
+          "short": 0.355191934708426,
+          "shuffled": 0.004405264428001387,
+          "learned": {
+            "distance": 29.813540810032894,
+            "probes": 1794,
+            "recoveries": 2547
+          },
+          "previous": {
+            "distance": 29.781815378289473,
+            "probes": 1690,
+            "recoveries": 2536
+          },
+          "frozen": {
+            "distance": 29.93405633223684,
+            "probes": 1576,
+            "recoveries": 2492
+          }
+        }
+      ]
+    },
+    {
+      "seed": 1614,
+      "condition": "speed_up",
+      "transfer": 512,
+      "shuffled_transfer": 512,
+      "halves": [
+        {
+          "short": 0.056458739606681047,
+          "shuffled": 0.006470191861226911,
+          "learned": {
+            "distance": 31.11788137335526,
+            "probes": 382,
+            "recoveries": 2104
+          },
+          "previous": {
+            "distance": 30.96026932565789,
+            "probes": 790,
+            "recoveries": 2196
+          },
+          "frozen": {
+            "distance": 30.93672902960526,
+            "probes": 669,
+            "recoveries": 2181
+          }
+        },
+        {
+          "short": 0.24128428135249874,
+          "shuffled": 0.011273793776798375,
+          "learned": {
+            "distance": 30.072394120065788,
+            "probes": 1458,
+            "recoveries": 2450
+          },
+          "previous": {
+            "distance": 29.827212685032894,
+            "probes": 1680,
+            "recoveries": 2527
+          },
+          "frozen": {
+            "distance": 29.99604235197368,
+            "probes": 1542,
+            "recoveries": 2476
+          }
+        }
+      ]
+    },
+    {
+      "seed": 1614,
+      "condition": "slow_down",
+      "transfer": 152,
+      "shuffled_transfer": 512,
+      "halves": [
+        {
+          "short": 0.2061350969386677,
+          "shuffled": 0.012382186465848122,
+          "learned": {
+            "distance": 30.83095189144737,
+            "probes": 1498,
+            "recoveries": 2334
+          },
+          "previous": {
+            "distance": 30.6376953125,
+            "probes": 1511,
+            "recoveries": 2369
+          },
+          "frozen": {
+            "distance": 30.83197985197368,
+            "probes": 1486,
+            "recoveries": 2332
+          }
+        },
+        {
+          "short": 0.5560100999830087,
+          "shuffled": 0.004203041710339377,
+          "learned": {
+            "distance": 30.053826583059212,
+            "probes": 1490,
+            "recoveries": 2459
+          },
+          "previous": {
+            "distance": 29.960693359375,
+            "probes": 1493,
+            "recoveries": 2476
+          },
+          "frozen": {
+            "distance": 30.12489720394737,
+            "probes": 1394,
+            "recoveries": 2432
+          }
+        }
+      ]
+    },
+    {
+      "seed": 1615,
+      "condition": "stable",
+      "transfer": 512,
+      "shuffled_transfer": 512,
+      "halves": [
+        {
+          "short": 0.0743376680483589,
+          "shuffled": 0.012839722867837607,
+          "learned": {
+            "distance": 30.80854235197368,
+            "probes": 758,
+            "recoveries": 2214
+          },
+          "previous": {
+            "distance": 30.843133223684205,
+            "probes": 804,
+            "recoveries": 2216
+          },
+          "frozen": {
+            "distance": 30.876053659539473,
+            "probes": 761,
+            "recoveries": 2203
+          }
+        },
+        {
+          "short": 0.029081657083322433,
+          "shuffled": 0.027728651500353356,
+          "learned": {
+            "distance": 31.354762027138154,
+            "probes": 180,
+            "recoveries": 2033
+          },
+          "previous": {
+            "distance": 31.163240131578945,
+            "probes": 835,
+            "recoveries": 2171
+          },
+          "frozen": {
+            "distance": 31.304700349506575,
+            "probes": 615,
+            "recoveries": 2112
+          }
+        }
+      ]
+    },
+    {
+      "seed": 1615,
+      "condition": "variable",
+      "transfer": 512,
+      "shuffled_transfer": 512,
+      "halves": [
+        {
+          "short": 0.35424010059177513,
+          "shuffled": 0.01358760172262791,
+          "learned": {
+            "distance": 30.63838918585526,
+            "probes": 1323,
+            "recoveries": 2337
+          },
+          "previous": {
+            "distance": 30.66024619654605,
+            "probes": 1241,
+            "recoveries": 2320
+          },
+          "frozen": {
+            "distance": 30.791786595394733,
+            "probes": 1071,
+            "recoveries": 2271
+          }
+        },
+        {
+          "short": 0.5021320899569087,
+          "shuffled": 0.008323991327460374,
+          "learned": {
+            "distance": 30.342709189967103,
+            "probes": 1568,
+            "recoveries": 2427
+          },
+          "previous": {
+            "distance": 30.362870065789473,
+            "probes": 1494,
+            "recoveries": 2412
+          },
+          "frozen": {
+            "distance": 30.396381578947366,
+            "probes": 1441,
+            "recoveries": 2397
+          }
+        }
+      ]
+    },
+    {
+      "seed": 1615,
+      "condition": "speed_up",
+      "transfer": 512,
+      "shuffled_transfer": 512,
+      "halves": [
+        {
+          "short": 0.0743376680483589,
+          "shuffled": 0.0042627446325153966,
+          "learned": {
+            "distance": 30.80854235197368,
+            "probes": 758,
+            "recoveries": 2214
+          },
+          "previous": {
+            "distance": 30.843133223684205,
+            "probes": 804,
+            "recoveries": 2216
+          },
+          "frozen": {
+            "distance": 30.876053659539473,
+            "probes": 761,
+            "recoveries": 2203
+          }
+        },
+        {
+          "short": 0.3213733695386255,
+          "shuffled": 0.008197119965322977,
+          "learned": {
+            "distance": 30.270931846217103,
+            "probes": 1628,
+            "recoveries": 2449
+          },
+          "previous": {
+            "distance": 30.360235916940788,
+            "probes": 1498,
+            "recoveries": 2413
+          },
+          "frozen": {
+            "distance": 30.371029502467103,
+            "probes": 1474,
+            "recoveries": 2407
+          }
+        }
+      ]
+    },
+    {
+      "seed": 1615,
+      "condition": "slow_down",
+      "transfer": 512,
+      "shuffled_transfer": 512,
+      "halves": [
+        {
+          "short": 0.35424010059177513,
+          "shuffled": 0.01298676090299533,
+          "learned": {
+            "distance": 30.63838918585526,
+            "probes": 1323,
+            "recoveries": 2337
+          },
+          "previous": {
+            "distance": 30.66024619654605,
+            "probes": 1241,
+            "recoveries": 2320
+          },
+          "frozen": {
+            "distance": 30.791786595394733,
+            "probes": 1071,
+            "recoveries": 2271
+          }
+        },
+        {
+          "short": 0.1159919215012486,
+          "shuffled": 0.0066607270699533,
+          "learned": {
+            "distance": 31.229492187499993,
+            "probes": 447,
+            "recoveries": 2097
+          },
+          "previous": {
+            "distance": 31.11836965460526,
+            "probes": 868,
+            "recoveries": 2184
+          },
+          "frozen": {
+            "distance": 31.09615285773026,
+            "probes": 782,
+            "recoveries": 2173
+          }
+        }
+      ]
+    },
+    {
+      "seed": 1616,
+      "condition": "stable",
+      "transfer": 512,
+      "shuffled_transfer": 512,
+      "halves": [
+        {
+          "short": 0.03003134729938729,
+          "shuffled": 0.1497168088977981,
+          "learned": {
+            "distance": 31.141999897203938,
+            "probes": 80,
+            "recoveries": 2051
+          },
+          "previous": {
+            "distance": 31.21612870065789,
+            "probes": 490,
+            "recoveries": 2104
+          },
+          "frozen": {
+            "distance": 31.110814144736835,
+            "probes": 283,
+            "recoveries": 2089
+          }
+        },
+        {
+          "short": 0.08419759325645923,
+          "shuffled": 0.02722808540459648,
+          "learned": {
+            "distance": 30.637258429276315,
+            "probes": 973,
+            "recoveries": 2283
+          },
+          "previous": {
+            "distance": 30.49462890625,
+            "probes": 1591,
+            "recoveries": 2407
+          },
+          "frozen": {
+            "distance": 30.455296566611842,
+            "probes": 1384,
+            "recoveries": 2379
+          }
+        }
+      ]
+    },
+    {
+      "seed": 1616,
+      "condition": "variable",
+      "transfer": 132,
+      "shuffled_transfer": 512,
+      "halves": [
+        {
+          "short": 0.37470878757635684,
+          "shuffled": 0.008961874181325068,
+          "learned": {
+            "distance": 30.537649054276315,
+            "probes": 1514,
+            "recoveries": 2386
+          },
+          "previous": {
+            "distance": 30.485338712993418,
+            "probes": 1363,
+            "recoveries": 2370
+          },
+          "frozen": {
+            "distance": 30.555368523848685,
+            "probes": 1463,
+            "recoveries": 2374
+          }
+        },
+        {
+          "short": 0.3896998022520282,
+          "shuffled": 0.0024866528701692966,
+          "learned": {
+            "distance": 31.007709703947366,
+            "probes": 1271,
+            "recoveries": 2269
+          },
+          "previous": {
+            "distance": 30.886757298519736,
+            "probes": 1251,
+            "recoveries": 2286
+          },
+          "frozen": {
+            "distance": 31.08102898848684,
+            "probes": 1207,
+            "recoveries": 2245
+          }
+        }
+      ]
+    },
+    {
+      "seed": 1616,
+      "condition": "speed_up",
+      "transfer": 512,
+      "shuffled_transfer": 512,
+      "halves": [
+        {
+          "short": 0.03003134729938729,
+          "shuffled": 0.26936045827177957,
+          "learned": {
+            "distance": 31.141999897203938,
+            "probes": 80,
+            "recoveries": 2051
+          },
+          "previous": {
+            "distance": 31.21612870065789,
+            "probes": 490,
+            "recoveries": 2104
+          },
+          "frozen": {
+            "distance": 31.110814144736835,
+            "probes": 283,
+            "recoveries": 2089
+          }
+        },
+        {
+          "short": 0.22622834574518022,
+          "shuffled": 0.04212523590294052,
+          "learned": {
+            "distance": 31.327649568256575,
+            "probes": 392,
+            "recoveries": 2073
+          },
+          "previous": {
+            "distance": 30.886757298519736,
+            "probes": 1251,
+            "recoveries": 2286
+          },
+          "frozen": {
+            "distance": 31.03682668585526,
+            "probes": 1298,
+            "recoveries": 2268
+          }
+        }
+      ]
+    },
+    {
+      "seed": 1616,
+      "condition": "slow_down",
+      "transfer": 512,
+      "shuffled_transfer": 512,
+      "halves": [
+        {
+          "short": 0.37470878757635684,
+          "shuffled": 0.012382899492325542,
+          "learned": {
+            "distance": 30.537649054276315,
+            "probes": 1514,
+            "recoveries": 2386
+          },
+          "previous": {
+            "distance": 30.485338712993418,
+            "probes": 1363,
+            "recoveries": 2370
+          },
+          "frozen": {
+            "distance": 30.555368523848685,
+            "probes": 1463,
+            "recoveries": 2374
+          }
+        },
+        {
+          "short": 0.10809034139494633,
+          "shuffled": 0.003327931227661302,
+          "learned": {
+            "distance": 30.738808079769736,
+            "probes": 1234,
+            "recoveries": 2307
+          },
+          "previous": {
+            "distance": 30.49462890625,
+            "probes": 1591,
+            "recoveries": 2407
+          },
+          "frozen": {
+            "distance": 30.45258532072368,
+            "probes": 1388,
+            "recoveries": 2380
+          }
+        }
+      ]
+    },
+    {
+      "seed": 1617,
+      "condition": "stable",
+      "transfer": 512,
+      "shuffled_transfer": 512,
+      "halves": [
+        {
+          "short": 0.3890083254447114,
+          "shuffled": 0.00925198130506165,
+          "learned": {
+            "distance": 30.377197265625,
+            "probes": 1474,
+            "recoveries": 2405
+          },
+          "previous": {
+            "distance": 30.330103824013158,
+            "probes": 1425,
+            "recoveries": 2405
+          },
+          "frozen": {
+            "distance": 30.482344777960527,
+            "probes": 1495,
+            "recoveries": 2391
+          }
+        },
+        {
+          "short": 0.04320678780693991,
+          "shuffled": 0.0026316082660961604,
+          "learned": {
+            "distance": 30.553955078125,
+            "probes": 1142,
+            "recoveries": 2321
+          },
+          "previous": {
+            "distance": 30.85333573190789,
+            "probes": 1029,
+            "recoveries": 2251
+          },
+          "frozen": {
+            "distance": 30.547748766447366,
+            "probes": 1077,
+            "recoveries": 2311
+          }
+        }
+      ]
+    },
+    {
+      "seed": 1617,
+      "condition": "variable",
+      "transfer": 512,
+      "shuffled_transfer": 512,
+      "halves": [
+        {
+          "short": 0.34095999440628977,
+          "shuffled": 0.011129369113844371,
+          "learned": {
+            "distance": 29.87904759457237,
+            "probes": 1815,
+            "recoveries": 2544
+          },
+          "previous": {
+            "distance": 29.983591180098685,
+            "probes": 1620,
+            "recoveries": 2495
+          },
+          "frozen": {
+            "distance": 30.000038548519736,
+            "probes": 1731,
+            "recoveries": 2510
+          }
+        },
+        {
+          "short": 0.24131086453769046,
+          "shuffled": 0.0037778063593866883,
+          "learned": {
+            "distance": 30.459498355263158,
+            "probes": 1601,
+            "recoveries": 2411
+          },
+          "previous": {
+            "distance": 30.463019120065788,
+            "probes": 1499,
+            "recoveries": 2393
+          },
+          "frozen": {
+            "distance": 30.446751644736842,
+            "probes": 1611,
+            "recoveries": 2415
+          }
+        }
+      ]
+    },
+    {
+      "seed": 1617,
+      "condition": "speed_up",
+      "transfer": 512,
+      "shuffled_transfer": 512,
+      "halves": [
+        {
+          "short": 0.3890083254447114,
+          "shuffled": 0.009582174371115275,
+          "learned": {
+            "distance": 30.377197265625,
+            "probes": 1474,
+            "recoveries": 2405
+          },
+          "previous": {
+            "distance": 30.330103824013158,
+            "probes": 1425,
+            "recoveries": 2405
+          },
+          "frozen": {
+            "distance": 30.482344777960527,
+            "probes": 1495,
+            "recoveries": 2391
+          }
+        },
+        {
+          "short": 0.3209225820846763,
+          "shuffled": 0.004350408808171938,
+          "learned": {
+            "distance": 30.547748766447366,
+            "probes": 1610,
+            "recoveries": 2398
+          },
+          "previous": {
+            "distance": 30.505782277960527,
+            "probes": 1493,
+            "recoveries": 2385
+          },
+          "frozen": {
+            "distance": 30.548892372532894,
+            "probes": 1554,
+            "recoveries": 2389
+          }
+        }
+      ]
+    },
+    {
+      "seed": 1617,
+      "condition": "slow_down",
+      "transfer": 512,
+      "shuffled_transfer": 512,
+      "halves": [
+        {
+          "short": 0.34095999440628977,
+          "shuffled": 0.010745916300755035,
+          "learned": {
+            "distance": 29.87904759457237,
+            "probes": 1815,
+            "recoveries": 2544
+          },
+          "previous": {
+            "distance": 29.983591180098685,
+            "probes": 1620,
+            "recoveries": 2495
+          },
+          "frozen": {
+            "distance": 30.000038548519736,
+            "probes": 1731,
+            "recoveries": 2510
+          }
+        },
+        {
+          "short": 0.06092534900892325,
+          "shuffled": 0.016785078837349525,
+          "learned": {
+            "distance": 30.670166015625,
+            "probes": 994,
+            "recoveries": 2277
+          },
+          "previous": {
+            "distance": 30.889648437499993,
+            "probes": 948,
+            "recoveries": 2232
+          },
+          "frozen": {
+            "distance": 30.64730674342105,
+            "probes": 1087,
+            "recoveries": 2297
+          }
+        }
+      ]
+    },
+    {
+      "seed": 1618,
+      "condition": "stable",
+      "transfer": 397,
+      "shuffled_transfer": 512,
+      "halves": [
+        {
+          "short": 0.15226092103911573,
+          "shuffled": 0.008570269110574017,
+          "learned": {
+            "distance": 30.58673416940789,
+            "probes": 1570,
+            "recoveries": 2386
+          },
+          "previous": {
+            "distance": 30.473709909539473,
+            "probes": 1579,
+            "recoveries": 2405
+          },
+          "frozen": {
+            "distance": 30.458264802631582,
+            "probes": 1707,
+            "recoveries": 2429
+          }
+        },
+        {
+          "short": 0.39834331718057725,
+          "shuffled": 0.006632276278267537,
+          "learned": {
+            "distance": 30.430085834703945,
+            "probes": 1647,
+            "recoveries": 2426
+          },
+          "previous": {
+            "distance": 30.50307103207237,
+            "probes": 1619,
+            "recoveries": 2410
+          },
+          "frozen": {
+            "distance": 30.517847964638158,
+            "probes": 1574,
+            "recoveries": 2399
+          }
+        }
+      ]
+    },
+    {
+      "seed": 1618,
+      "condition": "variable",
+      "transfer": 444,
+      "shuffled_transfer": 512,
+      "halves": [
+        {
+          "short": 0.34442431890803843,
+          "shuffled": 0.009658314899636783,
+          "learned": {
+            "distance": 30.484529194078945,
+            "probes": 1403,
+            "recoveries": 2375
+          },
+          "previous": {
+            "distance": 30.44284539473684,
+            "probes": 1449,
+            "recoveries": 2389
+          },
+          "frozen": {
+            "distance": 30.558568050986842,
+            "probes": 1402,
+            "recoveries": 2362
+          }
+        },
+        {
+          "short": 0.2631291326957425,
+          "shuffled": 0.0020905930350866827,
+          "learned": {
+            "distance": 30.375616776315788,
+            "probes": 1490,
+            "recoveries": 2410
+          },
+          "previous": {
+            "distance": 30.412443462171055,
+            "probes": 1369,
+            "recoveries": 2383
+          },
+          "frozen": {
+            "distance": 30.371903268914473,
+            "probes": 1450,
+            "recoveries": 2403
+          }
+        }
+      ]
+    },
+    {
+      "seed": 1618,
+      "condition": "speed_up",
+      "transfer": 374,
+      "shuffled_transfer": 512,
+      "halves": [
+        {
+          "short": 0.15226092103911573,
+          "shuffled": 0.009780690425267028,
+          "learned": {
+            "distance": 30.58673416940789,
+            "probes": 1570,
+            "recoveries": 2386
+          },
+          "previous": {
+            "distance": 30.473709909539473,
+            "probes": 1579,
+            "recoveries": 2405
+          },
+          "frozen": {
+            "distance": 30.458264802631582,
+            "probes": 1707,
+            "recoveries": 2429
+          }
+        },
+        {
+          "short": 0.3190584081763032,
+          "shuffled": 0.003143356489518392,
+          "learned": {
+            "distance": 30.31780684621711,
+            "probes": 1533,
+            "recoveries": 2426
+          },
+          "previous": {
+            "distance": 30.44423314144737,
+            "probes": 1363,
+            "recoveries": 2377
+          },
+          "frozen": {
+            "distance": 30.401726973684212,
+            "probes": 1457,
+            "recoveries": 2399
+          }
+        }
+      ]
+    },
+    {
+      "seed": 1618,
+      "condition": "slow_down",
+      "transfer": 328,
+      "shuffled_transfer": 512,
+      "halves": [
+        {
+          "short": 0.34442431890803843,
+          "shuffled": 0.0063594457973586704,
+          "learned": {
+            "distance": 30.484529194078945,
+            "probes": 1403,
+            "recoveries": 2375
+          },
+          "previous": {
+            "distance": 30.44284539473684,
+            "probes": 1449,
+            "recoveries": 2389
+          },
+          "frozen": {
+            "distance": 30.558568050986842,
+            "probes": 1402,
+            "recoveries": 2362
+          }
+        },
+        {
+          "short": 0.36669690136550104,
+          "shuffled": 0.0044170984176154825,
+          "learned": {
+            "distance": 29.899118523848685,
+            "probes": 1714,
+            "recoveries": 2523
+          },
+          "previous": {
+            "distance": 30.221075760690788,
+            "probes": 1562,
+            "recoveries": 2445
+          },
+          "frozen": {
+            "distance": 29.756013569078945,
+            "probes": 1823,
+            "recoveries": 2565
+          }
+        }
+      ]
+    },
+    {
+      "seed": 1619,
+      "condition": "stable",
+      "transfer": 512,
+      "shuffled_transfer": 512,
+      "halves": [
+        {
+          "short": 0.08462822387055988,
+          "shuffled": 0.18181453302737127,
+          "learned": {
+            "distance": 30.982807360197363,
+            "probes": 464,
+            "recoveries": 2142
+          },
+          "previous": {
+            "distance": 30.64256527549342,
+            "probes": 1151,
+            "recoveries": 2310
+          },
+          "frozen": {
+            "distance": 30.583162006578945,
+            "probes": 1054,
+            "recoveries": 2306
+          }
+        },
+        {
+          "short": 0.11305640558898784,
+          "shuffled": 0.002607263702581324,
+          "learned": {
+            "distance": 30.048943770559212,
+            "probes": 1880,
+            "recoveries": 2529
+          },
+          "previous": {
+            "distance": 30.444785670230264,
+            "probes": 1439,
+            "recoveries": 2392
+          },
+          "frozen": {
+            "distance": 30.287687602796055,
+            "probes": 1690,
+            "recoveries": 2459
+          }
+        }
+      ]
+    },
+    {
+      "seed": 1619,
+      "condition": "variable",
+      "transfer": 512,
+      "shuffled_transfer": 512,
+      "halves": [
+        {
+          "short": 0.03861150149354648,
+          "shuffled": 0.018196582300355597,
+          "learned": {
+            "distance": 31.008544921874993,
+            "probes": 559,
+            "recoveries": 2150
+          },
+          "previous": {
+            "distance": 30.94756116365131,
+            "probes": 994,
+            "recoveries": 2231
+          },
+          "frozen": {
+            "distance": 30.853991056743418,
+            "probes": 1138,
+            "recoveries": 2269
+          }
+        },
+        {
+          "short": 0.24673794631441054,
+          "shuffled": 0.007098462461562855,
+          "learned": {
+            "distance": 30.72495631167763,
+            "probes": 1283,
+            "recoveries": 2318
+          },
+          "previous": {
+            "distance": 30.457121196546055,
+            "probes": 1579,
+            "recoveries": 2412
+          },
+          "frozen": {
+            "distance": 30.39978669819079,
+            "probes": 1726,
+            "recoveries": 2445
+          }
+        }
+      ]
+    },
+    {
+      "seed": 1619,
+      "condition": "speed_up",
+      "transfer": 512,
+      "shuffled_transfer": 512,
+      "halves": [
+        {
+          "short": 0.08462822387055988,
+          "shuffled": 0.0996116610633424,
+          "learned": {
+            "distance": 30.982807360197363,
+            "probes": 464,
+            "recoveries": 2142
+          },
+          "previous": {
+            "distance": 30.64256527549342,
+            "probes": 1151,
+            "recoveries": 2310
+          },
+          "frozen": {
+            "distance": 30.583162006578945,
+            "probes": 1054,
+            "recoveries": 2306
+          }
+        },
+        {
+          "short": 0.35121319593782246,
+          "shuffled": 0.009158425999359806,
+          "learned": {
+            "distance": 30.52379728618421,
+            "probes": 1382,
+            "recoveries": 2368
+          },
+          "previous": {
+            "distance": 30.6005859375,
+            "probes": 1564,
+            "recoveries": 2386
+          },
+          "frozen": {
+            "distance": 30.466359991776315,
+            "probes": 1674,
+            "recoveries": 2426
+          }
+        }
+      ]
+    },
+    {
+      "seed": 1619,
+      "condition": "slow_down",
+      "transfer": 512,
+      "shuffled_transfer": 512,
+      "halves": [
+        {
+          "short": 0.03861150149354648,
+          "shuffled": 0.023630114483499817,
+          "learned": {
+            "distance": 31.008544921874993,
+            "probes": 559,
+            "recoveries": 2150
+          },
+          "previous": {
+            "distance": 30.94756116365131,
+            "probes": 994,
+            "recoveries": 2231
+          },
+          "frozen": {
+            "distance": 30.853991056743418,
+            "probes": 1138,
+            "recoveries": 2269
+          }
+        },
+        {
+          "short": 0.12178959088493219,
+          "shuffled": 0.040034832599386824,
+          "learned": {
+            "distance": 30.86198344983552,
+            "probes": 1049,
+            "recoveries": 2258
+          },
+          "previous": {
+            "distance": 30.783665707236842,
+            "probes": 1053,
+            "recoveries": 2271
+          },
+          "frozen": {
+            "distance": 30.811934621710524,
+            "probes": 1005,
+            "recoveries": 2259
+          }
+        }
+      ]
+    },
+    {
+      "seed": 1620,
+      "condition": "stable",
+      "transfer": 512,
+      "shuffled_transfer": 512,
+      "halves": [
+        {
+          "short": 0.2969937795748262,
+          "shuffled": 0.008554830121784315,
+          "learned": {
+            "distance": 30.363898026315788,
+            "probes": 1691,
+            "recoveries": 2443
+          },
+          "previous": {
+            "distance": 30.36669921875,
+            "probes": 1631,
+            "recoveries": 2433
+          },
+          "frozen": {
+            "distance": 30.606728001644736,
+            "probes": 1261,
+            "recoveries": 2333
+          }
+        },
+        {
+          "short": 0.10114188874344932,
+          "shuffled": 0.004840503648635221,
+          "learned": {
+            "distance": 30.088545949835527,
+            "probes": 1848,
+            "recoveries": 2515
+          },
+          "previous": {
+            "distance": 29.958341899671055,
+            "probes": 1754,
+            "recoveries": 2520
+          },
+          "frozen": {
+            "distance": 29.953818873355267,
+            "probes": 1891,
+            "recoveries": 2543
+          }
+        }
+      ]
+    },
+    {
+      "seed": 1620,
+      "condition": "variable",
+      "transfer": 512,
+      "shuffled_transfer": 512,
+      "halves": [
+        {
+          "short": 0.31372478757406663,
+          "shuffled": 0.013416931122636009,
+          "learned": {
+            "distance": 30.615041632401315,
+            "probes": 1424,
+            "recoveries": 2357
+          },
+          "previous": {
+            "distance": 30.58935546875,
+            "probes": 1392,
+            "recoveries": 2356
+          },
+          "frozen": {
+            "distance": 30.739925986842103,
+            "probes": 1395,
+            "recoveries": 2331
+          }
+        },
+        {
+          "short": 0.22904690925941648,
+          "shuffled": 0.005146297220236474,
+          "learned": {
+            "distance": 30.250681023848685,
+            "probes": 1696,
+            "recoveries": 2463
+          },
+          "previous": {
+            "distance": 30.143194901315788,
+            "probes": 1595,
+            "recoveries": 2463
+          },
+          "frozen": {
+            "distance": 30.164743523848685,
+            "probes": 1741,
+            "recoveries": 2484
+          }
+        }
+      ]
+    },
+    {
+      "seed": 1620,
+      "condition": "speed_up",
+      "transfer": 512,
+      "shuffled_transfer": 512,
+      "halves": [
+        {
+          "short": 0.2969937795748262,
+          "shuffled": 0.014862223706955445,
+          "learned": {
+            "distance": 30.363898026315788,
+            "probes": 1691,
+            "recoveries": 2443
+          },
+          "previous": {
+            "distance": 30.36669921875,
+            "probes": 1631,
+            "recoveries": 2433
+          },
+          "frozen": {
+            "distance": 30.606728001644736,
+            "probes": 1261,
+            "recoveries": 2333
+          }
+        },
+        {
+          "short": 0.22956513090032432,
+          "shuffled": 0.004037463662943578,
+          "learned": {
+            "distance": 30.16551449424342,
+            "probes": 1730,
+            "recoveries": 2483
+          },
+          "previous": {
+            "distance": 30.163060238486842,
+            "probes": 1628,
+            "recoveries": 2466
+          },
+          "frozen": {
+            "distance": 30.180368523848685,
+            "probes": 1727,
+            "recoveries": 2480
+          }
+        }
+      ]
+    },
+    {
+      "seed": 1620,
+      "condition": "slow_down",
+      "transfer": 512,
+      "shuffled_transfer": 512,
+      "halves": [
+        {
+          "short": 0.31372478757406663,
+          "shuffled": 0.008984211772348566,
+          "learned": {
+            "distance": 30.615041632401315,
+            "probes": 1424,
+            "recoveries": 2357
+          },
+          "previous": {
+            "distance": 30.58935546875,
+            "probes": 1392,
+            "recoveries": 2356
+          },
+          "frozen": {
+            "distance": 30.739925986842103,
+            "probes": 1395,
+            "recoveries": 2331
+          }
+        },
+        {
+          "short": 0.19938306169177095,
+          "shuffled": 0.004263068967069713,
+          "learned": {
+            "distance": 30.256617495888158,
+            "probes": 1630,
+            "recoveries": 2451
+          },
+          "previous": {
+            "distance": 30.312859786184212,
+            "probes": 1406,
+            "recoveries": 2406
+          },
+          "frozen": {
+            "distance": 30.301642166940788,
+            "probes": 1587,
+            "recoveries": 2436
+          }
+        }
+      ]
+    },
+    {
+      "seed": 1621,
+      "condition": "stable",
+      "transfer": 205,
+      "shuffled_transfer": 512,
+      "halves": [
+        {
+          "short": 0.4731288434680374,
+          "shuffled": 0.009984677239319156,
+          "learned": {
+            "distance": 30.356779399671055,
+            "probes": 1529,
+            "recoveries": 2419
+          },
+          "previous": {
+            "distance": 30.17997018914474,
+            "probes": 1685,
+            "recoveries": 2475
+          },
+          "frozen": {
+            "distance": 30.197047183388158,
+            "probes": 1741,
+            "recoveries": 2480
+          }
+        },
+        {
+          "short": 0.47565754485037004,
+          "shuffled": 0.0065156412707566055,
+          "learned": {
+            "distance": 30.409308182565788,
+            "probes": 1558,
+            "recoveries": 2414
+          },
+          "previous": {
+            "distance": 30.484619140625,
+            "probes": 1581,
+            "recoveries": 2406
+          },
+          "frozen": {
+            "distance": 30.35936215049342,
+            "probes": 1657,
+            "recoveries": 2438
+          }
+        }
+      ]
+    },
+    {
+      "seed": 1621,
+      "condition": "variable",
+      "transfer": 73,
+      "shuffled_transfer": 512,
+      "halves": [
+        {
+          "short": 0.3797872242642796,
+          "shuffled": 0.009479574500486677,
+          "learned": {
+            "distance": 30.476395456414473,
+            "probes": 1469,
+            "recoveries": 2388
+          },
+          "previous": {
+            "distance": 30.43086965460526,
+            "probes": 1406,
+            "recoveries": 2386
+          },
+          "frozen": {
+            "distance": 30.542339124177627,
+            "probes": 1374,
+            "recoveries": 2363
+          }
+        },
+        {
+          "short": 0.7085851001432691,
+          "shuffled": 0.003936535555120085,
+          "learned": {
+            "distance": 30.42015316611842,
+            "probes": 1552,
+            "recoveries": 2410
+          },
+          "previous": {
+            "distance": 30.58119603207237,
+            "probes": 1548,
+            "recoveries": 2383
+          },
+          "frozen": {
+            "distance": 30.428466796875,
+            "probes": 1597,
+            "recoveries": 2416
+          }
+        }
+      ]
+    },
+    {
+      "seed": 1621,
+      "condition": "speed_up",
+      "transfer": 75,
+      "shuffled_transfer": 512,
+      "halves": [
+        {
+          "short": 0.4731288434680374,
+          "shuffled": 0.011794090969266521,
+          "learned": {
+            "distance": 30.356779399671055,
+            "probes": 1529,
+            "recoveries": 2419
+          },
+          "previous": {
+            "distance": 30.17997018914474,
+            "probes": 1685,
+            "recoveries": 2475
+          },
+          "frozen": {
+            "distance": 30.197047183388158,
+            "probes": 1741,
+            "recoveries": 2480
+          }
+        },
+        {
+          "short": 0.7380956216635612,
+          "shuffled": 0.00434000431602148,
+          "learned": {
+            "distance": 30.622288754111842,
+            "probes": 1381,
+            "recoveries": 2348
+          },
+          "previous": {
+            "distance": 30.570466694078945,
+            "probes": 1496,
+            "recoveries": 2376
+          },
+          "frozen": {
+            "distance": 30.45631167763158,
+            "probes": 1544,
+            "recoveries": 2402
+          }
+        }
+      ]
+    },
+    {
+      "seed": 1621,
+      "condition": "slow_down",
+      "transfer": 512,
+      "shuffled_transfer": 512,
+      "halves": [
+        {
+          "short": 0.3797872242642796,
+          "shuffled": 0.010344041418290019,
+          "learned": {
+            "distance": 30.476395456414473,
+            "probes": 1469,
+            "recoveries": 2388
+          },
+          "previous": {
+            "distance": 30.43086965460526,
+            "probes": 1406,
+            "recoveries": 2386
+          },
+          "frozen": {
+            "distance": 30.542339124177627,
+            "probes": 1374,
+            "recoveries": 2363
+          }
+        },
+        {
+          "short": 0.370257371434772,
+          "shuffled": 0.005807104117192609,
+          "learned": {
+            "distance": 30.385934930098685,
+            "probes": 1909,
+            "recoveries": 2476
+          },
+          "previous": {
+            "distance": 30.136320415296055,
+            "probes": 1882,
+            "recoveries": 2513
+          },
+          "frozen": {
+            "distance": 30.46422697368421,
+            "probes": 1906,
+            "recoveries": 2462
+          }
+        }
+      ]
+    },
+    {
+      "seed": 1622,
+      "condition": "stable",
+      "transfer": 512,
+      "shuffled_transfer": 512,
+      "halves": [
+        {
+          "short": 0.12155214820777792,
+          "shuffled": 0.1738729409900099,
+          "learned": {
+            "distance": 30.829050164473678,
+            "probes": 145,
+            "recoveries": 2111
+          },
+          "previous": {
+            "distance": 30.88995682565789,
+            "probes": 654,
+            "recoveries": 2184
+          },
+          "frozen": {
+            "distance": 30.87018143503289,
+            "probes": 54,
+            "recoveries": 2089
+          }
+        },
+        {
+          "short": 0.3298666014563697,
+          "shuffled": 0.017399049048525957,
+          "learned": {
+            "distance": 30.153063322368418,
+            "probes": 1616,
+            "recoveries": 2466
+          },
+          "previous": {
+            "distance": 30.181075246710527,
+            "probes": 1464,
+            "recoveries": 2436
+          },
+          "frozen": {
+            "distance": 30.046746504934212,
+            "probes": 1687,
+            "recoveries": 2495
+          }
+        }
+      ]
+    },
+    {
+      "seed": 1622,
+      "condition": "variable",
+      "transfer": 512,
+      "shuffled_transfer": 512,
+      "halves": [
+        {
+          "short": 0.33451728909022127,
+          "shuffled": 0.008323014498135184,
+          "learned": {
+            "distance": 29.989142166940788,
+            "probes": 1764,
+            "recoveries": 2517
+          },
+          "previous": {
+            "distance": 29.946160567434212,
+            "probes": 1683,
+            "recoveries": 2511
+          },
+          "frozen": {
+            "distance": 30.210513466282894,
+            "probes": 1661,
+            "recoveries": 2464
+          }
+        },
+        {
+          "short": 0.2954524269110615,
+          "shuffled": 0.005592670553538402,
+          "learned": {
+            "distance": 30.109118009868425,
+            "probes": 1926,
+            "recoveries": 2524
+          },
+          "previous": {
+            "distance": 30.0556640625,
+            "probes": 1831,
+            "recoveries": 2517
+          },
+          "frozen": {
+            "distance": 30.03924239309211,
+            "probes": 2019,
+            "recoveries": 2551
+          }
+        }
+      ]
+    },
+    {
+      "seed": 1622,
+      "condition": "speed_up",
+      "transfer": 512,
+      "shuffled_transfer": 512,
+      "halves": [
+        {
+          "short": 0.12155214820777792,
+          "shuffled": 0.2233756199280499,
+          "learned": {
+            "distance": 30.829050164473678,
+            "probes": 145,
+            "recoveries": 2111
+          },
+          "previous": {
+            "distance": 30.88995682565789,
+            "probes": 654,
+            "recoveries": 2184
+          },
+          "frozen": {
+            "distance": 30.87018143503289,
+            "probes": 54,
+            "recoveries": 2089
+          }
+        },
+        {
+          "short": 0.2901311934709282,
+          "shuffled": 0.008928336889165132,
+          "learned": {
+            "distance": 30.143310546875,
+            "probes": 1846,
+            "recoveries": 2505
+          },
+          "previous": {
+            "distance": 30.082712273848685,
+            "probes": 1810,
+            "recoveries": 2509
+          },
+          "frozen": {
+            "distance": 30.127197265625,
+            "probes": 1933,
+            "recoveries": 2522
+          }
+        }
+      ]
+    },
+    {
+      "seed": 1622,
+      "condition": "slow_down",
+      "transfer": 512,
+      "shuffled_transfer": 512,
+      "halves": [
+        {
+          "short": 0.33451728909022127,
+          "shuffled": 0.01043130809227575,
+          "learned": {
+            "distance": 29.989142166940788,
+            "probes": 1764,
+            "recoveries": 2517
+          },
+          "previous": {
+            "distance": 29.946160567434212,
+            "probes": 1683,
+            "recoveries": 2511
+          },
+          "frozen": {
+            "distance": 30.210513466282894,
+            "probes": 1661,
+            "recoveries": 2464
+          }
+        },
+        {
+          "short": 0.35613298220818435,
+          "shuffled": 0.005988448528422992,
+          "learned": {
+            "distance": 29.75146484375,
+            "probes": 1930,
+            "recoveries": 2584
+          },
+          "previous": {
+            "distance": 29.71683542351974,
+            "probes": 1932,
+            "recoveries": 2591
+          },
+          "frozen": {
+            "distance": 30.14027806332237,
+            "probes": 1464,
+            "recoveries": 2443
+          }
+        }
+      ]
+    },
+    {
+      "seed": 1623,
+      "condition": "stable",
+      "transfer": 512,
+      "shuffled_transfer": 512,
+      "halves": [
+        {
+          "short": 0.36669320897736396,
+          "shuffled": 0.012814753912720455,
+          "learned": {
+            "distance": 30.448512027138158,
+            "probes": 1304,
+            "recoveries": 2363
+          },
+          "previous": {
+            "distance": 30.627235814144736,
+            "probes": 1189,
+            "recoveries": 2315
+          },
+          "frozen": {
+            "distance": 30.455373663651315,
+            "probes": 1456,
+            "recoveries": 2387
+          }
+        },
+        {
+          "short": 0.04653777653364428,
+          "shuffled": 0.11187570876674037,
+          "learned": {
+            "distance": 30.794022409539465,
+            "probes": 74,
+            "recoveries": 2104
+          },
+          "previous": {
+            "distance": 31.108629728618414,
+            "probes": 150,
+            "recoveries": 2062
+          },
+          "frozen": {
+            "distance": 30.87846936677631,
+            "probes": 93,
+            "recoveries": 2093
+          }
+        }
+      ]
+    },
+    {
+      "seed": 1623,
+      "condition": "variable",
+      "transfer": 90,
+      "shuffled_transfer": 512,
+      "halves": [
+        {
+          "short": 0.382424184907988,
+          "shuffled": 0.017752838460092797,
+          "learned": {
+            "distance": 30.61762438322368,
+            "probes": 1001,
+            "recoveries": 2287
+          },
+          "previous": {
+            "distance": 30.503931949013158,
+            "probes": 1264,
+            "recoveries": 2348
+          },
+          "frozen": {
+            "distance": 30.264584189967103,
+            "probes": 1527,
+            "recoveries": 2432
+          }
+        },
+        {
+          "short": 0.4866614761182594,
+          "shuffled": 0.00614152879651827,
+          "learned": {
+            "distance": 30.105455900493425,
+            "probes": 1493,
+            "recoveries": 2450
+          },
+          "previous": {
+            "distance": 30.189016241776315,
+            "probes": 1346,
+            "recoveries": 2412
+          },
+          "frozen": {
+            "distance": 30.273990028782897,
+            "probes": 1505,
+            "recoveries": 2424
+          }
+        }
+      ]
+    },
+    {
+      "seed": 1623,
+      "condition": "speed_up",
+      "transfer": 170,
+      "shuffled_transfer": 512,
+      "halves": [
+        {
+          "short": 0.36669320897736396,
+          "shuffled": 0.009019468193704076,
+          "learned": {
+            "distance": 30.448512027138158,
+            "probes": 1304,
+            "recoveries": 2363
+          },
+          "previous": {
+            "distance": 30.627235814144736,
+            "probes": 1189,
+            "recoveries": 2315
+          },
+          "frozen": {
+            "distance": 30.455373663651315,
+            "probes": 1456,
+            "recoveries": 2387
+          }
+        },
+        {
+          "short": 0.3688436082523938,
+          "shuffled": 0.004507734243088051,
+          "learned": {
+            "distance": 30.290334601151315,
+            "probes": 1576,
+            "recoveries": 2433
+          },
+          "previous": {
+            "distance": 30.21490799753289,
+            "probes": 1378,
+            "recoveries": 2413
+          },
+          "frozen": {
+            "distance": 30.19556949013158,
+            "probes": 1541,
+            "recoveries": 2443
+          }
+        }
+      ]
+    },
+    {
+      "seed": 1623,
+      "condition": "slow_down",
+      "transfer": 512,
+      "shuffled_transfer": 512,
+      "halves": [
+        {
+          "short": 0.382424184907988,
+          "shuffled": 0.018762637067618625,
+          "learned": {
+            "distance": 30.61762438322368,
+            "probes": 1001,
+            "recoveries": 2287
+          },
+          "previous": {
+            "distance": 30.503931949013158,
+            "probes": 1264,
+            "recoveries": 2348
+          },
+          "frozen": {
+            "distance": 30.264584189967103,
+            "probes": 1527,
+            "recoveries": 2432
+          }
+        },
+        {
+          "short": 0.012689858048619697,
+          "shuffled": 0.017204974313935993,
+          "learned": {
+            "distance": 30.78189247532894,
+            "probes": 24,
+            "recoveries": 2098
+          },
+          "previous": {
+            "distance": 31.064106188322363,
+            "probes": 155,
+            "recoveries": 2070
+          },
+          "frozen": {
+            "distance": 30.802618729440784,
+            "probes": 42,
+            "recoveries": 2097
+          }
+        }
+      ]
+    },
+    {
+      "seed": 1624,
+      "condition": "stable",
+      "transfer": 512,
+      "shuffled_transfer": 512,
+      "halves": [
+        {
+          "short": 0.12663700432943079,
+          "shuffled": 0.007782240968726018,
+          "learned": {
+            "distance": 30.177785773026315,
+            "probes": 1750,
+            "recoveries": 2484
+          },
+          "previous": {
+            "distance": 30.081838507401315,
+            "probes": 1701,
+            "recoveries": 2492
+          },
+          "frozen": {
+            "distance": 30.159539473684212,
+            "probes": 1707,
+            "recoveries": 2479
+          }
+        },
+        {
+          "short": 0.07872983198551145,
+          "shuffled": 0.004080346002955425,
+          "learned": {
+            "distance": 29.48613538240132,
+            "probes": 2312,
+            "recoveries": 2691
+          },
+          "previous": {
+            "distance": 29.59414833470395,
+            "probes": 2124,
+            "recoveries": 2643
+          },
+          "frozen": {
+            "distance": 29.600303248355267,
+            "probes": 2215,
+            "recoveries": 2657
+          }
+        }
+      ]
+    },
+    {
+      "seed": 1624,
+      "condition": "variable",
+      "transfer": 512,
+      "shuffled_transfer": 512,
+      "halves": [
+        {
+          "short": 0.42740551915649305,
+          "shuffled": 0.010660935853569316,
+          "learned": {
+            "distance": 30.400429173519736,
+            "probes": 1324,
+            "recoveries": 2375
+          },
+          "previous": {
+            "distance": 30.37782689144737,
+            "probes": 1350,
+            "recoveries": 2384
+          },
+          "frozen": {
+            "distance": 30.279579564144736,
+            "probes": 1496,
+            "recoveries": 2424
+          }
+        },
+        {
+          "short": 0.1690484736248544,
+          "shuffled": 0.004622687437012218,
+          "learned": {
+            "distance": 29.632247121710527,
+            "probes": 2120,
+            "recoveries": 2636
+          },
+          "previous": {
+            "distance": 29.60404245476974,
+            "probes": 2023,
+            "recoveries": 2624
+          },
+          "frozen": {
+            "distance": 29.573075143914473,
+            "probes": 2133,
+            "recoveries": 2648
+          }
+        }
+      ]
+    },
+    {
+      "seed": 1624,
+      "condition": "speed_up",
+      "transfer": 512,
+      "shuffled_transfer": 512,
+      "halves": [
+        {
+          "short": 0.12663700432943079,
+          "shuffled": 0.006191541957521865,
+          "learned": {
+            "distance": 30.177785773026315,
+            "probes": 1750,
+            "recoveries": 2484
+          },
+          "previous": {
+            "distance": 30.081838507401315,
+            "probes": 1701,
+            "recoveries": 2492
+          },
+          "frozen": {
+            "distance": 30.159539473684212,
+            "probes": 1707,
+            "recoveries": 2479
+          }
+        },
+        {
+          "short": 0.08958684575892834,
+          "shuffled": 0.004291589419164127,
+          "learned": {
+            "distance": 29.529181229440795,
+            "probes": 2170,
+            "recoveries": 2661
+          },
+          "previous": {
+            "distance": 29.60404245476974,
+            "probes": 2023,
+            "recoveries": 2624
+          },
+          "frozen": {
+            "distance": 29.573075143914473,
+            "probes": 2133,
+            "recoveries": 2648
+          }
+        }
+      ]
+    },
+    {
+      "seed": 1624,
+      "condition": "slow_down",
+      "transfer": 512,
+      "shuffled_transfer": 512,
+      "halves": [
+        {
+          "short": 0.42740551915649305,
+          "shuffled": 0.008486170892083436,
+          "learned": {
+            "distance": 30.400429173519736,
+            "probes": 1324,
+            "recoveries": 2375
+          },
+          "previous": {
+            "distance": 30.37782689144737,
+            "probes": 1350,
+            "recoveries": 2384
+          },
+          "frozen": {
+            "distance": 30.279579564144736,
+            "probes": 1496,
+            "recoveries": 2424
+          }
+        },
+        {
+          "short": 0.13641619497555513,
+          "shuffled": 0.004569581471280606,
+          "learned": {
+            "distance": 29.567871093750004,
+            "probes": 2216,
+            "recoveries": 2662
+          },
+          "previous": {
+            "distance": 29.59414833470395,
+            "probes": 2124,
+            "recoveries": 2643
+          },
+          "frozen": {
+            "distance": 29.600303248355267,
+            "probes": 2215,
+            "recoveries": 2657
+          }
+        }
+      ]
+    },
+    {
+      "seed": 1625,
+      "condition": "stable",
+      "transfer": 512,
+      "shuffled_transfer": 512,
+      "halves": [
+        {
+          "short": 0.22060725790925778,
+          "shuffled": 0.008514223123704784,
+          "learned": {
+            "distance": 30.196173416940788,
+            "probes": 1836,
+            "recoveries": 2497
+          },
+          "previous": {
+            "distance": 30.23153525904605,
+            "probes": 1661,
+            "recoveries": 2462
+          },
+          "frozen": {
+            "distance": 30.077880859375,
+            "probes": 1890,
+            "recoveries": 2525
+          }
+        },
+        {
+          "short": 0.12199621712276283,
+          "shuffled": 0.0038749267447218795,
+          "learned": {
+            "distance": 29.828369140625,
+            "probes": 1933,
+            "recoveries": 2572
+          },
+          "previous": {
+            "distance": 29.958033511513158,
+            "probes": 1714,
+            "recoveries": 2514
+          },
+          "frozen": {
+            "distance": 29.804636101973685,
+            "probes": 1941,
+            "recoveries": 2577
+          }
+        }
+      ]
+    },
+    {
+      "seed": 1625,
+      "condition": "variable",
+      "transfer": 78,
+      "shuffled_transfer": 512,
+      "halves": [
+        {
+          "short": 0.3066185871807874,
+          "shuffled": 0.01333664135726544,
+          "learned": {
+            "distance": 30.881656044407894,
+            "probes": 954,
+            "recoveries": 2236
+          },
+          "previous": {
+            "distance": 30.829756887335527,
+            "probes": 1133,
+            "recoveries": 2274
+          },
+          "frozen": {
+            "distance": 30.805548416940788,
+            "probes": 1134,
+            "recoveries": 2277
+          }
+        },
+        {
+          "short": 0.5954019805087813,
+          "shuffled": 0.0035033970902283718,
+          "learned": {
+            "distance": 30.334164268092103,
+            "probes": 1635,
+            "recoveries": 2439
+          },
+          "previous": {
+            "distance": 30.23964329769737,
+            "probes": 1522,
+            "recoveries": 2436
+          },
+          "frozen": {
+            "distance": 30.273026315789473,
+            "probes": 1628,
+            "recoveries": 2448
+          }
+        }
+      ]
+    },
+    {
+      "seed": 1625,
+      "condition": "speed_up",
+      "transfer": 78,
+      "shuffled_transfer": 512,
+      "halves": [
+        {
+          "short": 0.22060725790925778,
+          "shuffled": 0.010612304257153468,
+          "learned": {
+            "distance": 30.196173416940788,
+            "probes": 1836,
+            "recoveries": 2497
+          },
+          "previous": {
+            "distance": 30.23153525904605,
+            "probes": 1661,
+            "recoveries": 2462
+          },
+          "frozen": {
+            "distance": 30.077880859375,
+            "probes": 1890,
+            "recoveries": 2525
+          }
+        },
+        {
+          "short": 0.587928680360958,
+          "shuffled": 0.003343658121403077,
+          "learned": {
+            "distance": 30.319824218749996,
+            "probes": 1599,
+            "recoveries": 2435
+          },
+          "previous": {
+            "distance": 30.22119140625,
+            "probes": 1540,
+            "recoveries": 2442
+          },
+          "frozen": {
+            "distance": 30.232293379934212,
+            "probes": 1670,
+            "recoveries": 2462
+          }
+        }
+      ]
+    },
+    {
+      "seed": 1625,
+      "condition": "slow_down",
+      "transfer": 512,
+      "shuffled_transfer": 512,
+      "halves": [
+        {
+          "short": 0.3066185871807874,
+          "shuffled": 0.012360290958790494,
+          "learned": {
+            "distance": 30.881656044407894,
+            "probes": 954,
+            "recoveries": 2236
+          },
+          "previous": {
+            "distance": 30.829756887335527,
+            "probes": 1133,
+            "recoveries": 2274
+          },
+          "frozen": {
+            "distance": 30.805548416940788,
+            "probes": 1134,
+            "recoveries": 2277
+          }
+        },
+        {
+          "short": 0.30102590780909433,
+          "shuffled": 0.009335128275112141,
+          "learned": {
+            "distance": 30.65141858552631,
+            "probes": 850,
+            "recoveries": 2256
+          },
+          "previous": {
+            "distance": 30.830065275493418,
+            "probes": 897,
+            "recoveries": 2234
+          },
+          "frozen": {
+            "distance": 30.75495990953947,
+            "probes": 851,
+            "recoveries": 2239
+          }
+        }
+      ]
+    },
+    {
+      "seed": 1626,
+      "condition": "stable",
+      "transfer": 512,
+      "shuffled_transfer": 512,
+      "halves": [
+        {
+          "short": 0.2676179270393715,
+          "shuffled": 0.025055400475927435,
+          "learned": {
+            "distance": 30.75397049753289,
+            "probes": 826,
+            "recoveries": 2237
+          },
+          "previous": {
+            "distance": 30.434313322368418,
+            "probes": 1225,
+            "recoveries": 2355
+          },
+          "frozen": {
+            "distance": 30.491737767269733,
+            "probes": 1051,
+            "recoveries": 2318
+          }
+        },
+        {
+          "short": 0.09252869737498576,
+          "shuffled": 0.0022886766401912784,
+          "learned": {
+            "distance": 30.87763414884868,
+            "probes": 793,
+            "recoveries": 2210
+          },
+          "previous": {
+            "distance": 30.666234066611835,
+            "probes": 1015,
+            "recoveries": 2280
+          },
+          "frozen": {
+            "distance": 30.915373149671048,
+            "probes": 838,
+            "recoveries": 2210
+          }
+        }
+      ]
+    },
+    {
+      "seed": 1626,
+      "condition": "variable",
+      "transfer": 69,
+      "shuffled_transfer": 512,
+      "halves": [
+        {
+          "short": 0.5537593111593818,
+          "shuffled": 0.007901273532275835,
+          "learned": {
+            "distance": 30.381617495888158,
+            "probes": 1394,
+            "recoveries": 2391
+          },
+          "previous": {
+            "distance": 30.349686472039473,
+            "probes": 1359,
+            "recoveries": 2391
+          },
+          "frozen": {
+            "distance": 30.30908203125,
+            "probes": 1545,
+            "recoveries": 2429
+          }
+        },
+        {
+          "short": 0.6435488155834485,
+          "shuffled": 0.007290032471615318,
+          "learned": {
+            "distance": 30.673416940789473,
+            "probes": 1199,
+            "recoveries": 2309
+          },
+          "previous": {
+            "distance": 30.74227744654605,
+            "probes": 1139,
+            "recoveries": 2288
+          },
+          "frozen": {
+            "distance": 30.745271381578945,
+            "probes": 1119,
+            "recoveries": 2283
+          }
+        }
+      ]
+    },
+    {
+      "seed": 1626,
+      "condition": "speed_up",
+      "transfer": 109,
+      "shuffled_transfer": 512,
+      "halves": [
+        {
+          "short": 0.2676179270393715,
+          "shuffled": 0.023830062895256528,
+          "learned": {
+            "distance": 30.75397049753289,
+            "probes": 826,
+            "recoveries": 2237
+          },
+          "previous": {
+            "distance": 30.434313322368418,
+            "probes": 1225,
+            "recoveries": 2355
+          },
+          "frozen": {
+            "distance": 30.491737767269733,
+            "probes": 1051,
+            "recoveries": 2318
+          }
+        },
+        {
+          "short": 0.4455224830332206,
+          "shuffled": 0.006978587819422406,
+          "learned": {
+            "distance": 30.862985711348685,
+            "probes": 1085,
+            "recoveries": 2258
+          },
+          "previous": {
+            "distance": 30.878674958881575,
+            "probes": 1065,
+            "recoveries": 2253
+          },
+          "frozen": {
+            "distance": 30.864784642269733,
+            "probes": 1097,
+            "recoveries": 2260
+          }
+        }
+      ]
+    },
+    {
+      "seed": 1626,
+      "condition": "slow_down",
+      "transfer": 512,
+      "shuffled_transfer": 512,
+      "halves": [
+        {
+          "short": 0.5537593111593818,
+          "shuffled": 0.009386450989537203,
+          "learned": {
+            "distance": 30.381617495888158,
+            "probes": 1394,
+            "recoveries": 2391
+          },
+          "previous": {
+            "distance": 30.349686472039473,
+            "probes": 1359,
+            "recoveries": 2391
+          },
+          "frozen": {
+            "distance": 30.30908203125,
+            "probes": 1545,
+            "recoveries": 2429
+          }
+        },
+        {
+          "short": 0.143653180455023,
+          "shuffled": 0.0030984874844795845,
+          "learned": {
+            "distance": 30.883172286184205,
+            "probes": 635,
+            "recoveries": 2183
+          },
+          "previous": {
+            "distance": 30.788856907894736,
+            "probes": 921,
+            "recoveries": 2245
+          },
+          "frozen": {
+            "distance": 31.02775493421052,
+            "probes": 150,
+            "recoveries": 2080
+          }
+        }
+      ]
+    },
+    {
+      "seed": 1627,
+      "condition": "stable",
+      "transfer": 457,
+      "shuffled_transfer": 512,
+      "halves": [
+        {
+          "short": 0.049911559709338416,
+          "shuffled": 0.14259933236124073,
+          "learned": {
+            "distance": 31.36197060032894,
+            "probes": 29,
+            "recoveries": 2007
+          },
+          "previous": {
+            "distance": 31.205232319078945,
+            "probes": 718,
+            "recoveries": 2144
+          },
+          "frozen": {
+            "distance": 30.951300370065788,
+            "probes": 796,
+            "recoveries": 2200
+          }
+        },
+        {
+          "short": 0.4099913770893251,
+          "shuffled": 0.009996746919264984,
+          "learned": {
+            "distance": 30.548648231907897,
+            "probes": 1556,
+            "recoveries": 2392
+          },
+          "previous": {
+            "distance": 30.76220703125,
+            "probes": 1327,
+            "recoveries": 2319
+          },
+          "frozen": {
+            "distance": 30.60409385279605,
+            "probes": 1497,
+            "recoveries": 2372
+          }
+        }
+      ]
+    },
+    {
+      "seed": 1627,
+      "condition": "variable",
+      "transfer": 512,
+      "shuffled_transfer": 512,
+      "halves": [
+        {
+          "short": 0.2977596939832356,
+          "shuffled": 0.007574153432390493,
+          "learned": {
+            "distance": 30.300472861842106,
+            "probes": 1793,
+            "recoveries": 2473
+          },
+          "previous": {
+            "distance": 30.448460629111842,
+            "probes": 1628,
+            "recoveries": 2421
+          },
+          "frozen": {
+            "distance": 30.298057154605264,
+            "probes": 1779,
+            "recoveries": 2471
+          }
+        },
+        {
+          "short": 0.2533729047340455,
+          "shuffled": 0.001673956957045581,
+          "learned": {
+            "distance": 30.479736328125,
+            "probes": 1521,
+            "recoveries": 2398
+          },
+          "previous": {
+            "distance": 30.43980006167763,
+            "probes": 1622,
+            "recoveries": 2421
+          },
+          "frozen": {
+            "distance": 30.407624897203945,
+            "probes": 1712,
+            "recoveries": 2441
+          }
+        }
+      ]
+    },
+    {
+      "seed": 1627,
+      "condition": "speed_up",
+      "transfer": 99,
+      "shuffled_transfer": 512,
+      "halves": [
+        {
+          "short": 0.049911559709338416,
+          "shuffled": 0.2744095867137194,
+          "learned": {
+            "distance": 31.36197060032894,
+            "probes": 29,
+            "recoveries": 2007
+          },
+          "previous": {
+            "distance": 31.205232319078945,
+            "probes": 718,
+            "recoveries": 2144
+          },
+          "frozen": {
+            "distance": 30.951300370065788,
+            "probes": 796,
+            "recoveries": 2200
+          }
+        },
+        {
+          "short": 0.5104797777338483,
+          "shuffled": 0.006368707901860663,
+          "learned": {
+            "distance": 30.262772409539473,
+            "probes": 1744,
+            "recoveries": 2470
+          },
+          "previous": {
+            "distance": 30.468955592105264,
+            "probes": 1574,
+            "recoveries": 2408
+          },
+          "frozen": {
+            "distance": 30.548879523026315,
+            "probes": 1549,
+            "recoveries": 2391
+          }
+        }
+      ]
+    },
+    {
+      "seed": 1627,
+      "condition": "slow_down",
+      "transfer": 512,
+      "shuffled_transfer": 512,
+      "halves": [
+        {
+          "short": 0.2977596939832356,
+          "shuffled": 0.00804175986752156,
+          "learned": {
+            "distance": 30.300472861842106,
+            "probes": 1793,
+            "recoveries": 2473
+          },
+          "previous": {
+            "distance": 30.448460629111842,
+            "probes": 1628,
+            "recoveries": 2421
+          },
+          "frozen": {
+            "distance": 30.298057154605264,
+            "probes": 1779,
+            "recoveries": 2471
+          }
+        },
+        {
+          "short": 0.19688513774253863,
+          "shuffled": 0.0033809497101592975,
+          "learned": {
+            "distance": 30.241647820723685,
+            "probes": 1871,
+            "recoveries": 2493
+          },
+          "previous": {
+            "distance": 30.121132298519736,
+            "probes": 1791,
+            "recoveries": 2500
+          },
+          "frozen": {
+            "distance": 30.263427734375,
+            "probes": 1806,
+            "recoveries": 2479
+          }
+        }
+      ]
+    },
+    {
+      "seed": 1628,
+      "condition": "stable",
+      "transfer": 512,
+      "shuffled_transfer": 512,
+      "halves": [
+        {
+          "short": 0.2420217049469894,
+          "shuffled": 0.037279593107970035,
+          "learned": {
+            "distance": 31.046052631578945,
+            "probes": 329,
+            "recoveries": 2107
+          },
+          "previous": {
+            "distance": 31.10762746710526,
+            "probes": 489,
+            "recoveries": 2121
+          },
+          "frozen": {
+            "distance": 31.06868061266447,
+            "probes": 234,
+            "recoveries": 2087
+          }
+        },
+        {
+          "short": 0.027404521331554604,
+          "shuffled": 0.03130939370886408,
+          "learned": {
+            "distance": 31.079705489309205,
+            "probes": 10,
+            "recoveries": 2049
+          },
+          "previous": {
+            "distance": 31.382761101973678,
+            "probes": 201,
+            "recoveries": 2027
+          },
+          "frozen": {
+            "distance": 31.092657791940784,
+            "probes": 24,
+            "recoveries": 2049
+          }
+        }
+      ]
+    },
+    {
+      "seed": 1628,
+      "condition": "variable",
+      "transfer": 106,
+      "shuffled_transfer": 512,
+      "halves": [
+        {
+          "short": 0.34691549621167733,
+          "shuffled": 0.009164504200276216,
+          "learned": {
+            "distance": 30.47203947368421,
+            "probes": 1539,
+            "recoveries": 2399
+          },
+          "previous": {
+            "distance": 30.75331517269737,
+            "probes": 1290,
+            "recoveries": 2312
+          },
+          "frozen": {
+            "distance": 30.38213147615131,
+            "probes": 1544,
+            "recoveries": 2415
+          }
+        },
+        {
+          "short": 0.5249245015997623,
+          "shuffled": 0.003985418692724213,
+          "learned": {
+            "distance": 30.514378597861842,
+            "probes": 1423,
+            "recoveries": 2374
+          },
+          "previous": {
+            "distance": 30.509174547697363,
+            "probes": 1314,
+            "recoveries": 2356
+          },
+          "frozen": {
+            "distance": 30.383249383223685,
+            "probes": 1529,
+            "recoveries": 2413
+          }
+        }
+      ]
+    },
+    {
+      "seed": 1628,
+      "condition": "speed_up",
+      "transfer": 140,
+      "shuffled_transfer": 512,
+      "halves": [
+        {
+          "short": 0.2420217049469894,
+          "shuffled": 0.22391559273963604,
+          "learned": {
+            "distance": 31.046052631578945,
+            "probes": 329,
+            "recoveries": 2107
+          },
+          "previous": {
+            "distance": 31.10762746710526,
+            "probes": 489,
+            "recoveries": 2121
+          },
+          "frozen": {
+            "distance": 31.06868061266447,
+            "probes": 234,
+            "recoveries": 2087
+          }
+        },
+        {
+          "short": 0.4805271549243762,
+          "shuffled": 0.007339970349532904,
+          "learned": {
+            "distance": 30.619873046875,
+            "probes": 1345,
+            "recoveries": 2344
+          },
+          "previous": {
+            "distance": 30.485634251644733,
+            "probes": 1292,
+            "recoveries": 2356
+          },
+          "frozen": {
+            "distance": 30.55625513980263,
+            "probes": 1414,
+            "recoveries": 2366
+          }
+        }
+      ]
+    },
+    {
+      "seed": 1628,
+      "condition": "slow_down",
+      "transfer": 512,
+      "shuffled_transfer": 512,
+      "halves": [
+        {
+          "short": 0.34691549621167733,
+          "shuffled": 0.008179411810638932,
+          "learned": {
+            "distance": 30.47203947368421,
+            "probes": 1539,
+            "recoveries": 2399
+          },
+          "previous": {
+            "distance": 30.75331517269737,
+            "probes": 1290,
+            "recoveries": 2312
+          },
+          "frozen": {
+            "distance": 30.38213147615131,
+            "probes": 1544,
+            "recoveries": 2415
+          }
+        },
+        {
+          "short": 0.12076497287580813,
+          "shuffled": 0.00430814055034935,
+          "learned": {
+            "distance": 29.952161287006582,
+            "probes": 2084,
+            "recoveries": 2577
+          },
+          "previous": {
+            "distance": 29.985274465460527,
+            "probes": 1927,
+            "recoveries": 2545
+          },
+          "frozen": {
+            "distance": 30.016280324835527,
+            "probes": 2035,
+            "recoveries": 2558
+          }
+        }
+      ]
+    },
+    {
+      "seed": 1629,
+      "condition": "stable",
+      "transfer": 512,
+      "shuffled_transfer": 512,
+      "halves": [
+        {
+          "short": 0.20532642000338183,
+          "shuffled": 0.009125625870002005,
+          "learned": {
+            "distance": 30.116467927631582,
+            "probes": 1560,
+            "recoveries": 2462
+          },
+          "previous": {
+            "distance": 30.21211965460526,
+            "probes": 1456,
+            "recoveries": 2430
+          },
+          "frozen": {
+            "distance": 30.15150853207237,
+            "probes": 1528,
+            "recoveries": 2451
+          }
+        },
+        {
+          "short": 0.18962643466298856,
+          "shuffled": 0.006170648330938664,
+          "learned": {
+            "distance": 30.31787109375,
+            "probes": 1792,
+            "recoveries": 2470
+          },
+          "previous": {
+            "distance": 30.42294150904605,
+            "probes": 1566,
+            "recoveries": 2415
+          },
+          "frozen": {
+            "distance": 30.22388980263158,
+            "probes": 1827,
+            "recoveries": 2491
+          }
+        }
+      ]
+    },
+    {
+      "seed": 1629,
+      "condition": "variable",
+      "transfer": 107,
+      "shuffled_transfer": 512,
+      "halves": [
+        {
+          "short": 0.43277492862633504,
+          "shuffled": 0.012651508561021292,
+          "learned": {
+            "distance": 30.534693667763158,
+            "probes": 1267,
+            "recoveries": 2345
+          },
+          "previous": {
+            "distance": 30.607666015625,
+            "probes": 1321,
+            "recoveries": 2342
+          },
+          "frozen": {
+            "distance": 30.643708881578945,
+            "probes": 1325,
+            "recoveries": 2337
+          }
+        },
+        {
+          "short": 0.6203279382464091,
+          "shuffled": 0.002963848589745195,
+          "learned": {
+            "distance": 30.433336759868418,
+            "probes": 1333,
+            "recoveries": 2373
+          },
+          "previous": {
+            "distance": 30.237343236019736,
+            "probes": 1501,
+            "recoveries": 2434
+          },
+          "frozen": {
+            "distance": 30.284475226151315,
+            "probes": 1526,
+            "recoveries": 2431
+          }
+        }
+      ]
+    },
+    {
+      "seed": 1629,
+      "condition": "speed_up",
+      "transfer": 203,
+      "shuffled_transfer": 512,
+      "halves": [
+        {
+          "short": 0.20532642000338183,
+          "shuffled": 0.010832797687205856,
+          "learned": {
+            "distance": 30.116467927631582,
+            "probes": 1560,
+            "recoveries": 2462
+          },
+          "previous": {
+            "distance": 30.21211965460526,
+            "probes": 1456,
+            "recoveries": 2430
+          },
+          "frozen": {
+            "distance": 30.15150853207237,
+            "probes": 1528,
+            "recoveries": 2451
+          }
+        },
+        {
+          "short": 0.3569460276774309,
+          "shuffled": 0.0024964009755238533,
+          "learned": {
+            "distance": 30.431820518092103,
+            "probes": 1478,
+            "recoveries": 2398
+          },
+          "previous": {
+            "distance": 30.39403011924342,
+            "probes": 1379,
+            "recoveries": 2388
+          },
+          "frozen": {
+            "distance": 30.383711965460527,
+            "probes": 1433,
+            "recoveries": 2399
+          }
+        }
+      ]
+    },
+    {
+      "seed": 1629,
+      "condition": "slow_down",
+      "transfer": 512,
+      "shuffled_transfer": 512,
+      "halves": [
+        {
+          "short": 0.43277492862633504,
+          "shuffled": 0.010825584649659652,
+          "learned": {
+            "distance": 30.534693667763158,
+            "probes": 1267,
+            "recoveries": 2345
+          },
+          "previous": {
+            "distance": 30.607666015625,
+            "probes": 1321,
+            "recoveries": 2342
+          },
+          "frozen": {
+            "distance": 30.643708881578945,
+            "probes": 1325,
+            "recoveries": 2337
+          }
+        },
+        {
+          "short": 0.3659527572596756,
+          "shuffled": 0.008413402706585095,
+          "learned": {
+            "distance": 30.091359991776315,
+            "probes": 1783,
+            "recoveries": 2503
+          },
+          "previous": {
+            "distance": 30.172581722861842,
+            "probes": 1621,
+            "recoveries": 2464
+          },
+          "frozen": {
+            "distance": 30.207262541118418,
+            "probes": 1717,
+            "recoveries": 2473
+          }
+        }
+      ]
+    },
+    {
+      "seed": 1630,
+      "condition": "stable",
+      "transfer": 512,
+      "shuffled_transfer": 512,
+      "halves": [
+        {
+          "short": 0.237203928337005,
+          "shuffled": 0.06809137442485844,
+          "learned": {
+            "distance": 30.592760587993418,
+            "probes": 677,
+            "recoveries": 2238
+          },
+          "previous": {
+            "distance": 30.48703484786184,
+            "probes": 1081,
+            "recoveries": 2322
+          },
+          "frozen": {
+            "distance": 30.797517475328945,
+            "probes": 504,
+            "recoveries": 2176
+          }
+        },
+        {
+          "short": 0.1275965786431256,
+          "shuffled": 0.003083513694739761,
+          "learned": {
+            "distance": 31.01774516858552,
+            "probes": 740,
+            "recoveries": 2179
+          },
+          "previous": {
+            "distance": 31.21544767680921,
+            "probes": 731,
+            "recoveries": 2144
+          },
+          "frozen": {
+            "distance": 31.042840254934205,
+            "probes": 539,
+            "recoveries": 2141
+          }
+        }
+      ]
+    },
+    {
+      "seed": 1630,
+      "condition": "variable",
+      "transfer": 512,
+      "shuffled_transfer": 512,
+      "halves": [
+        {
+          "short": 0.2272492537570052,
+          "shuffled": 0.011575844888381006,
+          "learned": {
+            "distance": 30.08628443667763,
+            "probes": 1688,
+            "recoveries": 2489
+          },
+          "previous": {
+            "distance": 29.84715511924342,
+            "probes": 1721,
+            "recoveries": 2534
+          },
+          "frozen": {
+            "distance": 29.93640779194079,
+            "probes": 1833,
+            "recoveries": 2538
+          }
+        },
+        {
+          "short": 0.36227204706797145,
+          "shuffled": 0.007459325713926613,
+          "learned": {
+            "distance": 30.104787726151315,
+            "probes": 1920,
+            "recoveries": 2525
+          },
+          "previous": {
+            "distance": 30.261037726151315,
+            "probes": 1714,
+            "recoveries": 2465
+          },
+          "frozen": {
+            "distance": 30.06026418585526,
+            "probes": 1913,
+            "recoveries": 2531
+          }
+        }
+      ]
+    },
+    {
+      "seed": 1630,
+      "condition": "speed_up",
+      "transfer": 355,
+      "shuffled_transfer": 512,
+      "halves": [
+        {
+          "short": 0.237203928337005,
+          "shuffled": 0.03740200570840703,
+          "learned": {
+            "distance": 30.592760587993418,
+            "probes": 677,
+            "recoveries": 2238
+          },
+          "previous": {
+            "distance": 30.48703484786184,
+            "probes": 1081,
+            "recoveries": 2322
+          },
+          "frozen": {
+            "distance": 30.797517475328945,
+            "probes": 504,
+            "recoveries": 2176
+          }
+        },
+        {
+          "short": 0.47022177968767914,
+          "shuffled": 0.00781759986978477,
+          "learned": {
+            "distance": 30.275223581414473,
+            "probes": 1684,
+            "recoveries": 2457
+          },
+          "previous": {
+            "distance": 30.341681229440788,
+            "probes": 1591,
+            "recoveries": 2430
+          },
+          "frozen": {
+            "distance": 30.062243009868418,
+            "probes": 1686,
+            "recoveries": 2492
+          }
+        }
+      ]
+    },
+    {
+      "seed": 1630,
+      "condition": "slow_down",
+      "transfer": 512,
+      "shuffled_transfer": 512,
+      "halves": [
+        {
+          "short": 0.2272492537570052,
+          "shuffled": 0.008450286367221477,
+          "learned": {
+            "distance": 30.08628443667763,
+            "probes": 1688,
+            "recoveries": 2489
+          },
+          "previous": {
+            "distance": 29.84715511924342,
+            "probes": 1721,
+            "recoveries": 2534
+          },
+          "frozen": {
+            "distance": 29.93640779194079,
+            "probes": 1833,
+            "recoveries": 2538
+          }
+        },
+        {
+          "short": 0.03783851809703688,
+          "shuffled": 0.003310475249260908,
+          "learned": {
+            "distance": 30.243523848684205,
+            "probes": 1505,
+            "recoveries": 2435
+          },
+          "previous": {
+            "distance": 30.34932668585526,
+            "probes": 1489,
+            "recoveries": 2413
+          },
+          "frozen": {
+            "distance": 30.21812037417763,
+            "probes": 1535,
+            "recoveries": 2444
+          }
+        }
+      ]
+    },
+    {
+      "seed": 1631,
+      "condition": "stable",
+      "transfer": 512,
+      "shuffled_transfer": 512,
+      "halves": [
+        {
+          "short": 0.06836407357876575,
+          "shuffled": 0.002883491979136914,
+          "learned": {
+            "distance": 30.706080386513158,
+            "probes": 907,
+            "recoveries": 2259
+          },
+          "previous": {
+            "distance": 30.852924547697366,
+            "probes": 885,
+            "recoveries": 2229
+          },
+          "frozen": {
+            "distance": 30.667994449013154,
+            "probes": 929,
+            "recoveries": 2269
+          }
+        },
+        {
+          "short": 0.18230358524757784,
+          "shuffled": 0.006457255378772692,
+          "learned": {
+            "distance": 30.362625925164473,
+            "probes": 1446,
+            "recoveries": 2405
+          },
+          "previous": {
+            "distance": 30.56666324013158,
+            "probes": 1240,
+            "recoveries": 2336
+          },
+          "frozen": {
+            "distance": 30.44873046875,
+            "probes": 1189,
+            "recoveries": 2347
+          }
+        }
+      ]
+    },
+    {
+      "seed": 1631,
+      "condition": "variable",
+      "transfer": 70,
+      "shuffled_transfer": 512,
+      "halves": [
+        {
+          "short": 0.362561646348443,
+          "shuffled": 0.011229012769559961,
+          "learned": {
+            "distance": 30.547337582236842,
+            "probes": 1366,
+            "recoveries": 2358
+          },
+          "previous": {
+            "distance": 30.726254111842103,
+            "probes": 1263,
+            "recoveries": 2313
+          },
+          "frozen": {
+            "distance": 30.68080540707237,
+            "probes": 1308,
+            "recoveries": 2327
+          }
+        },
+        {
+          "short": 0.6817809044132694,
+          "shuffled": 0.0043540369683406355,
+          "learned": {
+            "distance": 30.82993678042763,
+            "probes": 1131,
+            "recoveries": 2272
+          },
+          "previous": {
+            "distance": 30.704756887335527,
+            "probes": 1248,
+            "recoveries": 2313
+          },
+          "frozen": {
+            "distance": 30.632349917763158,
+            "probes": 1346,
+            "recoveries": 2340
+          }
+        }
+      ]
+    },
+    {
+      "seed": 1631,
+      "condition": "speed_up",
+      "transfer": 512,
+      "shuffled_transfer": 512,
+      "halves": [
+        {
+          "short": 0.06836407357876575,
+          "shuffled": 0.004676232650170507,
+          "learned": {
+            "distance": 30.706080386513158,
+            "probes": 907,
+            "recoveries": 2259
+          },
+          "previous": {
+            "distance": 30.852924547697366,
+            "probes": 885,
+            "recoveries": 2229
+          },
+          "frozen": {
+            "distance": 30.667994449013154,
+            "probes": 929,
+            "recoveries": 2269
+          }
+        },
+        {
+          "short": 0.3526826985176416,
+          "shuffled": 0.006442244452462671,
+          "learned": {
+            "distance": 30.613011410361842,
+            "probes": 1327,
+            "recoveries": 2340
+          },
+          "previous": {
+            "distance": 30.673429790296048,
+            "probes": 1230,
+            "recoveries": 2315
+          },
+          "frozen": {
+            "distance": 30.85820569490131,
+            "probes": 458,
+            "recoveries": 2159
+          }
+        }
+      ]
+    },
+    {
+      "seed": 1631,
+      "condition": "slow_down",
+      "transfer": 512,
+      "shuffled_transfer": 512,
+      "halves": [
+        {
+          "short": 0.362561646348443,
+          "shuffled": 0.012678395096469694,
+          "learned": {
+            "distance": 30.547337582236842,
+            "probes": 1366,
+            "recoveries": 2358
+          },
+          "previous": {
+            "distance": 30.726254111842103,
+            "probes": 1263,
+            "recoveries": 2313
+          },
+          "frozen": {
+            "distance": 30.68080540707237,
+            "probes": 1308,
+            "recoveries": 2327
+          }
+        },
+        {
+          "short": 0.1503798106208073,
+          "shuffled": 0.00405182221047268,
+          "learned": {
+            "distance": 30.188592208059212,
+            "probes": 1866,
+            "recoveries": 2501
+          },
+          "previous": {
+            "distance": 30.270726254111842,
+            "probes": 1695,
+            "recoveries": 2460
+          },
+          "frozen": {
+            "distance": 30.231432462993425,
+            "probes": 1854,
+            "recoveries": 2491
+          }
+        }
+      ]
+    },
+    {
+      "seed": 1632,
+      "condition": "stable",
+      "transfer": 512,
+      "shuffled_transfer": 512,
+      "halves": [
+        {
+          "short": 0.03900044697397232,
+          "shuffled": 0.029181348952478113,
+          "learned": {
+            "distance": 31.327392578124996,
+            "probes": 454,
+            "recoveries": 2083
+          },
+          "previous": {
+            "distance": 31.422260485197363,
+            "probes": 667,
+            "recoveries": 2101
+          },
+          "frozen": {
+            "distance": 31.435058593749996,
+            "probes": 273,
+            "recoveries": 2035
+          }
+        },
+        {
+          "short": 0.00636504008783488,
+          "shuffled": 0.024663630714511567,
+          "learned": {
+            "distance": 31.1193205180921,
+            "probes": 11,
+            "recoveries": 2043
+          },
+          "previous": {
+            "distance": 30.785400390625,
+            "probes": 1046,
+            "recoveries": 2267
+          },
+          "frozen": {
+            "distance": 31.061022306743418,
+            "probes": 447,
+            "recoveries": 2124
+          }
+        }
+      ]
+    },
+    {
+      "seed": 1632,
+      "condition": "variable",
+      "transfer": 276,
+      "shuffled_transfer": 512,
+      "halves": [
+        {
+          "short": 0.2743279757914884,
+          "shuffled": 0.008510470467171273,
+          "learned": {
+            "distance": 29.965794613486842,
+            "probes": 2085,
+            "recoveries": 2577
+          },
+          "previous": {
+            "distance": 30.003366570723685,
+            "probes": 2019,
+            "recoveries": 2561
+          },
+          "frozen": {
+            "distance": 30.19185598273026,
+            "probes": 1979,
+            "recoveries": 2522
+          }
+        },
+        {
+          "short": 0.41191994795941944,
+          "shuffled": 0.004311447714349328,
+          "learned": {
+            "distance": 30.59912109375,
+            "probes": 1296,
+            "recoveries": 2338
+          },
+          "previous": {
+            "distance": 30.494616056743418,
+            "probes": 1327,
+            "recoveries": 2362
+          },
+          "frozen": {
+            "distance": 30.337710731907894,
+            "probes": 1554,
+            "recoveries": 2424
+          }
+        }
+      ]
+    },
+    {
+      "seed": 1632,
+      "condition": "speed_up",
+      "transfer": 512,
+      "shuffled_transfer": 512,
+      "halves": [
+        {
+          "short": 0.03900044697397232,
+          "shuffled": 0.00840532688827503,
+          "learned": {
+            "distance": 31.327392578124996,
+            "probes": 454,
+            "recoveries": 2083
+          },
+          "previous": {
+            "distance": 31.422260485197363,
+            "probes": 667,
+            "recoveries": 2101
+          },
+          "frozen": {
+            "distance": 31.435058593749996,
+            "probes": 273,
+            "recoveries": 2035
+          }
+        },
+        {
+          "short": 0.20290113927463183,
+          "shuffled": 0.009204911403107481,
+          "learned": {
+            "distance": 30.64498098273026,
+            "probes": 1151,
+            "recoveries": 2308
+          },
+          "previous": {
+            "distance": 30.453857421875,
+            "probes": 1426,
+            "recoveries": 2385
+          },
+          "frozen": {
+            "distance": 30.479170949835527,
+            "probes": 1349,
+            "recoveries": 2368
+          }
+        }
+      ]
+    },
+    {
+      "seed": 1632,
+      "condition": "slow_down",
+      "transfer": 512,
+      "shuffled_transfer": 512,
+      "halves": [
+        {
+          "short": 0.2743279757914884,
+          "shuffled": 0.008335109214572384,
+          "learned": {
+            "distance": 29.965794613486842,
+            "probes": 2085,
+            "recoveries": 2577
+          },
+          "previous": {
+            "distance": 30.003366570723685,
+            "probes": 2019,
+            "recoveries": 2561
+          },
+          "frozen": {
+            "distance": 30.19185598273026,
+            "probes": 1979,
+            "recoveries": 2522
+          }
+        },
+        {
+          "short": 0.1760099565033747,
+          "shuffled": 0.006489044562402627,
+          "learned": {
+            "distance": 30.76353053042763,
+            "probes": 1033,
+            "recoveries": 2268
+          },
+          "previous": {
+            "distance": 30.750873766447366,
+            "probes": 1008,
+            "recoveries": 2266
+          },
+          "frozen": {
+            "distance": 30.804083573190788,
+            "probes": 868,
+            "recoveries": 2233
+          }
+        }
+      ]
+    }
+  ]
+}
