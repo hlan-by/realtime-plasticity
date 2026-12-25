@@ -391,3 +391,37 @@ At each decision minimize expected cumulative mean distance from 50–80 over 24
 Of 96 hidden improvements, 86 followed a wait by the planner. It inspected in all 86 improved stretches (median offset 8, counting from zero). In 84 it made three consecutive inspections (median offset to the start of the first such run 9 among those 84). The current-cycle policy was waiting before all 96 and resumed in none. The planner made 312 costly retries across the changing streams, including trials during poor conditions. The counterfactual identifies the value assigned to learning from an action. It cannot establish subjective curiosity.
 
 The planner achieved lower mean distance than periodic retries in 27 of 32 changing streams. When deterioration persisted, the planner made 445 costly retries. Its mean distance rose to 31.22 versus 30.96 for the current-cycle policy, despite more recoveries (6,091 versus 5,963). The horizon, possibility of improvement and model structure are supplied assumptions.
+
+## Learning how often the supply recovers
+
+```sh
+python reassessment.py --output rate-run
+python changing_rate.py --output renewal-run
+```
+
+Use new output directories. Add `--full` to retain every decision. The [main report](experiments/reassessment.json) and [follow-up](experiments/changing-rate.json) keep all summaries and complete traces for the first seed in each experiment. The [posterior checkpoint](experiments/reassessment-state.json) comes from slow stream 1401. The follow-up embeds the changing-rate checkpoint for permanent deterioration in stream 1501. Both experiments reuse the same stored Qwen-derived memories, observed energy returns, sensors, 24-cycle horizon and uninformative fallback as the previous task. Learning takes place in the external controller.
+
+**Two uncertainties.** Let s = 0.01844 (rounded) be the fitted deterioration probability per cycle. The old controller fixes the reverse transition at s. The adaptive controller considers rates 0, s/4, s and 4s with prior masses 0.15, 0.20, 0.55 and 0.10. Their initial mean is s. Each candidate maintains its own probability b of poor supply. On inspection, multiply the candidate weights by the likelihood of this deadline, normalise and update each b by Bayes' rule. Waiting provides no observation. In either case propagate b to s + (1 − s − rate)b. At decision time use the weighted mean of b and the posterior mean rate. The joint filter retains the dependence between state and rate. Planning approximates the future by holding the mean rate fixed over the horizon. It interpolates inspection margins between 65 rate values, each with a 1,001-point belief grid. There is no prescribed retry interval.
+
+**Test.** Each condition contains 32 streams of 1,024 cycles (1401–1432). All start reliable. Deterioration has probability 0.02 per cycle. Recovery has probability 0.08, 0.005 or zero. In a fourth condition deterioration persists until cycle 512 (zero-based), when reliable supply returns for the remaining cycles. Deadlines are missed with probability 0.05 or 0.65. The true fast rate exceeds the largest model candidate. Only the simulator and scorer have the hidden schedule. Paired controllers share draws and receive evidence only from their own inspections.
+
+| Condition | Mean final rate | Improved stretches sampled, adaptive / fixed | Mean distance, adaptive / fixed |
+| --- | ---: | ---: | ---: |
+| Fast | 0.06449 | 425 / 420 of 500 | 29.29 / 29.27 |
+| Slow | 0.00647 | 27 / 95 of 106 | 30.99 / 31.00 |
+| Permanent deterioration | 0.00608 | No improvements | 31.08 / 31.62 |
+| Late return | 0.00680 | 2 / 32 of 32 | 30.97 / 29.69 |
+
+Sampling means at least one inspection during the improved stretch. A single timely delivery does not establish a change. To isolate learned rates, place each candidate in the unreliable state, preserve only its posterior weight and count whether the controller inspects within 128 cycles. This happened in 31, 7, 0 and 2 streams respectively. In a retrospective control, replay the agent's own inspection times with the observed deadline bits randomly permuted within each stream. After this replay all 32 controllers in every condition inspected within the window. This comparison tests temporal order on the recorded schedule. It does not simulate the behavioural history a shuffled agent would have generated.
+
+**Follow-up after observing missed improvements.** On fresh streams 1501–1532 repeat permanent deterioration and late return. Add a filter which, after each transition, retains the inferred recovery rate with probability 127/128 and draws it anew from the initial distribution with probability 1/128. Marginalise over these possibilities, preserving the current state probability. The renewal probability is supplied. This allows old evidence to lose influence during a wait without adding a fictitious receipt.
+
+| Rule | Costly retries under permanent deterioration | Mean distance there | Late returns sampled | Median offset among sampled | Mean distance with late return |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| Fixed rate | 1,403 | 31.45 | 32/32 | 8 | 29.62 |
+| Learn one persistent rate | 168 | 30.90 | 2/32 | 27.5 | 30.80 |
+| Allow rate changes | 835 | 31.19 | 32/32 | 17.5 | 29.55 |
+
+A costly retry follows waiting and would be rejected on immediate return alone. The fixed rule responded sooner. The persistent-rate learner spent least in the permanently poor condition. The changing-rate controller preserved access to late evidence while reducing costly retries relative to the fixed rule. These are descriptive comparisons on simulated streams.
+
+**Numerical sensitivity.** A separate replay with 257 rate values and 4,001 belief points changed 122 of 458,752 local decisions at the original states. Recomputing entire trajectories on this finer grid left the late-return counts unchanged. In the follow-up the changing-rate controller made 847 costly retries under permanent deterioration and had a median offset of 16 cycles after a late return. Exact retry timings are sensitive to the planning grid.
