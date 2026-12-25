@@ -297,3 +297,26 @@ Training uses circles and squares in schedules 701–732. A uniform random senso
 Freeze the policy and transfer to triangles and stars on schedules 733–764. Schedule 601 is a separate illustration. The policy sees the two contexts, available charge and tie draw. The evaluator alone uses the true correspondence. Compare waiting, the learned choice, one random reallocation of the same plan per schedule, the other sensor at the same slots and the policy trained on shuffled gains. The final 192 motor choices start from a fresh body. Sensor expenditure is accounted for separately from the body's reserve.
 
 The standalone [comparison](probe_comparison.py) reconstructs all reported final test links and enumerates every distinct placement of the learned light, press and wait counts within each schedule. It runs offline after learning. Across 256 held-out queries the learned plan made 92 inspections, corrected 15 of 32 wrong links and returned 215 correct addresses in total. The exact expectations for uniform reallocation were 6.25 corrections and 195.5 correct addresses. The learned plan returned more correct addresses than its schedule-specific expectation on 24 schedules, the same number on seven and fewer on one. Five previously closed links opened to a wrong address. The shuffled-gain policy always waited at the chosen price. Tests with noisy sensors or unknown calibration are outside this experiment.
+
+## Learning whether inspection is worth the energy
+
+```sh
+python drive_probe.py --output drive-run
+```
+
+Choose a new directory. Add `--local-model PATH` for local Qwen weights. Add `--full` for all 165,888 decisions in the shared-reserve phase. The [compact report](experiments/drive-probe.json) includes the 768 training payments, all test inspections, interventions, summaries and all trajectories for seed 833. Load the [learned values](experiments/drive-probe.safetensors) with `Valuation.load`. Reload checks cover the reserve interventions and six 192-tick trajectories for seed 833. The file stores policy parameters. Reconstruct the individual memory with `active_probe.prepare` for the relevant schedule.
+
+The [previous inspection policy](active_probe.py) supplies six estimates of evidence eliminated by a reading. We use these as a narrow operational measure of Expansion. Consumption uses the existing distance of the energy reserve outside 50–80. Per schedule, prepare the same acquired and pump-revised memory as before. Start each evaluation with a copy of that memory and one body for 192 ticks. The body starts at 30, 65 or 95 energy units with tank level 48. Schedules repeat across starting levels and conditions.
+
+At each tick apply the existing drain of three units after tick zero and settle due pump and inspection results. Record the reserve for evaluation before any new payment. An unused paraphrase can be inspected for six units if affordable. Waiting leaves the option open. Pay immediately from the body, read the resulting state and decide whether to pump on the same tick. The pump and sensor each return after three ticks. A sensor return updates only its recorded paraphrase. Each key gets at most one inspection. The motor weights and Qwen stay fixed. Only the simulator and the evaluator know the true properties and yield.
+
+On schedules 801–832 with circles and squares, sample a random sensor with probability 0.25 per eligible encounter. Learn the mean reduction in distance from the energy range on payment, grouped by the reserve before payment. Reassign the same effects among all payment records without fixed points for the shuffled control. Freeze the estimates and transfer to new schedules 833–864 with triangles and stars. Each score is the previously learned information gain plus the learned bodily effect divided by 20. The controller acts when the best score exceeds 0.20. Both scale and price are supplied. The payment effect is immediate and excludes future pump consequences.
+
+- `wait` skips inspection. `information` ignores the bodily term but pays the same physical cost.
+- `shared` includes both terms. `shuffled` uses effects learned from reassigned payments.
+- `consumption` uses the bodily term alone and draws a sensor at random. The reading can still revise memory.
+- `no_bonus` caps the bodily term at zero. The following two conditions were added after examining the first results and reuse the same schedules.
+- `local_cost` also learns a separate effect at each of 50–55 from the same receipts. The broad estimate remains in use elsewhere.
+- `discard` chooses like `shared` but discards the reading. Its subsequent choices can diverge, so the control is not matched on total spend.
+
+At fixed contexts and tie draws, the combined policy selected 0, 106 and 256 inspections out of 256 opportunities at reserves 30, 65 and 95. All were affordable. In the actual trajectories 58 of 366 inspections above 80 eliminated no candidate. Compare time in range, deviation magnitude, charge spent and final identity separately. This design tests sensitivity to internal state under deterministic measurement and fixed preferences. It does not estimate long-term action values or establish that extra expenditure represents curiosity.
