@@ -506,3 +506,43 @@ Choose new directories. Add `--full` for NumPy archives of the decision historie
 **Learning a reliability estimate.** As a follow-up, pair successive disagreements in each context. Use a random memory first and the other on the next visit. Record the personal preference before either choice. A success means its 24-cycle cost was lower across this pair. Ties score half. A missing second visit contributes no label. Group the observations by the number of earlier pairs (0, 1, 2–3, 4–7, 8 or more), separating unanimous and mixed evidence in the last three groups. With k successes in m examples estimate reliability as (k + 1)/(m + 2). The shuffled control reassigns success labels within robot and context before fitting. This follow-up learns the success frequency of an earlier recommendation. The two visits need not have identical supply conditions.
 
 Train on 23,994 completed pairs (2501–2628). On 6,016 fresh pairs (2701–2732) mean squared error was 0.246016 for the learned estimates, 0.247306 after shuffling and 0.245844 for a constant 0.5. The unanimous group with at least eight previous pairs had only eight training examples and none in this test. On separate streams 2801–2832 use one minus estimated reliability capped at 0.5 as the override probability. Mean cost was 32.893 versus 32.891 for the supplied rule and 32.878 for the previous fixed probability. These descriptive comparisons do not establish an advantage for increasing exploration specifically in response to conflict.
+
+## Which part of a failed prediction should the robot test?
+
+```sh
+python attribution.py --output attribution-run
+```
+
+Choose a new directory. Add `--full` for the chosen calibration records and both matched test sets as NumPy archives. The [report](experiments/attribution.json) includes confusion matrices, costs, provisional choices, examples and eight further fits. The [saved controller](experiments/attribution-state.json) contains the measured response frequencies, predicted costs and choices for all 210 count states. The code reuses [stored Qwen-derived address banks](experiments/future-probe.json) with a frozen encoder.
+
+**Interventions.** This is a new controlled task. All episodes start with the same weak portion (2 instead of 20) on station A with the primary reader. The three equally frequent possibilities are a single forced reading inversion on this first trial, an exchange of actual cartridge yields on station A, or an exchange of the primary reader's two stored address associations. The last two persist within the episode. The first reading is otherwise clean. Later readings invert independently with probability 0.15. Deliveries are punctual. Every probe has the same six-unit sensor cost. The trigger is excluded from all cost comparisons.
+
+Give the robot a second station B using the same address pair and an independent one-bit reader with a separate code. These are supplied reference channels. It can repeat A with the primary reader, use B with that reader, or use A with the independent reader. The simulator chooses a fresh line order each time. It applies the physical code before decoding and obtains the actual yield after line selection. Without fresh noise the three routes have the following outcomes under each single fault.
+
+| Cause | A, primary | B, primary | A, independent |
+| --- | ---: | ---: | ---: |
+| Transient error has passed | 20 | 20 | 20 |
+| Station A yields exchanged | 2 | 20 | 2 |
+| Primary address associations reversed | 2 | 2 | 20 |
+
+The robot has four probes. It then leaves memory alone, exchanges the expected yields for A only, or reverses the primary reader's address associations on both stations. The selected correction persists for 12 service cycles, four on each route with fresh wiring and errors. The two persistent faults produce identical receipts on the original route. Both attempted fixes can mask either of them there. Testing all three routes makes a wrong repair observable.
+
+**Learning.** On 589,824 calibration episodes using banks 901–932, choose probes and repairs uniformly at random. The learner receives the probe actions, weak/strong receipts, chosen repair and its subsequent service outcomes. It receives no cause labels or outcomes for actions it skipped. For each probe the state stores counts of strong and weak receipts. For each count the contribution to the index is `count * 5**(2*route + weak)` using zero-based routes. Every state/action estimate has at least 148 observations in the main fit.
+
+For each completed cycle use the original robot's mean energy deviation plus six units for a shutdown. At the final state select the repair with the lowest observed mean service cost. At earlier states use backward induction to minimise the expected cost of the probe plus the remaining decisions. A separate readout estimates the lowest-cost eventual repair from each prefix, using service outcomes after random repairs. It describes the provisional diagnosis. The action planner uses expected costs. The number of probes, interventions, fault classes, state representation and objective are supplied. The controller does not inspect the simulated fault.
+
+**Transfer.** Hold the policy fixed and use banks 933–964, with 256 held-out triangle/star arrangements and 32 matched triplets per arrangement. A correct diagnosis means selecting the repair corresponding to the injected cause. This is a functional measure in the three-cause task. The first fitted policy changed station. A strong portion led it back to the original route. A weak portion led it to try the independent reader on A.
+
+| Rule | Correct repairs in 24,576 episodes | Mean total cost over 16 cycles |
+| --- | ---: | ---: |
+| Choose each probe from previous receipts | 20,592 | 487.22 |
+| Repeat the original route | 15,357 | 556.69 |
+| Best fixed order by training cost | 20,695 | 494.00 |
+| Random order | 20,177 | 506.43 |
+| Complete orders reassigned across banks | 20,298 | 503.22 |
+| Shuffled service feedback in training | 3,193 | 596.03 |
+| Same adaptive probes, always keep memory | 8,192 | 570.42 |
+
+The fixed order minimises predicted cost among all 81 schedules. The reassigned control permutes whole adaptive schedules from another bank, preserving the exact counts of every sequence. Both controls use their own receipts to choose the final repair. Shuffling reassigns total service costs within each chosen repair before fitting. The main shuffled result varies considerably with calibration data. Eight additional fits use new calibration draws and the same test streams. Their adaptive costs were lower than their corresponding fixed schedules in all eight comparisons. The first probe changed station in three fits and changed reader in five.
+
+The main adaptive rule made 2,523 unnecessary changes in 8,192 transient cases. With the later inversion probability raised to 0.30 on matched draws, accuracy dropped from 83.79% to 61.46%. These tests assume a single cause, a stable fault during diagnosis and working reference channels. They measure task-specific correction of an address mapping or a local yield estimate.
